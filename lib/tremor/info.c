@@ -30,6 +30,32 @@
 #include "window.h"
 #include "misc.h"
 
+// START - added
+// required for depending libs to compile
+#define GENERAL_VENDOR_STRING "Xiph.Org libVorbis 1.3.2"
+const char *vorbis_version_string(void){
+  return GENERAL_VENDOR_STRING;
+}
+double vorbis_granule_time(vorbis_dsp_state *v,ogg_int64_t granulepos){
+  if(granulepos == -1) return -1;
+
+  /* We're not guaranteed a 64 bit unsigned type everywhere, so we
+     have to put the unsigned granpo in a signed type. */
+  if(granulepos>=0){
+    return((double)granulepos/v->vi->rate);
+  }else{
+    ogg_int64_t granuleoff=0xffffffff;
+    granuleoff<<=31;
+#ifdef __APPLE__ // cateia games note: added this to silence xcode warning on gcc compiler
+    granuleoff|=0x7ffffffffLL;	  
+#else
+    granuleoff|=0x7ffffffff;
+#endif
+    return(((double)granulepos+2+granuleoff+granuleoff)/v->vi->rate);
+  }
+}
+// END - added
+
 /* helpers */
 static void _v_readstring(oggpack_buffer *o,char *buf,int bytes){
   while(bytes--){
@@ -227,6 +253,7 @@ static int _vorbis_unpack_comment(vorbis_comment *vc,oggpack_buffer *opb){
 static int _vorbis_unpack_books(vorbis_info *vi,oggpack_buffer *opb){
   codec_setup_info     *ci=(codec_setup_info *)vi->codec_setup;
   int i;
+  if(!ci)return(OV_EFAULT);
 
   /* codebooks */
   ci->books=oggpack_read(opb,8)+1;
@@ -366,10 +393,6 @@ int vorbis_synthesis_headerin(vorbis_info *vi,vorbis_comment *vc,ogg_packet *op)
 	  /* um... we didn't get the initial header */
 	  return(OV_EBADHEADER);
 	}
-        if(vc->vendor!=NULL){
-          /* previously initialized comment header */
-          return(OV_EBADHEADER);
-        }
 
 	return(_vorbis_unpack_comment(vc,&opb));
 
@@ -378,14 +401,6 @@ int vorbis_synthesis_headerin(vorbis_info *vi,vorbis_comment *vc,ogg_packet *op)
 	  /* um... we didn;t get the initial header or comments yet */
 	  return(OV_EBADHEADER);
 	}
-        if(vi->codec_setup==NULL){
-          /* improperly initialized vorbis_info */
-          return(OV_EFAULT);
-        }
-        if(((codec_setup_info *)vi->codec_setup)->books>0){
-          /* previously initialized setup header */
-          return(OV_EBADHEADER);
-        }
 
 	return(_vorbis_unpack_books(vi,&opb));
 
