@@ -157,7 +157,7 @@ bool hasiOSAudioSessionRestoreFailed()
 
 @end
 
-static OpenALAudioSessionDelegate* _audioDelegate = NULL;
+static OpenALAudioSessionDelegate* _audioDelegate = nil;
 
 bool OpenAL_iOS_isAudioSessionActive()
 {
@@ -166,17 +166,17 @@ bool OpenAL_iOS_isAudioSessionActive()
 
 void OpenAL_iOS_init()
 {
-	_audioDelegate = [OpenALAudioSessionDelegate alloc];
+	_audioDelegate = [[OpenALAudioSessionDelegate alloc] init];
 	[AVAudioSession sharedInstance]; // do not remove, required
 	[[NSNotificationCenter defaultCenter] addObserver:_audioDelegate selector:@selector(handleInterruption:) name:AVAudioSessionInterruptionNotification object:nil];
 }
 
 void OpenAL_iOS_destroy()
 {
-	if (_audioDelegate != NULL)
+	if (_audioDelegate != nil)
 	{
 		[_audioDelegate release];
-		_audioDelegate = NULL;
+		_audioDelegate = nil;
 	}
 }
 #endif
