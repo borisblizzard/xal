@@ -15,13 +15,16 @@
 
 #include <hltypes/henum.h>
 #include <hltypes/hstring.h>
+#include <hltypes/hversion.h>
 
 #include "xalExport.h"
 
 namespace xal
 {
 	/// @brief Used for logging display.
-	xalExport extern hstr logTag;
+	xalExport extern const hstr logTag;
+	/// @brief Version.
+	xalExport extern const hversion version;
 
 	/// @class AudioSystemType
 	/// @brief Defines how audio sources should be handled.
