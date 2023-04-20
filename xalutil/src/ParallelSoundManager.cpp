@@ -29,8 +29,7 @@ namespace xal
 	
 	harray<hstr> ParallelSoundManager::getPlayingSounds() const
 	{
-		HL_LAMBDA_CLASS(_soundNames, hstr, ((Player* const& player) { return player->getName(); }));
-		return this->players.mapped(&_soundNames::lambda);
+		return this->players.mapped<hstr>([](auto player) { return player->getName(); });
 	}
 
 	void ParallelSoundManager::stopSoundsWithPrefix(chstr prefix)

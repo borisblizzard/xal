@@ -247,8 +247,7 @@ namespace xal
 
 	bool AudioManager::_isAnyFading() const
 	{
-		HL_LAMBDA_CLASS(_playerFadingOut, bool, ((Player* const& player) { return player->_isFading(); }));
-		return this->players.matchesAny(&_playerFadingOut::lambda);
+		return this->players.matchesAny([](auto player) { return player->_isFading(); });
 	}
 
 	void AudioManager::_update(hthread* thread)

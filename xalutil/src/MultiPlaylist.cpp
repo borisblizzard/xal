@@ -51,8 +51,7 @@ namespace xal
 
 	bool MultiPlaylist::isEnabled() const
 	{
-		HL_LAMBDA_CLASS(_isEnabled, bool, ((Playlist* const& playlist) { return playlist->isEnabled(); }));
-		return this->playlists.matchesAll(&_isEnabled::lambda);
+		return this->playlists.matchesAll([](auto playlist) { return playlist->isEnabled(); });
 	}
 
 	void MultiPlaylist::setEnabled(bool value)
@@ -65,14 +64,12 @@ namespace xal
 
 	bool MultiPlaylist::isPlaying() const
 	{
-		HL_LAMBDA_CLASS(_isPlaying, bool, ((Playlist* const& playlist) { return playlist->isPlaying(); }));
-		return this->playlists.matchesAll(&_isPlaying::lambda);
+		return this->playlists.matchesAll([](auto playlist) { return playlist->isPlaying(); });
 	}
 
 	bool MultiPlaylist::isPaused() const
 	{
-		HL_LAMBDA_CLASS(_isPaused, bool, ((Playlist* const& playlist) { return playlist->isPaused(); }));
-		return this->playlists.matchesAll(&_isPaused::lambda);
+		return this->playlists.matchesAll([](auto playlist) { return playlist->isPaused(); });
 	}
 
 	void MultiPlaylist::registerPlaylist(Playlist* playlist)
