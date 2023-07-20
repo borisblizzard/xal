@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
-		package="com.xal.demoSimple">
+		android:installLocation="auto">
 		
 	<application android:label="Demo Simple"
 			android:icon="@mipmap/icon"
@@ -8,7 +8,9 @@
 			android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
 		<activity android:name=".Main"
 				android:label="Demo Simple"
+				android:exported="true"
 				android:screenOrientation="sensorLandscape"
+				android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|navigation"
 				android:launchMode="singleTask">
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN"/>

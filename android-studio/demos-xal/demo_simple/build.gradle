@@ -4,6 +4,7 @@ apply from: "../../../../hltypes/android-studio/generic/native.gradle"
 apply from: "../../../../hltypes/android-studio/generic/cpp.gradle"
 
 android {
+	namespace "com.xal.demoSimple"
 	defaultConfig {
 		applicationId "com.xal.demoSimple"
 		versionCode 4000
