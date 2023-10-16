@@ -72,7 +72,7 @@ namespace xal
 	
 	harray<hstr> Playlist::getSoundNames() const
 	{
-		return this->players.mapped<hstr>([](auto player) { return player->getName(); });
+		return this->players.mapped<hstr>([](xal::Player* player) { return player->getName(); });
 	}
 
 	Player* Playlist::getCurrentPlayer() const
@@ -177,7 +177,7 @@ namespace xal
 	
 	void Playlist::queueSounds(harray<hstr> names)
 	{
-		this->players += names.mapped<xal::Player*>([](auto name) { return xal::manager->createPlayer(name); });
+		this->players += names.mapped<xal::Player*>([](chstr name) { return xal::manager->createPlayer(name); });
 		this->index = hmax(this->index, 0);
 	}
 	

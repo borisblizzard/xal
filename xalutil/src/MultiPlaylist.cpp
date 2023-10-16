@@ -51,7 +51,7 @@ namespace xal
 
 	bool MultiPlaylist::isEnabled() const
 	{
-		return this->playlists.matchesAll([](auto playlist) { return playlist->isEnabled(); });
+		return this->playlists.matchesAll([](Playlist* playlist) { return playlist->isEnabled(); });
 	}
 
 	void MultiPlaylist::setEnabled(bool value)
@@ -64,12 +64,12 @@ namespace xal
 
 	bool MultiPlaylist::isPlaying() const
 	{
-		return this->playlists.matchesAll([](auto playlist) { return playlist->isPlaying(); });
+		return this->playlists.matchesAll([](Playlist* playlist) { return playlist->isPlaying(); });
 	}
 
 	bool MultiPlaylist::isPaused() const
 	{
-		return this->playlists.matchesAll([](auto playlist) { return playlist->isPaused(); });
+		return this->playlists.matchesAll([](Playlist* playlist) { return playlist->isPaused(); });
 	}
 
 	void MultiPlaylist::registerPlaylist(Playlist* playlist)

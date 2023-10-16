@@ -247,7 +247,7 @@ namespace xal
 
 	bool AudioManager::_isAnyFading() const
 	{
-		return this->players.matchesAny([](auto player) { return player->_isFading(); });
+		return this->players.matchesAny([](Player* player) { return player->_isFading(); });
 	}
 
 	void AudioManager::_update(hthread* thread)
