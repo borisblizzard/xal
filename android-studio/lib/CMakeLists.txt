@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.18.1)
+cmake_minimum_required(VERSION 4.0.2)
 set(CMAKE_VERBOSE_MAKEFILE on)
 
 project(xal)
@@ -13,18 +13,15 @@ file(
 
 add_library(xal STATIC ${CppSrc})
 
-include_directories(AFTER "../../include/xal")
-include_directories(AFTER "../../src/audiosystems/OpenSLES")
-include_directories(AFTER "../../src/audiosystems/NoAudio")
-include_directories(AFTER "../../src/audiosources")
 include_directories(AFTER "../../../hltypes/include")
 include_directories(AFTER "../../lib/vorbis/include")
 include_directories(AFTER "../../lib/ogg/include")
+include_directories(AFTER "../../lib")
 
 add_definitions(
 	-DXAL_EXPORTS
 	-D_FORMAT_FLAC
 	-D_FORMAT_OGG
 	-D_FORMAT_WAV
-	-D_OPENSLES
+	-D_AAUDIO
 )

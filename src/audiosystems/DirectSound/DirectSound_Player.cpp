@@ -1,50 +1,51 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #ifdef _DIRECTSOUND
+#define __HL_INCLUDE_PLATFORM_HEADERS
+#include <hltypes/hplatform.h>
 #include <dsound.h>
 
-#define __HL_INCLUDE_PLATFORM_HEADERS
 #include <hltypes/hlog.h>
 #include <hltypes/hltypesUtil.h>
-#include <hltypes/hplatform.h>
 #include <hltypes/hstring.h>
 
+#include "xal/Sound.h"
+#include "xal/xal.h"
+
+#include "audiosystems/DirectSound/DirectSound_AudioManager.h"
+#include "audiosystems/DirectSound/DirectSound_Player.h"
 #include "Buffer.h"
-#include "DirectSound_Player.h"
-#include "DirectSound_AudioManager.h"
-#include "Sound.h"
 #include "Utility.h"
-#include "xal.h"
 
 namespace xal
 {
 	DirectSound_Player::DirectSound_Player(Sound* sound) :
-		Player(sound),
-		dsBuffer(NULL),
-		bufferCount(0),
-		bufferQueued(0)
+		Player(sound)
 	{
 	}
 
 	DirectSound_Player::~DirectSound_Player()
 	{
 		// AudioManager calls _stop before destruction
-		if (this->dsBuffer != NULL)
+		this->_systemReleaseData();
+	}
+
+	void DirectSound_Player::_update(float timeDelta)
+	{
+		Player::_update(timeDelta);
+		// DirectSound stops a buffer by itself when a Sound that isn't looped or streamed reaches its end, the Player has to be stopped as well
+		if (this->playing && !this->_systemIsPlaying())
 		{
-			this->dsBuffer->Release();
-			this->dsBuffer = NULL;
+			this->_stop();
 		}
 	}
 
 	bool DirectSound_Player::_systemIsPlaying() const
 	{
-		if (this->dsBuffer == NULL)
+		if (this->dsBuffer == nullptr)
 		{
 			return false;
 		}
@@ -56,9 +57,9 @@ namespace xal
 	unsigned int DirectSound_Player::_systemGetBufferPosition() const
 	{
 		unsigned long position = 0;
-		if (this->dsBuffer != NULL)
+		if (this->dsBuffer != nullptr)
 		{
-			this->dsBuffer->GetCurrentPosition(&position, NULL);
+			this->dsBuffer->GetCurrentPosition(&position, nullptr);
 		}
 		return (unsigned int)position;
 	}
@@ -70,7 +71,7 @@ namespace xal
 
 	void DirectSound_Player::_systemSetOffset(float value)
 	{
-		if (this->dsBuffer != NULL)
+		if (this->dsBuffer != nullptr)
 		{
 			this->dsBuffer->SetCurrentPosition((DWORD)value);
 		}
@@ -78,7 +79,7 @@ namespace xal
 
 	bool DirectSound_Player::_systemPreparePlay()
 	{
-		if (this->dsBuffer != NULL)
+		if (this->dsBuffer != nullptr)
 		{
 			return true;
 		}
@@ -96,10 +97,10 @@ namespace xal
 		bufferDesc.dwFlags = (DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLFREQUENCY | DSBCAPS_CTRLPOSITIONNOTIFY | DSBCAPS_GLOBALFOCUS);
 		bufferDesc.dwBufferBytes = (!this->sound->isStreamed() ? this->buffer->getSize() : STREAM_BUFFER);
 		bufferDesc.lpwfxFormat = &wavefmt;
-		HRESULT result = ((DirectSound_AudioManager*)xal::manager)->dsDevice->CreateSoundBuffer(&bufferDesc, &this->dsBuffer, NULL);
+		HRESULT result = ((DirectSound_AudioManager*)xal::manager)->dsDevice->CreateSoundBuffer(&bufferDesc, &this->dsBuffer, nullptr);
 		if (FAILED(result))
 		{
-			this->dsBuffer = NULL;
+			this->dsBuffer = nullptr;
 			return false;
 		}
 		return true;
@@ -111,6 +112,10 @@ namespace xal
 		{
 			hstream& stream = this->buffer->getStream();
 			this->_copyBuffer(stream, (int)stream.size());
+			if (!this->paused && this->startOffset > 0)
+			{
+				this->dsBuffer->SetCurrentPosition((DWORD)this->startOffset);
+			}
 			return;
 		}
 		int count = STREAM_BUFFER_COUNT;
@@ -138,10 +143,20 @@ namespace xal
 		}
 	}
 
+	void DirectSound_Player::_systemReleaseData()
+	{
+		// the DirectSound buffer has the size and the format of the data that it was created for
+		if (this->dsBuffer != nullptr)
+		{
+			this->dsBuffer->Release();
+			this->dsBuffer = nullptr;
+		}
+	}
+
 	void DirectSound_Player::_copyBuffer(hstream& stream, int size, int count)
 	{
-		void* write1 = NULL;
-		void* write2 = NULL;
+		void* write1 = nullptr;
+		void* write2 = nullptr;
 		unsigned long length1 = 0;
 		unsigned long length2 = 0;
 		int lockOffset = 0;
@@ -155,13 +170,13 @@ namespace xal
 			hlog::error(logTag, "Cannot lock buffer for: " + this->sound->getFilename());
 			return;
 		}
-		if (write1 != NULL)
+		if (write1 != nullptr)
 		{
 			memcpy(write1, &stream[0], length1);
 		}
-		if (write2 != NULL)
+		if (write2 != nullptr)
 		{
-			memcpy(write2, &stream[length1], length2);
+			memcpy(write2, &stream[(int64_t)length1], length2);
 		}
 		this->dsBuffer->Unlock(write1, length1, write2, length2);
 		if (this->sound->isStreamed())
@@ -173,8 +188,8 @@ namespace xal
 
 	void DirectSound_Player::_copySilence(int size, int count)
 	{
-		void* write1 = NULL;
-		void* write2 = NULL;
+		void* write1 = nullptr;
+		void* write2 = nullptr;
 		unsigned long length1;
 		unsigned long length2;
 		int lockOffset = 0;
@@ -188,11 +203,11 @@ namespace xal
 			hlog::error(logTag, "Cannot lock buffer for: " + this->sound->getFilename());
 			return;
 		}
-		if (write1 != NULL)
+		if (write1 != nullptr)
 		{
 			memset(write1, 0, length1);
 		}
-		if (write2 != NULL)
+		if (write2 != nullptr)
 		{
 			memset(write2, 0, length2);
 		}
@@ -206,7 +221,7 @@ namespace xal
 
 	void DirectSound_Player::_systemUpdateGain()
 	{
-		if (this->dsBuffer != NULL)
+		if (this->dsBuffer != nullptr)
 		{
 			float gain = this->_calcGain();
 			LONG value = DSBVOLUME_MIN;
@@ -220,26 +235,28 @@ namespace xal
 
 	void DirectSound_Player::_systemUpdatePitch()
 	{
-		if (this->dsBuffer != NULL)
+		if (this->dsBuffer != nullptr)
 		{
 			DWORD freq = (DWORD)(this->pitch * this->buffer->getSamplingRate());
 			DWORD limit = ((DirectSound_AudioManager*)xal::manager)->dsCaps->dwMaxSecondarySampleRate;
-			this->dsBuffer->SetFrequency(hmin(freq, limit));
+			this->dsBuffer->SetFrequency(hlimitUpper(freq, limit));
 		}
 	}
 
 	void DirectSound_Player::_systemPlay()
 	{
-		if (this->dsBuffer != NULL)
+		if (this->dsBuffer != nullptr)
 		{
 			this->dsBuffer->Play(0, 0, (this->looping || this->sound->isStreamed() ? DSBPLAY_LOOPING : 0));
+			this->playing = true;
 		}
 	}
 
 	int DirectSound_Player::_systemStop()
 	{
 		int result = 0;
-		if (this->dsBuffer != NULL)
+		this->playing = false;
+		if (this->dsBuffer != nullptr)
 		{
 			this->dsBuffer->Stop();
 			if (this->sound->isStreamed())
@@ -280,8 +297,8 @@ namespace xal
 		{
 			return 0;
 		}
-		this->bufferCount = hmax(this->bufferCount - processed, 0);
-		this->bufferQueued = hmax(this->bufferQueued - processed, 0);
+		this->bufferCount = hlimitLower(this->bufferCount - processed, 0);
+		this->bufferQueued = hlimitLower(this->bufferQueued - processed, 0);
 		int count = this->_fillBuffers(this->bufferIndex, processed);
 		if (count > 0)
 		{
@@ -301,7 +318,7 @@ namespace xal
 		return (processed * STREAM_BUFFER_SIZE);
 	}
 
-	int DirectSound_Player::_getProcessedBuffersCount()
+	int DirectSound_Player::_getProcessedBuffersCount() const
 	{
 		return ((this->_systemGetBufferPosition() / STREAM_BUFFER_SIZE +
 			STREAM_BUFFER_COUNT - this->bufferIndex) % STREAM_BUFFER_COUNT);

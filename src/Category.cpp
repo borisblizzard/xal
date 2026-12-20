@@ -1,34 +1,27 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #include <hltypes/hexception.h>
 #include <hltypes/hstring.h>
 
-#include "AudioManager.h"
-#include "Category.h"
-#include "Player.h"
+#include "xal/AudioManager.h"
+#include "xal/Category.h"
+#include "xal/Player.h"
 
 namespace xal
 {
-	Category::Category(chstr name, BufferMode bufferMode, SourceMode sourceMode) :
-		gain(1.0f),
-		gainFadeTarget(-1.0f),
-		gainFadeSpeed(-1.0f),
-		gainFadeTime(0.0f)
+	Category::Category(chstr name, const BufferMode& bufferMode, const SourceMode& sourceMode) :
+		name(name),
+		bufferMode(bufferMode),
+		sourceMode(sourceMode)
 	{
-		this->name = name;
-		this->bufferMode = bufferMode;
-		this->sourceMode = sourceMode;
 	}
 
 	float Category::getGain()
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
 		return this->_getGain();
 	}
 
@@ -44,7 +37,7 @@ namespace xal
 
 	void Category::setGain(float value)
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
 		this->_setGain(value);
 	}
 
@@ -54,9 +47,9 @@ namespace xal
 		this->gainFadeTarget = -1.0f;
 		this->gainFadeSpeed = -1.0f;
 		this->gainFadeTime = 0.0f;
-		foreach (Player*, it, xal::manager->players)
+		for (Player* player : xal::manager->players)
 		{
-			(*it)->_systemUpdateGain();
+			player->_systemUpdateGain();
 		}
 	}
 
@@ -72,7 +65,7 @@ namespace xal
 
 	bool Category::isGainFading()
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
 		return this->_isGainFading();
 	}
 
@@ -83,10 +76,10 @@ namespace xal
 
 	void Category::fadeGain(float gainTarget, float fadeTime)
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
 		if (fadeTime > 0.0f)
 		{
-			this->gainFadeTarget = hclamp(gainTarget, 0.0f, 1.0f);
+			std::scoped_lock lock(xal::manager->mutex);
+			this->gainFadeTarget = std::clamp(gainTarget, 0.0f, 1.0f);
 			this->gainFadeTime = 0.0f;
 			this->gainFadeSpeed = 1.0f / fadeTime;
 		}

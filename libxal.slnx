@@ -1,0 +1,162 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="DebugDLL" />
+    <BuildType Name="DebugDLL_All" />
+    <BuildType Name="DebugDLL_DirectSound" />
+    <BuildType Name="DebugDLL_OpenAL" />
+    <BuildType Name="DebugDLL_SDL" />
+    <BuildType Name="Debug_All" />
+    <BuildType Name="Debug_DirectSound" />
+    <BuildType Name="Debug_OpenAL" />
+    <BuildType Name="Debug_SDL" />
+    <BuildType Name="Release" />
+    <BuildType Name="ReleaseDLL" />
+    <BuildType Name="ReleaseDLL_All" />
+    <BuildType Name="ReleaseDLL_DirectSound" />
+    <BuildType Name="ReleaseDLL_OpenAL" />
+    <BuildType Name="ReleaseDLL_SDL" />
+    <BuildType Name="Release_All" />
+    <BuildType Name="Release_DirectSound" />
+    <BuildType Name="Release_OpenAL" />
+    <BuildType Name="Release_SDL" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="../hltypes/msvc/libhltypes.vcxproj" Id="e4d373bf-e227-48b9-99e6-84987e8674ec">
+    <BuildType Solution="DebugDLL_All|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_DirectSound|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_OpenAL|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_SDL|*" Project="DebugDLL" />
+    <BuildType Solution="Debug_All|*" Project="Debug" />
+    <BuildType Solution="Debug_DirectSound|*" Project="Debug" />
+    <BuildType Solution="Debug_OpenAL|*" Project="Debug" />
+    <BuildType Solution="Debug_SDL|*" Project="Debug" />
+    <BuildType Solution="ReleaseDLL_All|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_DirectSound|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_OpenAL|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_SDL|*" Project="ReleaseDLL" />
+    <BuildType Solution="Release_All|*" Project="Release" />
+    <BuildType Solution="Release_DirectSound|*" Project="Release" />
+    <BuildType Solution="Release_OpenAL|*" Project="Release" />
+    <BuildType Solution="Release_SDL|*" Project="Release" />
+  </Project>
+  <Project Path="lib/ogg/msvc/libogg.vcxproj" Id="15cbfeff-7965-41f5-b4e2-21e8795c9159">
+    <BuildType Solution="DebugDLL_All|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_DirectSound|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_OpenAL|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_SDL|*" Project="DebugDLL" />
+    <BuildType Solution="Debug_All|*" Project="Debug" />
+    <BuildType Solution="Debug_DirectSound|*" Project="Debug" />
+    <BuildType Solution="Debug_OpenAL|*" Project="Debug" />
+    <BuildType Solution="Debug_SDL|*" Project="Debug" />
+    <BuildType Solution="ReleaseDLL_All|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_DirectSound|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_OpenAL|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_SDL|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL|x86" Project="Release" />
+    <BuildType Solution="Release_All|*" Project="Release" />
+    <BuildType Solution="Release_DirectSound|*" Project="Release" />
+    <BuildType Solution="Release_OpenAL|*" Project="Release" />
+    <BuildType Solution="Release_SDL|*" Project="Release" />
+  </Project>
+  <Project Path="lib/vorbis/msvc/libvorbis.vcxproj" Id="3a214e06-b95e-4d61-a291-1f8df2ec10fd">
+    <BuildDependency Project="lib/ogg/msvc/libogg.vcxproj" />
+    <BuildType Solution="DebugDLL_All|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_DirectSound|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_OpenAL|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_SDL|*" Project="DebugDLL" />
+    <BuildType Solution="Debug_All|*" Project="Debug" />
+    <BuildType Solution="Debug_DirectSound|*" Project="Debug" />
+    <BuildType Solution="Debug_OpenAL|*" Project="Debug" />
+    <BuildType Solution="Debug_SDL|*" Project="Debug" />
+    <BuildType Solution="ReleaseDLL_All|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_DirectSound|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_OpenAL|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_SDL|*" Project="ReleaseDLL" />
+    <BuildType Solution="Release_All|*" Project="Release" />
+    <BuildType Solution="Release_DirectSound|*" Project="Release" />
+    <BuildType Solution="Release_OpenAL|*" Project="Release" />
+    <BuildType Solution="Release_SDL|*" Project="Release" />
+  </Project>
+  <Project Path="lib/vorbis/msvc/libvorbisfile.vcxproj" Id="cebde98b-a6aa-46e6-bc79-faaf823db9ec">
+    <BuildDependency Project="lib/ogg/msvc/libogg.vcxproj" />
+    <BuildType Solution="DebugDLL_All|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_DirectSound|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_OpenAL|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_SDL|*" Project="DebugDLL" />
+    <BuildType Solution="Debug_All|*" Project="Debug" />
+    <BuildType Solution="Debug_DirectSound|*" Project="Debug" />
+    <BuildType Solution="Debug_OpenAL|*" Project="Debug" />
+    <BuildType Solution="Debug_SDL|*" Project="Debug" />
+    <BuildType Solution="ReleaseDLL_All|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_DirectSound|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_OpenAL|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_SDL|*" Project="ReleaseDLL" />
+    <BuildType Solution="Release_All|*" Project="Release" />
+    <BuildType Solution="Release_DirectSound|*" Project="Release" />
+    <BuildType Solution="Release_OpenAL|*" Project="Release" />
+    <BuildType Solution="Release_SDL|*" Project="Release" />
+  </Project>
+  <Project Path="msvc/demo_simple.vcxproj" Id="8ed4edb5-7c0e-411f-bcc6-e96882cc73f3">
+    <BuildType Solution="DebugDLL_All|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_DirectSound|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_OpenAL|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_SDL|*" Project="DebugDLL" />
+    <BuildType Solution="Debug_All|*" Project="Debug" />
+    <BuildType Solution="Debug_DirectSound|*" Project="Debug" />
+    <BuildType Solution="Debug_OpenAL|*" Project="Debug" />
+    <BuildType Solution="Debug_SDL|*" Project="Debug" />
+    <BuildType Solution="ReleaseDLL_All|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_DirectSound|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_OpenAL|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_SDL|*" Project="ReleaseDLL" />
+    <BuildType Solution="Release_All|*" Project="Release" />
+    <BuildType Solution="Release_DirectSound|*" Project="Release" />
+    <BuildType Solution="Release_OpenAL|*" Project="Release" />
+    <BuildType Solution="Release_SDL|*" Project="Release" />
+    <Deploy Solution="Release_SDL|x86" />
+  </Project>
+  <Project Path="msvc/demo_test.vcxproj" Id="4f1ca1b9-ab81-4b23-9a26-dea67b983744">
+    <BuildType Solution="DebugDLL_All|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_DirectSound|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_OpenAL|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_SDL|*" Project="DebugDLL" />
+    <BuildType Solution="Debug_All|*" Project="Debug" />
+    <BuildType Solution="Debug_DirectSound|*" Project="Debug" />
+    <BuildType Solution="Debug_OpenAL|*" Project="Debug" />
+    <BuildType Solution="Debug_SDL|*" Project="Debug" />
+    <BuildType Solution="ReleaseDLL_All|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_DirectSound|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_OpenAL|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_SDL|*" Project="ReleaseDLL" />
+    <BuildType Solution="Release_All|*" Project="Release" />
+    <BuildType Solution="Release_DirectSound|*" Project="Release" />
+    <BuildType Solution="Release_OpenAL|*" Project="Release" />
+    <BuildType Solution="Release_SDL|*" Project="Release" />
+  </Project>
+  <Project Path="msvc/libxal.vcxproj" Id="6b6c070b-7dd7-41b9-8dd7-12afbf0f6c08">
+    <BuildDependency Project="lib/ogg/msvc/libogg.vcxproj" />
+    <BuildDependency Project="lib/vorbis/msvc/libvorbis.vcxproj" />
+    <BuildDependency Project="lib/vorbis/msvc/libvorbisfile.vcxproj" />
+  </Project>
+  <Project Path="xalutil/msvc/libxalutil.vcxproj" Id="b3e8df67-fee1-4660-902c-3d31d1f0735f">
+    <BuildDependency Project="msvc/libxal.vcxproj" />
+    <BuildType Solution="DebugDLL_All|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_DirectSound|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_OpenAL|*" Project="DebugDLL" />
+    <BuildType Solution="DebugDLL_SDL|*" Project="DebugDLL" />
+    <BuildType Solution="Debug_All|*" Project="Debug" />
+    <BuildType Solution="Debug_DirectSound|*" Project="Debug" />
+    <BuildType Solution="Debug_OpenAL|*" Project="Debug" />
+    <BuildType Solution="Debug_SDL|*" Project="Debug" />
+    <BuildType Solution="ReleaseDLL_All|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_DirectSound|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_OpenAL|*" Project="ReleaseDLL" />
+    <BuildType Solution="ReleaseDLL_SDL|*" Project="ReleaseDLL" />
+    <BuildType Solution="Release_All|*" Project="Release" />
+    <BuildType Solution="Release_DirectSound|*" Project="Release" />
+    <BuildType Solution="Release_OpenAL|*" Project="Release" />
+    <BuildType Solution="Release_SDL|*" Project="Release" />
+  </Project>
+</Solution>

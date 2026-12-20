@@ -1,9 +1,6 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #ifdef _SDL
@@ -11,21 +8,17 @@
 
 #include <hltypes/hltypesUtil.h>
 
+#include "xal/Sound.h"
+#include "xal/xal.h"
+
+#include "audiosystems/SDL/SDL_AudioManager.h"
+#include "audiosystems/SDL/SDL_Player.h"
 #include "Buffer.h"
-#include "SDL_AudioManager.h"
-#include "SDL_Player.h"
-#include "Sound.h"
-#include "xal.h"
 
 namespace xal
 {
 	SDL_Player::SDL_Player(Sound* sound) :
-		Player(sound),
-		playing(false),
-		position(0),
-		currentGain(1.0f),
-		readPosition(0),
-		writePosition(0)
+		Player(sound)
 	{
 		memset(this->circleBuffer, 0, STREAM_BUFFER * sizeof(unsigned char));
 	}
@@ -37,16 +30,16 @@ namespace xal
 			int streamSize = this->buffer->load(this->looping, size);
 			if (streamSize == 0)
 			{
-				*data1 = NULL;
+				*data1 = nullptr;
 				*size1 = 0;
-				*data2 = NULL;
+				*data2 = nullptr;
 				*size2 = 0;
 				return;
 			}
 			hstream& stream = this->buffer->getStream();
 			*data1 = (unsigned char*)&stream[this->readPosition];
-			*size1 = hmin(hmin(streamSize, streamSize - this->readPosition), size);
-			*data2 = NULL;
+			*size1 = hlimitUpper(hlimitUpper(streamSize, streamSize - this->readPosition), size);
+			*data2 = nullptr;
 			*size2 = 0;
 			if (this->looping && this->readPosition + size > streamSize)
 			{
@@ -56,13 +49,13 @@ namespace xal
 			}
 			else
 			{
-				this->readPosition = hmin(this->readPosition + size, streamSize);
+				this->readPosition = hlimitUpper(this->readPosition + size, streamSize);
 			}
 			return;
 		}
 		*data1 = &this->circleBuffer[this->readPosition];
 		*size1 = size;
-		*data2 = NULL;
+		*data2 = nullptr;
 		*size2 = 0;
 		if (this->readPosition + size > STREAM_BUFFER)
 		{
@@ -97,9 +90,9 @@ namespace xal
 		{
 			return false;
 		}
-		unsigned char* data1 = NULL;
+		unsigned char* data1 = nullptr;
 		int size1 = 0;
-		unsigned char* data2 = NULL;
+		unsigned char* data2 = nullptr;
 		int size2 = 0;
 		this->_getData(size, &data1, &size1, &data2, &size2); // ironically this is very similar to how DirectSound does things internally
 		if (size1 > 0)
@@ -123,11 +116,11 @@ namespace xal
 				{
 					for_iter (i, 0, size1)
 					{
-						sStream[i] = (short)hclamp((int)(sStream[i] + this->currentGain * sData1[i]), -32768, 32767);
+						sStream[i] = (short)std::clamp((int)(sStream[i] + this->currentGain * sData1[i]), -32768, 32767);
 					}
 					for_iter (i, 0, size2)
 					{
-						sStream[size1 + i] = (short)hclamp((int)(sStream[size1 + i] + this->currentGain * sData2[i]), -32768, 32767);
+						sStream[size1 + i] = (short)std::clamp((int)(sStream[size1 + i] + this->currentGain * sData2[i]), -32768, 32767);
 					}
 				}
 				else
@@ -181,6 +174,13 @@ namespace xal
 		if (!this->sound->isStreamed())
 		{
 			this->buffer->load(this->looping, this->buffer->getSize());
+			if (!this->paused && this->startOffset > 0)
+			{
+				// the stream data was already converted to the output format
+				int frameSize = xal::manager->getChannels() * xal::manager->getBitsPerSample() / 8;
+				this->readPosition = this->buffer->calcOutputSize(this->startOffset) / frameSize * frameSize;
+				this->position = this->readPosition;
+			}
 			return;
 		}
 		if (!this->paused)

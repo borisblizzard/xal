@@ -1,14 +1,7 @@
 /// @file
-/// @version 3.6
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://www.opensource.org/licenses/bsd-license.php
-/// 
-/// @section DESCRIPTION
-/// 
-/// iOS specific OpenAL code.
 
 #if defined(_OPENAL) && defined(_IOS)
 
@@ -17,14 +10,15 @@
 
 #include <hltypes/hlog.h>
 
-#include "OpenAL_AudioManager.h"
-#include "xal.h"
+#include "xal/xal.h"
+
+#include "audiosystems/OpenAL/OpenAL_AudioManager.h"
 
 static bool active = true;
 bool restoreSessionFailed = false;
 static int restoreAttempts = 0;
 
-// on iOS, interruptions such as receiving a call and cancelling it or receiving an alarm cause problems
+// on iOS, interruptions such as receiving a call and canceling it or receiving an alarm cause problems
 // with OpenAL. So this situation needs to be handled properly. 
 // reference article: http://benbritten.com/2009/02/02/restarting-openal-after-application-interruption-on-the-iphone/
 // modifed to use newer iOS apis then the ones in the article and added exceptions for problematic devices
@@ -43,7 +37,7 @@ static int restoreAttempts = 0;
 
 + (void)didFinishLaunching:(NSNotification*)notification
 {
-	[[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryAmbient error:NULL];
+	[[AVAudioSession sharedInstance] setCategory:AVAudioSessionCategoryAmbient error:nullptr];
 }
 @end
 
@@ -55,7 +49,7 @@ bool tryActivateAudioSession()
 	if (error != nil)
 	{
 		restoreSessionFailed = true;
-		++restoreAttempts;
+		restoreAttempts++;
 		if (restoreAttempts % 20 == 0)
 		{
 			hlog::writef(xal::logTag, "Failed restoring iOS Audio Session after %d attempts. Will keep trying...", restoreAttempts);
@@ -106,7 +100,7 @@ bool _restoreiOSAudioSession() // unmutexed version to avoid deadlocks
 
 void suspendiOSAudioSession()
 {
-	[[AVAudioSession sharedInstance] setActive:NO error:NULL];
+	[[AVAudioSession sharedInstance] setActive:NO error:nullptr];
 	active = false;
 	((xal::OpenAL_AudioManager*)xal::manager)->suspendOpenALContext();
 }
@@ -168,7 +162,14 @@ void OpenAL_iOS_init()
 {
 	_audioDelegate = [[OpenALAudioSessionDelegate alloc] init];
 	[AVAudioSession sharedInstance]; // do not remove, required
-	[[NSNotificationCenter defaultCenter] addObserver:_audioDelegate selector:@selector(handleInterruption:) name:AVAudioSessionInterruptionNotification object:nil];
+}
+
+void OpenAL_iOS_registerObservers()
+{
+	if (_audioDelegate != nil)
+	{
+		[[NSNotificationCenter defaultCenter] addObserver:_audioDelegate selector:@selector(handleInterruption:) name:AVAudioSessionInterruptionNotification object:nil];
+	}
 }
 
 void OpenAL_iOS_destroy()

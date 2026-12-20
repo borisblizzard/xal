@@ -1,14 +1,7 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
-/// 
-/// @section DESCRIPTION
-/// 
-/// Represents an implementation of the AudioManager for SDL.
 
 #ifdef _SDL
 #ifndef XAL_SDL_AUDIO_MANAGER_H
@@ -19,8 +12,7 @@
 #include <hltypes/hstream.h>
 #include <hltypes/hstring.h>
 
-#include "AudioManager.h"
-#include "xalExport.h"
+#include "xal/AudioManager.h"
 
 #define SDL_MAX_PLAYING 32
 
@@ -31,7 +23,7 @@ namespace xal
 	class Sound;
 	class Source;
 
-	class xalExport SDL_AudioManager : public AudioManager
+	class SDL_AudioManager : public AudioManager
 	{
 	public:
 		friend class SDL_Player;
@@ -47,11 +39,11 @@ namespace xal
 		SDL_AudioSpec format;
 		hstream buffer;
 
-		Player* _createSystemPlayer(Sound* sound);
+		Player* _createSystemPlayer(Sound* sound) override;
 
 		static void _mixAudio(void* unused, unsigned char* stream, int length);
 
-		void _convertStream(chstr logicalName, int channels, int samplingRate, int bitsPerSampl, hstream& stream);
+		void _convertStream(chstr logicalName, int channels, int samplingRate, int bitsPerSampl, hstream& stream) override;
 		
 	};
 

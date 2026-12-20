@@ -4,10 +4,7 @@ apply from: "../../../hltypes/android-studio/generic/native.gradle"
 apply from: "../../../hltypes/android-studio/generic/cpp.gradle"
 
 android {
-	defaultConfig {
-		versionCode 4000
-		versionName "4.0.0"
-	}
+	namespace = "com.xal"
 	externalNativeBuild {
 		cmake {
 			path "CMakeLists.txt"

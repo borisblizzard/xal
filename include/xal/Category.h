@@ -1,14 +1,7 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
-/// 
-/// @section DESCRIPTION
-/// 
-/// Represents an audio category.
 
 #ifndef XAL_CATEGORY_H
 #define XAL_CATEGORY_H
@@ -16,8 +9,8 @@
 #include <hltypes/hltypesUtil.h>
 #include <hltypes/hstring.h>
 
-#include "AudioManager.h"
-#include "xalExport.h"
+#include "xal/AudioManager.h"
+#include "xal/xalExport.h"
 
 namespace xal
 {
@@ -35,12 +28,12 @@ namespace xal
 		/// @param[in] name Category name.
 		/// @param[in] bufferMode How to handle the intermediate Buffer of the Sound.
 		/// @param[in] sourceMode How to handle the Source of the Sound.
-		Category(chstr name, BufferMode bufferMode, SourceMode sourceMode);
+		Category(chstr name, const BufferMode& bufferMode, const SourceMode& sourceMode);
 		
 		/// @brief Gets name.
 		HL_DEFINE_GET(hstr, name, Name);
 		/// @brief Gets gain.
-		float getGain();
+		float getGain(); // volatile
 		/// @brief Sets gain.
 		void setGain(float value);
 		/// @brief Gets the buffer-handling mode.
@@ -48,7 +41,7 @@ namespace xal
 		/// @brief Gets the source-handling mode.
 		HL_DEFINE_GET(SourceMode, sourceMode, SourceMode);
 		/// @return True if gain is fading.
-		bool isGainFading();
+		bool isGainFading(); // volatile
 		/// @return True if Sounds in this Category are streamed.
 		bool isStreamed() const;
 		/// @return True if Sounds in this Category have their data managed by the system.
@@ -63,17 +56,17 @@ namespace xal
 		/// @brief Category name.
 		hstr name;
 		/// @brief Category gain.
-		float gain;
+		float gain = 1.0f;
 		/// @brief Category gain fade target.
-		float gainFadeTarget;
+		float gainFadeTarget = -1.0f;
 		/// @brief Category gain fade speed.
-		float gainFadeSpeed;
+		float gainFadeSpeed = -1.0f;
 		/// @brief Category gain fade time.
-		float gainFadeTime;
+		float gainFadeTime = 0.0f;
 		/// @brief How to handle the intermediate Buffer of the Sound.
-		BufferMode bufferMode;
+		BufferMode bufferMode = BufferMode::Managed;
 		/// @brief sourceMode How to handle the Source of the Sound.
-		SourceMode sourceMode;
+		SourceMode sourceMode = SourceMode::Disk;
 		
 		/// @note This method is not thread-safe and is for internal usage only.
 		float _getGain() const;

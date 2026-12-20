@@ -1,9 +1,6 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #ifdef _DIRECTSOUND
@@ -12,9 +9,10 @@
 #include <hltypes/hlog.h>
 #include <hltypes/hstring.h>
 
-#include "DirectSound_AudioManager.h"
-#include "DirectSound_Player.h"
-#include "xal.h"
+#include "xal/xal.h"
+
+#include "audiosystems/DirectSound/DirectSound_AudioManager.h"
+#include "audiosystems/DirectSound/DirectSound_Player.h"
 
 namespace xal
 {
@@ -23,10 +21,10 @@ namespace xal
 	{
 		this->name = AudioSystemType::DirectSound.getName();
 		hlog::write(logTag, "Initializing " + this->name + ".");
-		HRESULT result = DirectSoundCreate(NULL, &this->dsDevice, NULL);
+		HRESULT result = DirectSoundCreate(nullptr, &this->dsDevice, nullptr);
 		if (FAILED(result))
 		{
-			this->dsDevice = NULL;
+			this->dsDevice = nullptr;
 			hlog::error(logTag, "Could not create device!");
 			return;
 		}
@@ -34,7 +32,7 @@ namespace xal
 		if (FAILED(result))
 		{
 			this->dsDevice->Release();
-			this->dsDevice = NULL;
+			this->dsDevice = nullptr;
 			hlog::error(logTag, "Could not set cooperative level!");
 			return;
 		}
@@ -57,12 +55,12 @@ namespace xal
 	DirectSound_AudioManager::~DirectSound_AudioManager()
 	{
 		hlog::write(logTag, "Destroying " + this->name + ".");
-		if (this->dsDevice != NULL)
+		if (this->dsDevice != nullptr)
 		{
 			this->dsDevice->Release();
-			this->dsDevice = NULL;
+			this->dsDevice = nullptr;
 			delete this->dsCaps;
-			this->dsCaps = NULL;
+			this->dsCaps = nullptr;
 		}
 	}
 	

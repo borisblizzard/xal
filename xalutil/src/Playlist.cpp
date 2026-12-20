@@ -1,9 +1,6 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #include <hltypes/harray.h>
@@ -14,19 +11,13 @@
 #include <xal/Player.h>
 #include <xal/xal.h>
 
-#include "Playlist.h"
+#include "xalutil/Playlist.h"
 
 namespace xal
 {
 	Playlist::Playlist(bool repeatAll) :
-		gain(1.0f),
-		pitch(1.0f),
-		enabled(true),
-		playing(false),
-		firstLoop(true),
-		index(-1)
+		repeatAll(repeatAll)
 	{
-		this->repeatAll = repeatAll;
 	}
 	
 	Playlist::~Playlist()
@@ -77,7 +68,7 @@ namespace xal
 
 	Player* Playlist::getCurrentPlayer() const
 	{
-		return (this->isPlaying() ? this->players[this->index] : NULL);
+		return (this->isPlaying() ? this->players[this->index] : nullptr);
 	}
 	
 	void Playlist::update()
@@ -123,7 +114,7 @@ namespace xal
 		{
 			if (!this->players[this->index]->isPlaying())
 			{
-				++this->index;
+				this->index++;
 				if (this->index < this->players.size())
 				{
 					this->players[this->index]->play();
@@ -155,10 +146,7 @@ namespace xal
 	void Playlist::clear()
 	{
 		this->stop();
-		foreach (Player*, it, this->players)
-		{
-			xal::manager->destroyPlayer(*it);
-		}
+		this->players.each([](Player* player) { xal::manager->destroyPlayer(player); });
 		this->players.clear();
 		this->onlyOncePlayers.clear();
 		this->index = -1;
@@ -172,13 +160,13 @@ namespace xal
 		{
 			this->onlyOncePlayers += player;
 		}
-		this->index = hmax(this->index, 0);
+		this->index = hlimitLower(this->index, 0);
 	}
 	
 	void Playlist::queueSounds(harray<hstr> names)
 	{
 		this->players += names.mapped<xal::Player*>([](chstr name) { return xal::manager->createPlayer(name); });
-		this->index = hmax(this->index, 0);
+		this->index = hlimitLower(this->index, 0);
 	}
 	
 	void Playlist::play(float fadeTime)
@@ -227,9 +215,9 @@ namespace xal
 	{
 		if (!this->playing && this->players.size() > 1)
 		{
-			xal::Player* player = (this->index >= 0 && this->index < this->players.size() ? this->players[index] : NULL);
+			xal::Player* player = (this->index >= 0 && this->index < this->players.size() ? this->players[index] : nullptr);
 			this->players.randomize();
-			if (player != NULL)
+			if (player != nullptr)
 			{
 				this->index = this->players.indexOf(player);
 			}

@@ -1,9 +1,6 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #ifdef _SDL
@@ -14,11 +11,12 @@
 #include <hltypes/hltypesUtil.h>
 #include <hltypes/hstring.h>
 
-#include "SDL_AudioManager.h"
-#include "SDL_Player.h"
-#include "Source.h"
+#include "xal/xal.h"
+
+#include "audiosystems/SDL/SDL_AudioManager.h"
+#include "audiosystems/SDL/SDL_Player.h"
 #include "Buffer.h"
-#include "xal.h"
+#include "Source.h"
 
 namespace xal
 {
@@ -38,9 +36,9 @@ namespace xal
 		this->format.channels = this->channels;
 		this->format.samples = 2048;
 		this->format.callback = &SDL_AudioManager::_mixAudio;
-		this->format.userdata = NULL;
+		this->format.userdata = nullptr;
 		// open audio device
-		result = SDL_OpenAudio(&this->format, NULL);
+		result = SDL_OpenAudio(&this->format, nullptr);
 		if (result < 0)
 		{
 			hlog::errorf(logTag, "Unable to initialize SDL: %s", SDL_GetError());
@@ -65,7 +63,7 @@ namespace xal
 
 	void SDL_AudioManager::mixAudio(void* unused, unsigned char* stream, int length)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		if (this->buffer.size() < length)
 		{
 			this->buffer.clear(length); // to make sure there is enough space available
@@ -73,9 +71,9 @@ namespace xal
 		this->buffer.fill(0, length);
 		bool first = true;
 		harray<SDL_Player*> players = this->players.cast<SDL_Player*>();
-		foreach (SDL_Player*, it, players)
+		for (SDL_Player* player : players)
 		{
-			if ((*it)->mixAudio(this->buffer, length, first)) // returns true if playing and first audio data has been mixed into the stream
+			if (player->mixAudio(this->buffer, length, first)) // returns true if playing and first audio data has been mixed into the stream
 			{
 				first = false;
 			}
@@ -104,7 +102,7 @@ namespace xal
 			return;
 		}
 		SDL_AudioCVT cvt;
-		cvt.buf = NULL;
+		cvt.buf = nullptr;
 		int result = SDL_BuildAudioCVT(&cvt, sdlFormat, channels, samplingRate, format.format, format.channels, format.freq);
 		if (result <= 0)
 		{
@@ -122,7 +120,7 @@ namespace xal
 		if (result != 0)
 		{
 			delete[] cvt.buf;
-			cvt.buf = NULL;
+			cvt.buf = nullptr;
 			hlog::error(logTag, "Could not convert audio: " + logicalName);
 			return;
 		}
@@ -139,7 +137,7 @@ namespace xal
 			}
 		}
 		delete[] cvt.buf;
-		cvt.buf = NULL;
+		cvt.buf = nullptr;
 		return;
 	}
 

@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-		package="com.xal.demoSimple"
-		android:versionCode="3000"
-		android:versionName="3.0.0">
-		
-	<uses-sdk android:minSdkVersion="15" android:targetSdkVersion="26"/>
-	<uses-feature android:glEsVersion="0x00020000"/>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+	
 	<uses-feature android:name="android.hardware.screen.landscape"/>
 	
 	<application android:label="Demo Simple"

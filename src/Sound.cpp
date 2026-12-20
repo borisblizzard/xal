@@ -1,9 +1,6 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #include <hltypes/harray.h>
@@ -11,19 +8,20 @@
 #include <hltypes/hresource.h>
 #include <hltypes/hstring.h>
 
-#include "AudioManager.h"
+#include "xal/AudioManager.h"
+#include "xal/Category.h"
+#include "xal/Sound.h"
+#include "xal/xal.h"
+
 #include "Buffer.h"
-#include "Category.h"
-#include "Sound.h"
 #include "Source.h"
-#include "xal.h"
 
 namespace xal
 {
-	Sound::Sound(chstr filename, Category* category, chstr prefix)
+	Sound::Sound(chstr filename, Category* category, chstr prefix) :
+		filename(filename),
+		category(category)
 	{
-		this->filename = filename;
-		this->category = category;
 		this->buffer = xal::manager->_createBuffer(this);
 		// extracting filename without extension and prepending the prefix
 		this->name = prefix + hresource::withoutExtension(hrdir::baseName(filename));
@@ -31,7 +29,6 @@ namespace xal
 
 	Sound::Sound(chstr name, Category* category, unsigned char* data, int size, int channels, int samplingRate, int bitsPerSample)
 	{
-		this->filename = "";
 		this->category = category;
 		this->buffer = xal::manager->_createBuffer(category, data, size, channels, samplingRate, bitsPerSample);
 		// extracting filename without extension and prepending the prefix
@@ -45,37 +42,37 @@ namespace xal
 		xal::manager->_destroyBuffer(this->buffer);
 	}
 	
-	int Sound::getSize()
+	int Sound::getSize() const
 	{
 		return this->buffer->getSize();
 	}
 
-	int Sound::getSourceSize()
+	int Sound::getSourceSize() const
 	{
 		Source* source = this->buffer->getSource();
-		if (source == NULL)
+		if (source == nullptr)
 		{
 			return 0;
 		}
 		return source->getRamSize();
 	}
 
-	int Sound::getChannels()
+	int Sound::getChannels() const
 	{
 		return this->buffer->getChannels();
 	}
 
-	int Sound::getSamplingRate()
+	int Sound::getSamplingRate() const
 	{
 		return this->buffer->getSamplingRate();
 	}
 
-	int Sound::getBitsPerSample()
+	int Sound::getBitsPerSample() const
 	{
 		return this->buffer->getBitsPerSample();
 	}
 
-	float Sound::getDuration()
+	float Sound::getDuration() const
 	{
 		return this->buffer->getDuration();
 	}
@@ -85,7 +82,7 @@ namespace xal
 		return this->buffer->getFormat();
 	}
 	
-	float Sound::getBufferIdleTime()
+	float Sound::getBufferIdleTime() const
 	{
 		return this->buffer->getIdleTime();
 	}
@@ -95,14 +92,15 @@ namespace xal
 		return this->buffer->isStreamed();
 	}
 
-	bool Sound::isLoaded()
+	bool Sound::isLoaded() const
 	{
 		return this->buffer->isLoaded();
 	}
 
 	void Sound::readPcmData(hstream& output)
 	{
-		Buffer(this).readPcmData(output);
+		// the Buffer uses a separate Source for this, a temporary Buffer must not be created, because it would load data depending on the Category
+		this->buffer->readPcmData(output);
 	}
 
 }

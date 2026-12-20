@@ -1,17 +1,10 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #ifndef __ANDROID__
-	#ifndef _WINRT
-		#define RESOURCE_PATH "../../demos/media/"
-	#else
-		#define RESOURCE_PATH "media/"
-	#endif
+	#define RESOURCE_PATH "../demos/media/"
 #elif defined(__APPLE__)
 	#define RESOURCE_PATH "media/"
 #else
@@ -27,7 +20,6 @@
 #include <hltypes/hlog.h>
 #include <hltypes/hstring.h>
 #include <hltypes/hthread.h>
-
 #include <xal/AudioManager.h>
 #include <xal/Player.h>
 #include <xal/xal.h>
@@ -103,13 +95,10 @@ void _test_sound(xal::Player* player)
 		hthread::sleep(100);
 		xal::manager->update(0.1f);
 		player->pause();
-
 		hlog::writef("", "  - PAUSE: %02d - %05d %7.3f", i, player->getSamplePosition(), player->getTimePosition());
-
 		hthread::sleep(100);
 		xal::manager->update(0.1f);
 		player->play();
-
 		hlog::writef("", "  - PLAY:  %02d - %05d %7.3f", i, player->getSamplePosition(), player->getTimePosition());
 	}
 	xal::manager->update(1.0f);
@@ -402,15 +391,10 @@ void _test_util_parallel_sounds(xal::Player* player)
 	}
 }
 
-#ifndef _WINRT
-int main(int argc, char **argv)
-#else
-[Platform::MTAThread]
-int main(Platform::Array<Platform::String^>^ args)
-#endif
+int main(int argc, char** argv)
 {
 	void* hwnd = 0;
-#if defined(_WIN32) && !defined(_WINRT)
+#ifdef _WIN32
 	hwnd = GetConsoleWindow();
 #endif
 #ifndef _USE_THREADING
@@ -438,7 +422,6 @@ int main(Platform::Array<Platform::String^>^ args)
 	xal::manager->createSound(RESOURCE_PATH "linked/linked_sound.xln", "cat");
 #endif
 	xal::Player* player = xal::manager->createPlayer(USED_SOUND);
-
 #ifdef _TEST_BASIC
 	_test_basic(player);
 #endif
@@ -475,12 +458,9 @@ int main(Platform::Array<Platform::String^>^ args)
 #ifdef _TEST_UTIL_PARALLEL_SOUNDS
 	_test_util_parallel_sounds(player);
 #endif
-
 	xal::manager->destroyPlayer(player);
 	hlog::write("", "  - done");
 	xal::destroy();
-#ifndef _WINRT
 	system("pause");
-#endif
 	return 0;
 }

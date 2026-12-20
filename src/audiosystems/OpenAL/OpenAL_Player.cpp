@@ -1,42 +1,34 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #ifdef _OPENAL
 #include <stdio.h>
 #include <string.h>
-
 #ifndef __APPLE__
 #include <AL/al.h>
 #else
-#include <TargetConditionals.h>
 #include <OpenAL/al.h>
+#include <TargetConditionals.h>
 #endif
 
-#include "AudioManager.h"
+#include "xal/AudioManager.h"
+#include "xal/Category.h"
+#include "xal/Sound.h"
+#include "xal/xal.h"
+
+#include "audiosystems/OpenAL/OpenAL_AudioManager.h"
+#include "audiosystems/OpenAL/OpenAL_Player.h"
 #include "Buffer.h"
-#include "Category.h"
-#include "OpenAL_AudioManager.h"
-#include "OpenAL_Player.h"
-#include "Sound.h"
 #include "Utility.h"
-#include "xal.h"
 
 namespace xal
 {
 	OpenAL_Player::OpenAL_Player(Sound* sound) :
-		Player(sound),
-		sourceId(0)
+		Player(sound)
 	{
-		this->pendingPitchUpdate = false;
 		this->createOpenALBuffers();
-#ifdef _MAC
-		this->macSampleOffset = -1;
-#endif
 	}
 	
 	OpenAL_Player::~OpenAL_Player()
@@ -149,6 +141,10 @@ namespace xal
 			this->_fillBuffers(0, 1);
 			alSourcei(this->sourceId, AL_BUFFER, this->bufferIds[0]);
 			alSourcei(this->sourceId, AL_LOOPING, this->looping);
+			if (!this->paused && this->startOffset > 0)
+			{
+				this->_systemSetOffset((float)(this->startOffset / (this->buffer->getChannels() * this->buffer->getBitsPerSample() / 8)));
+			}
 		}
 		else
 		{
@@ -325,7 +321,7 @@ namespace xal
 		for_iter (i, 0, filled)
 		{
 			alBufferData(this->bufferIds[(index + i) % STREAM_BUFFER_COUNT], format,
-				&stream[i * STREAM_BUFFER_SIZE], hmin(size, STREAM_BUFFER_SIZE), samplingRate);
+				&stream[i * STREAM_BUFFER_SIZE], hlimitUpper(size, STREAM_BUFFER_SIZE), samplingRate);
 			size -= STREAM_BUFFER_SIZE;
 		}
 		return filled;
@@ -366,7 +362,7 @@ namespace xal
 			while (n - this->_getQueuedBuffersCount() != count && safeWait > 0)
 			{
 				hthread::yield();
-				--safeWait;
+				safeWait--;
 			}
 			if (safeWait == 0) // I am so going to burn for this.
 			{
@@ -383,7 +379,7 @@ namespace xal
 			while (n - this->_getQueuedBuffersCount() != STREAM_BUFFER_COUNT - index && safeWait > 0)
 			{
 				hthread::yield();
-				--safeWait;
+				safeWait--;
 			}
 			if (safeWait == 0) // iOS hacking at its prime.
 			{
@@ -400,7 +396,7 @@ namespace xal
 			while (n - this->_getQueuedBuffersCount() != count + index - STREAM_BUFFER_COUNT && safeWait > 0)
 			{
 				hthread::yield();
-				--safeWait;
+				safeWait--;
 			}
 			if (safeWait == 0) // Apple makes me resort to horrible hacks like this. :(
 			{

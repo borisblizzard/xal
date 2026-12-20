@@ -1,14 +1,7 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
-/// 
-/// @section DESCRIPTION
-/// 
-/// Represents an implementation of the AudioManager for OpenAL.
 
 #ifdef _OPENAL
 #ifndef XAL_OPENAL_AUDIO_MANAGER_H
@@ -25,8 +18,7 @@
 
 #include <hltypes/hstring.h>
 
-#include "AudioManager.h"
-#include "xalExport.h"
+#include "xal/AudioManager.h"
 
 namespace xal
 {
@@ -35,7 +27,7 @@ namespace xal
 	class Player;
 	class Sound;
 
-	class xalExport OpenAL_AudioManager : public AudioManager
+	class OpenAL_AudioManager : public AudioManager
 	{
 	public:
 		friend class OpenAL_Player;
@@ -43,25 +35,31 @@ namespace xal
 		OpenAL_AudioManager(void* backendId, bool threaded = false, float updateTime = 0.01f, chstr deviceName = "");
 		~OpenAL_AudioManager();
 
+#ifdef _IOS
+		/// @note Registers the AVAudioSession observer: its handler reaches the manager through xal::manager, which xal::init() assigns only after
+		/// the constructor has returned.
+		void init() override;
+#endif
+
 		void suspendOpenALContext();
 		bool resumeOpenALContext();
 		bool _resumeOpenALContext();
 
 	protected:
-		ALCdevice* device;
-		ALCcontext* context;
-		int numActiveSources;
+		ALCdevice* device = nullptr;
+		ALCcontext* context = nullptr;
+		int numActiveSources = 0;
 #ifdef _IOS // iOS exception handling dealing with Audio Session interruptions
-		bool pendingResume;
+		bool pendingResume = false;
 #endif
 
-		Player* _createSystemPlayer(Sound* sound);
+		Player* _createSystemPlayer(Sound* sound) override;
 		unsigned int _allocateSourceId();
 		void _releaseSourceId(unsigned int sourceId);
 #ifdef _IOS // iOS exception handling dealing with Audio Session interruptions
-		void _suspendAudio();
-		void _resumeAudio();
-		void _update(float timeDelta);
+		void _suspendAudio() override;
+		void _resumeAudio() override;
+		void _update(float timeDelta) override;
 #endif
 		void initOpenAL();
 		void destroyOpenAL();

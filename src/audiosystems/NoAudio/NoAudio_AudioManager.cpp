@@ -1,18 +1,16 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #include <hltypes/hlog.h>
 #include <hltypes/hstring.h>
 
-#include "NoAudio_AudioManager.h"
-#include "NoAudio_Player.h"
-#include "Sound.h"
-#include "xal.h"
+#include "xal/Sound.h"
+#include "xal/xal.h"
+
+#include "audiosystems/NoAudio/NoAudio_AudioManager.h"
+#include "audiosystems/NoAudio/NoAudio_Player.h"
 
 namespace xal
 {
@@ -41,7 +39,7 @@ namespace xal
 		if (this->sounds.hasKey(sound->getName()))
 		{
 			delete sound;
-			return NULL;
+			return nullptr;
 		}
 		this->sounds[sound->getName()] = sound;
 		return sound;
@@ -54,7 +52,7 @@ namespace xal
 		if (this->sounds.hasKey(sound->getName()))
 		{
 			delete sound;
-			return NULL;
+			return nullptr;
 		}
 		this->sounds[sound->getName()] = sound;
 		return sound;

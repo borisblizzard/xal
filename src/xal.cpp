@@ -1,44 +1,43 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
-#include <stdio.h>
-
 #define __HL_INCLUDE_PLATFORM_HEADERS
-#include <hltypes/harray.h>
-#include <hltypes/hlog.h>
 #include <hltypes/hplatform.h>
-#include <hltypes/hstring.h>
-#include <hltypes/hversion.h>
+#include <atomic>
+#include <stdio.h>
 #ifdef __APPLE__
 #include <TargetConditionals.h>
 #endif
 
-#include "AudioManager.h"
+#include <hltypes/harray.h>
+#include <hltypes/hlog.h>
+#include <hltypes/hstring.h>
+#include <hltypes/hversion.h>
+
+#include "xal/AudioManager.h"
+#include "xal/xal.h"
+
+#include "audiosystems/NoAudio/NoAudio_AudioManager.h"
+#include "version.h"
+#ifdef _AAUDIO
+#include "audiosystems/AAudio/AAudio_AudioManager.h"
+#endif
+#ifdef _COREAUDIO
+#include "audiosystems/CoreAudio/CoreAudio_AudioManager.h"
+#endif
 #ifdef _DIRECTSOUND
-#include "DirectSound_AudioManager.h"
+#include "audiosystems/DirectSound/DirectSound_AudioManager.h"
 #endif
 #ifdef _OPENAL
-#include "OpenAL_AudioManager.h"
-#endif
-#ifdef _OPENSLES
-#include "OpenSLES_AudioManager.h"
+#include "audiosystems/OpenAL/OpenAL_AudioManager.h"
 #endif
 #ifdef _SDL
-#include "SDL_AudioManager.h"
+#include "audiosystems/SDL/SDL_AudioManager.h"
 #endif
-#ifdef _XAUDIO2
-#include "XAudio2_AudioManager.h"
-#endif
-#include "NoAudio_AudioManager.h"
-#include "xal.h"
 
 #ifdef _WIN32
-#ifndef _WINRT
 	#ifdef _DIRECTSOUND
 		#define AS_INTERNAL_DEFAULT AudioSystemType::DirectSound
 	#elif defined(_SDL)
@@ -48,15 +47,10 @@
 	#else
 		#define AS_INTERNAL_DEFAULT AudioSystemType::Disabled
 	#endif
-#else
-	#ifdef _XAUDIO2
-		#define AS_INTERNAL_DEFAULT AudioSystemType::XAudio2
-	#else
-		#define AS_INTERNAL_DEFAULT AudioSystemType::Disabled
-	#endif
-#endif
 #elif defined(__APPLE__) && !defined(_IOS)
-	#ifdef _SDL
+	#ifdef _COREAUDIO
+		#define AS_INTERNAL_DEFAULT AudioSystemType::CoreAudio
+	#elif defined(_SDL)
 		#define AS_INTERNAL_DEFAULT AudioSystemType::SDL
 	#elif defined(_OPENAL)
 		#define AS_INTERNAL_DEFAULT AudioSystemType::OpenAL
@@ -64,14 +58,16 @@
 		#define AS_INTERNAL_DEFAULT AudioSystemType::Disabled
 	#endif
 #elif defined(__APPLE__) && defined(_IOS)
-	#ifdef _OPENAL
+	#ifdef _COREAUDIO
+		#define AS_INTERNAL_DEFAULT AudioSystemType::CoreAudio
+	#elif defined(_OPENAL)
 		#define AS_INTERNAL_DEFAULT AudioSystemType::OpenAL
 	#else
 		#define AS_INTERNAL_DEFAULT AudioSystemType::Disabled
 	#endif
 #elif defined(__ANDROID__)
-	#ifdef _OPENSLES
-		#define AS_INTERNAL_DEFAULT AudioSystemType::OpenSLES
+	#ifdef _AAUDIO
+		#define AS_INTERNAL_DEFAULT AudioSystemType::AAudio
 	#elif defined(_OPENAL)
 		#define AS_INTERNAL_DEFAULT AudioSystemType::OpenAL
 	#else
@@ -92,18 +88,12 @@
 namespace xal
 {
 	const hstr logTag = "xal";
-	const hversion version(4, 0, 0);
+	const hversion version(VERSION_MAJOR, VERSION_MINOR, VERSION_REVISION);
 
-	HL_ENUM_CLASS_DEFINE(AudioSystemType,
-	(
-		HL_ENUM_DEFINE(AudioSystemType, Default);
-		HL_ENUM_DEFINE_NAME(AudioSystemType, Disabled, "No-Audio");
-		HL_ENUM_DEFINE(AudioSystemType, DirectSound);
-		HL_ENUM_DEFINE(AudioSystemType, OpenAL);
-		HL_ENUM_DEFINE(AudioSystemType, OpenSLES);
-		HL_ENUM_DEFINE_NAME(AudioSystemType, SDL, "SDL-Audio");
-		HL_ENUM_DEFINE(AudioSystemType, XAudio2);
-	));
+	static hstr defaultLocalization = "";
+	static hstr localization = "";
+	static std::atomic<bool> lowLatency(false);
+	static harray<hstr> supportedLocalizations;
 
 	void init(AudioSystemType type, void* backendId, bool threaded, float updateTime, chstr deviceName)
 	{
@@ -120,6 +110,18 @@ namespace xal
 			xal::manager->init();
 			return;
 		}
+#ifdef _AAUDIO
+		if (type == AudioSystemType::AAudio)
+		{
+			xal::manager = new AAudio_AudioManager(backendId, threaded, updateTime, deviceName);
+		}
+#endif
+#ifdef _COREAUDIO
+		if (type == AudioSystemType::CoreAudio)
+		{
+			xal::manager = new CoreAudio_AudioManager(backendId, threaded, updateTime, deviceName);
+		}
+#endif
 #ifdef _DIRECTSOUND
 		if (type == AudioSystemType::DirectSound)
 		{
@@ -132,25 +134,13 @@ namespace xal
 			xal::manager = new OpenAL_AudioManager(backendId, threaded, updateTime, deviceName);
 		}
 #endif
-#ifdef _OPENSLES
-		if (type == AudioSystemType::OpenSLES)
-		{
-			xal::manager = new OpenSLES_AudioManager(backendId, threaded, updateTime, deviceName);
-		}
-#endif
 #ifdef _SDL
 		if (type == AudioSystemType::SDL)
 		{
 			xal::manager = new SDL_AudioManager(backendId, threaded, updateTime, deviceName);
 		}
 #endif
-#ifdef _XAUDIO2
-		if (type == AudioSystemType::XAudio2)
-		{
-			xal::manager = new XAudio2_AudioManager(backendId, threaded, updateTime, deviceName);
-		}
-#endif
-		if (xal::manager == NULL)
+		if (xal::manager == nullptr)
 		{
 			hlog::warn(logTag, "Could not create given audio system!");
 			xal::manager = new NoAudio_AudioManager(backendId, threaded, updateTime, deviceName);
@@ -166,17 +156,29 @@ namespace xal
 	
 	void destroy()
 	{
-		if (xal::manager != NULL)
+		if (xal::manager != nullptr)
 		{
 			hlog::write(logTag, "Destroying XAL.");
 			xal::manager->clear();
 			delete xal::manager;
-			xal::manager = NULL;
+			xal::manager = nullptr;
 		}
 	}
 	
 	bool hasAudioSystem(AudioSystemType type)
 	{
+#ifdef _AAUDIO
+		if (type == AudioSystemType::AAudio)
+		{
+			return true;
+		}
+#endif
+#ifdef _COREAUDIO
+		if (type == AudioSystemType::CoreAudio)
+		{
+			return true;
+		}
+#endif
 #ifdef _DIRECTSOUND
 		if (type == AudioSystemType::DirectSound)
 		{
@@ -189,20 +191,8 @@ namespace xal
 			return true;
 		}
 #endif
-#ifdef _OPENSLES
-		if (type == AudioSystemType::OpenSLES)
-		{
-			return true;
-		}
-#endif
 #ifdef _SDL
 		if (type == AudioSystemType::SDL)
-		{
-			return true;
-		}
-#endif
-#ifdef _XAUDIO2
-		if (type == AudioSystemType::XAudio2)
 		{
 			return true;
 		}
@@ -212,6 +202,71 @@ namespace xal
 			return true;
 		}
 		return false;
+	}
+
+	hstr getDefaultLocalization()
+	{
+		return defaultLocalization;
+	}
+
+	void setDefaultLocalization(chstr value)
+	{
+		if (defaultLocalization != value)
+		{
+			defaultLocalization = value;
+			if (xal::manager != nullptr)
+			{
+				xal::manager->reloadLocalizedSounds();
+			}
+		}
+	}
+
+	hstr getLocalization()
+	{
+		return localization;
+	}
+
+	void setLocalization(chstr value)
+	{
+		hlog::write(logTag, "Setting localization to: " + value);
+		hstr previousLocalization = localization;
+		if (supportedLocalizations.size() > 0 && !supportedLocalizations.has(value) && value != defaultLocalization)
+		{
+			hlog::warnf(logTag, "Localization '%s' not supported, defaulting back to '%s'.", value.cStr(), defaultLocalization.cStr());
+			localization = defaultLocalization;
+		}
+		else
+		{
+			localization = value;
+		}
+		if (previousLocalization != localization && xal::manager != nullptr)
+		{
+			xal::manager->reloadLocalizedSounds();
+		}
+	}
+
+	harray<hstr> getSupportedLocalizations()
+	{
+		return supportedLocalizations;
+	}
+
+	void setSupportedLocalizations(const harray<hstr>& value)
+	{
+		supportedLocalizations = value;
+	}
+
+	bool isLowLatency()
+	{
+		return lowLatency;
+	}
+
+	void setLowLatency(bool value)
+	{
+		if (lowLatency != value)
+		{
+			hlog::write(logTag, hstr("Setting low latency to: ") + (value ? "on" : "off"));
+			lowLatency = value;
+		}
 	}
 
 }

@@ -1,14 +1,7 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
-/// 
-/// @section DESCRIPTION
-/// 
-/// Manages playing of sounds on a global scale.
 
 #ifndef XAL_PARALLELSOUNDMANAGER_H
 #define XAL_PARALLELSOUNDMANAGER_H
@@ -17,7 +10,7 @@
 #include <hltypes/hltypesUtil.h>
 #include <hltypes/hstring.h>
 
-#include "xalUtilExport.h"
+#include "xalutil/xalUtilExport.h"
 
 namespace xal
 {
@@ -28,12 +21,14 @@ namespace xal
 	{
 	public:
 		/// @brief Constructor.
-		/// @param[in] fadetime How long to fade-in and fade-out the Sounds.
+		/// @param[in] fadeTime How long to fade-in and fade-out the Sounds, in seconds.
 		ParallelSoundManager(float fadeTime = 1.0f);
 		/// @brief Destructor.
 		~ParallelSoundManager();
 		
+		/// @brief How long the fades of updateList(), removeSound(), playAll() and pauseAll() take, in seconds.
 		HL_DEFINE_GETSET(float, fadeTime, FadeTime);
+		/// @brief Sound names collected by queueSound() for the next updateList() without names, which empties it.
 		HL_DEFINE_GETSET(harray<hstr>, soundQueue, SoundQueue);
 		/// @return All currently playing Sound names.
 		harray<hstr> getPlayingSounds() const;
@@ -67,7 +62,7 @@ namespace xal
 		
 	protected:
 		/// @brief How long to fade-in the Sounds.
-		float fadeTime;
+		float fadeTime = 1.0f;
 		/// @brief Players for the playing Sounds.
 		harray<Player*> players;
 		/// @brief List of Sound names for playing.

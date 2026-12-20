@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="DebugDLL|Win32">
+      <Configuration>DebugDLL</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseDLL|Win32">
+      <Configuration>ReleaseDLL</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="DebugDLL|x64">
+      <Configuration>DebugDLL</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseDLL|x64">
+      <Configuration>ReleaseDLL</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7A8E774E-DD94-43B8-8758-6F9F656CC8D2}</ProjectGuid>
+    <RootNamespace>tremor</RootNamespace>
+  </PropertyGroup>
+  <Import Project="..\..\..\..\hltypes\msvc\props-generic\system.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <Import Project="props\default.props" />
+  <Import Project="..\..\..\..\hltypes\msvc\props-generic\platform-$(Platform).props" />
+  <Import Project="..\..\..\..\hltypes\msvc\props-generic\configurations-static.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\..\..\hltypes\msvc\props-generic\build-defaults.props" />
+  <Import Project="props\configuration.props" />
+  <ItemGroup>
+    <ClCompile Include="..\block.c" />
+    <ClCompile Include="..\codebook.c" />
+    <ClCompile Include="..\floor0.c" />
+    <ClCompile Include="..\floor1.c" />
+    <ClCompile Include="..\info.c" />
+    <ClCompile Include="..\mapping0.c" />
+    <ClCompile Include="..\mdct.c" />
+    <ClCompile Include="..\registry.c" />
+    <ClCompile Include="..\res012.c" />
+    <ClCompile Include="..\sharedbook.c" />
+    <ClCompile Include="..\synthesis.c" />
+    <ClCompile Include="..\vorbisfile.c" />
+    <ClCompile Include="..\window.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\backends.h" />
+    <ClInclude Include="..\block.h" />
+    <ClInclude Include="..\codebook.h" />
+    <ClInclude Include="..\codec_internal.h" />
+    <ClInclude Include="..\config_types.h" />
+    <ClInclude Include="..\ivorbiscodec.h" />
+    <ClInclude Include="..\ivorbisfile.h" />
+    <ClInclude Include="..\lsp_lookup.h" />
+    <ClInclude Include="..\mdct.h" />
+    <ClInclude Include="..\mdct_lookup.h" />
+    <ClInclude Include="..\misc.h" />
+    <ClInclude Include="..\ogg.h" />
+    <ClInclude Include="..\os.h" />
+    <ClInclude Include="..\os_types.h" />
+    <ClInclude Include="..\registry.h" />
+    <ClInclude Include="..\window.h" />
+    <ClInclude Include="..\window_lookup.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\ogg\msvc\libogg.vcxproj">
+      <Project>{15cbfeff-7965-41f5-b4e2-21e8795c9159}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="..\..\..\..\hltypes\msvc\props-generic\final.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,207 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Source Files\audiosystems">
+      <UniqueIdentifier>{a5d68b12-7cd6-482a-a897-31b980118b19}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\audiosources">
+      <UniqueIdentifier>{702009bc-a09b-428c-bcf0-41664c26dbf6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\audiosystems\DirectSound">
+      <UniqueIdentifier>{8b303320-1f39-46e4-9b93-4747f62acf51}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\audiosystems\OpenAL">
+      <UniqueIdentifier>{6061671f-99bf-435a-886b-ac4197d6269b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\audiosystems\SDL">
+      <UniqueIdentifier>{b019b05c-5f5d-45c0-990d-d0c58bb47a63}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{8e56379e-ed92-4bfb-976f-3756a846171d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\audiosystems\NoAudio">
+      <UniqueIdentifier>{682f66b1-c863-4b76-bfc5-49dffdc191ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\audiosystems\AAudio">
+      <UniqueIdentifier>{0d7f5312-1aeb-4d04-97f7-797cf06380d1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\audiosystems\Mixer">
+      <UniqueIdentifier>{3d55e8d9-ae20-4ccc-ab70-96105a301c75}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\audiosystems\CoreAudio">
+      <UniqueIdentifier>{9b408be3-ae56-48b8-a8ac-0afd493943ce}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\src\AudioManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\xal.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Player.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Buffer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\BufferAsync.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Category.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Sound.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Source.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosources\OGG_Source.cpp">
+      <Filter>Source Files\audiosources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosources\SPX_Source.cpp">
+      <Filter>Source Files\audiosources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosources\WAV_Source.cpp">
+      <Filter>Source Files\audiosources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosystems\DirectSound\DirectSound_AudioManager.cpp">
+      <Filter>Source Files\audiosystems\DirectSound</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosystems\DirectSound\DirectSound_Player.cpp">
+      <Filter>Source Files\audiosystems\DirectSound</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosystems\OpenAL\OpenAL_AudioManager.cpp">
+      <Filter>Source Files\audiosystems\OpenAL</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosystems\OpenAL\OpenAL_Player.cpp">
+      <Filter>Source Files\audiosystems\OpenAL</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosystems\SDL\SDL_AudioManager.cpp">
+      <Filter>Source Files\audiosystems\SDL</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosystems\SDL\SDL_Player.cpp">
+      <Filter>Source Files\audiosystems\SDL</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosources\FLAC_Source.cpp">
+      <Filter>Source Files\audiosources</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosystems\NoAudio\NoAudio_AudioManager.cpp">
+      <Filter>Source Files\audiosystems\NoAudio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosystems\NoAudio\NoAudio_Player.cpp">
+      <Filter>Source Files\audiosystems\NoAudio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosystems\AAudio\AAudio_AudioManager.cpp">
+      <Filter>Source Files\audiosystems\AAudio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosystems\Mixer\Mixer_AudioManager.cpp">
+      <Filter>Source Files\audiosystems\Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosystems\Mixer\Mixer_Player.cpp">
+      <Filter>Source Files\audiosystems\Mixer</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosystems\CoreAudio\CoreAudio_AudioManager.cpp">
+      <Filter>Source Files\audiosystems\CoreAudio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\audiosystems\CoreAudio\CoreAudio_Player.cpp">
+      <Filter>Source Files\audiosystems\CoreAudio</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\include\xal\AudioManager.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Buffer.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\BufferAsync.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\xal\Category.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\xal\Player.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\xal\Sound.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Source.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\Utility.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\xal\xal.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\xal\xalExport.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosources\FLAC_Source.h">
+      <Filter>Source Files\audiosources</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosources\OGG_Source.h">
+      <Filter>Source Files\audiosources</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosources\SPX_Source.h">
+      <Filter>Source Files\audiosources</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosources\WAV_Source.h">
+      <Filter>Source Files\audiosources</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosystems\SDL\SDL_AudioManager.h">
+      <Filter>Source Files\audiosystems\SDL</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosystems\SDL\SDL_Player.h">
+      <Filter>Source Files\audiosystems\SDL</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosystems\AAudio\AAudio_AudioManager.h">
+      <Filter>Source Files\audiosystems\AAudio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosystems\Mixer\Mixer_AudioManager.h">
+      <Filter>Source Files\audiosystems\Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosystems\Mixer\Mixer_Player.h">
+      <Filter>Source Files\audiosystems\Mixer</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosystems\CoreAudio\CoreAudio_AudioManager.h">
+      <Filter>Source Files\audiosystems\CoreAudio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosystems\CoreAudio\CoreAudio_Player.h">
+      <Filter>Source Files\audiosystems\CoreAudio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosystems\OpenAL\OpenAL_Player.h">
+      <Filter>Source Files\audiosystems\OpenAL</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosystems\OpenAL\OpenAL_AudioManager.h">
+      <Filter>Source Files\audiosystems\OpenAL</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosystems\NoAudio\NoAudio_Player.h">
+      <Filter>Source Files\audiosystems\NoAudio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosystems\NoAudio\NoAudio_AudioManager.h">
+      <Filter>Source Files\audiosystems\NoAudio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosystems\DirectSound\DirectSound_AudioManager.h">
+      <Filter>Source Files\audiosystems\DirectSound</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\audiosystems\DirectSound\DirectSound_Player.h">
+      <Filter>Source Files\audiosystems\DirectSound</Filter>
+    </ClInclude>
+    <ClInclude Include="..\src\version.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\fileproperties.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>

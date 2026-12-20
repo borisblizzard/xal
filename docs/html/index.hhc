@@ -6,7 +6,7 @@
 <UL>
 <LI><OBJECT type="text/sitemap"><param name="Name" value="Classes"><param name="Local" value="annotated.html"><param name="ImageNumber" value="1"></OBJECT>
   <UL>
-  <LI><OBJECT type="text/sitemap"><param name="Name" value="Class List"><param name="Local" value="annotated.html"><param name="ImageNumber" value="1"></OBJECT>
+  <LI><OBJECT type="text/sitemap"><param name="Name" value="Class List"><param name="Local" value="annotated.html#top"><param name="ImageNumber" value="1"></OBJECT>
     <UL>
     <LI><OBJECT type="text/sitemap"><param name="Name" value="xal"><param name="ImageNumber" value="1"></OBJECT>
       <UL>
@@ -15,41 +15,44 @@
         <LI><OBJECT type="text/sitemap"><param name="Name" value="~AudioManager"><param name="Local" value="classxal_1_1_audio_manager.html#ac49c69ea8fafba7b8d84949bdcb0b952"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioManager"><param name="Local" value="classxal_1_1_audio_manager.html#aa706312170819ccf90de0ed293925757"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_clearMemory"><param name="Local" value="classxal_1_1_audio_manager.html#a1c949837387c95e6a43178336c878b51"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_convertStream"><param name="Local" value="classxal_1_1_audio_manager.html#a2e307583b0da881aa30060a0e72504c1"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_convertStream"><param name="Local" value="classxal_1_1_audio_manager.html#ae92abd6803ab3ab7d182a6b3ba1ea34f"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createBuffer"><param name="Local" value="classxal_1_1_audio_manager.html#a0bb09b00165859707c772d75b6fbc61b"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createBuffer"><param name="Local" value="classxal_1_1_audio_manager.html#a020c51a5e20c83f5af4846a5c65c4c0f"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createCategory"><param name="Local" value="classxal_1_1_audio_manager.html#af7bffc4c87966268297761d17b0ce6e8"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createManagedPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#af8ee8646d9b0762a994a0ad63fc231b5"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#afff46230ed8db5228126eea9e3bbebb6"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSound"><param name="Local" value="classxal_1_1_audio_manager.html#a3cdf7d47b5996ee4d325f6aa220689b6"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSound"><param name="Local" value="classxal_1_1_audio_manager.html#ac24566cf1b3e7c1f2737dfe8bf2bb600"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#a1a2bfdcb446ba78319862a80f4dd244c"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#af101fa425450acfd9c97cafed6489d95"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSource"><param name="Local" value="classxal_1_1_audio_manager.html#a1af2f0c9725162cc4b46e6b9237a6558"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSystemPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#aad998d47978bf8a0dc9808781f403316"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_convertStream"><param name="Local" value="classxal_1_1_audio_manager.html#a2e307583b0da881aa30060a0e72504c1"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createBuffer"><param name="Local" value="classxal_1_1_audio_manager.html#ac9c80cbb51529f6366ef15faae927262"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createBuffer"><param name="Local" value="classxal_1_1_audio_manager.html#a68c8c84248a09f3aae4125d318a274a0"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createCategory"><param name="Local" value="classxal_1_1_audio_manager.html#a25997d956355cfe39e48213fea6abe05"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createManagedPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#a55f6378cda7b8ba8f377dbb56a52172c"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#ac83803ecb64bd253160c854a7680503b"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSound"><param name="Local" value="classxal_1_1_audio_manager.html#af902ef8df8e59fc46dbc9d299459210f"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSound"><param name="Local" value="classxal_1_1_audio_manager.html#a66936643f61aeacedeb405d2c7ae8be9"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#acc91ebf427fa42d1ce7a613a82ae3eaa"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#ab7d290d1d0e6c145420c581637f3b656"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSource"><param name="Local" value="classxal_1_1_audio_manager.html#ac186517aa5c371f1f75fa8115ec7f7ac"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSystemPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#a207391255420e9e69e1e189bcf55862a"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_destroyBuffer"><param name="Local" value="classxal_1_1_audio_manager.html#a2610939acf2b5bbcf07ec02dbb646f61"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_destroyManagedPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#aa5be99ea745799c2aa8e641b53795ff1"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_destroyPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#a5300a0e03441e6da32cac7af00e5557d"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_destroySound"><param name="Local" value="classxal_1_1_audio_manager.html#ae3683ba0a09de7c3fa81e0d1cb712723"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_destroySoundsWithPrefix"><param name="Local" value="classxal_1_1_audio_manager.html#acf6cc9008669e8f4073d8df759804a69"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_fadeGlobalGain"><param name="Local" value="classxal_1_1_audio_manager.html#a8dc5119b61db9ceb984e02aaa91f5bb8"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_getCategory"><param name="Local" value="classxal_1_1_audio_manager.html#a3aff2347297198f3c5fe92c241d18838"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_findLocalizedFilename"><param name="Local" value="classxal_1_1_audio_manager.html#a827ced7a0ae7161024fe17e0a9775f64"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_getCategory"><param name="Local" value="classxal_1_1_audio_manager.html#ae1f300ed028c6963c767e996c5466983"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_getFadingCount"><param name="Local" value="classxal_1_1_audio_manager.html#abdb02d2c60943ab6a09e7be77021f5a2"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_getFadingInCount"><param name="Local" value="classxal_1_1_audio_manager.html#a41e53b4e02617468a1557f099cda0cbc"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_getFadingOutCount"><param name="Local" value="classxal_1_1_audio_manager.html#ada0b5aea7a6556a8374d9f9c4b4b2d41"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_getGlobalGain"><param name="Local" value="classxal_1_1_audio_manager.html#a9c6c2cf6183b52aea495fdf09244ca36"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_getGlobalGainFadeTarget"><param name="Local" value="classxal_1_1_audio_manager.html#a979948095c1edcc042d9115e28f3c04e"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_getPlayers"><param name="Local" value="classxal_1_1_audio_manager.html#a5b9c779ced698a1032e450160c0af5d5"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_getPlayers"><param name="Local" value="classxal_1_1_audio_manager.html#a65c3e61416de1ee5a61862437cb903a7"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_getPlayingCount"><param name="Local" value="classxal_1_1_audio_manager.html#acf15371fe07b02674a1f87031f81a994"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_getSound"><param name="Local" value="classxal_1_1_audio_manager.html#afe9a13952ad476c6d26802fc21c162ee"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_getSounds"><param name="Local" value="classxal_1_1_audio_manager.html#aa4a703f16771d699ac7d01973f4ad725"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_getSound"><param name="Local" value="classxal_1_1_audio_manager.html#a6c9732d7ca64fee33aca67e317dae54a"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_getSounds"><param name="Local" value="classxal_1_1_audio_manager.html#a1882c87e1e1155187c89b4f5f10dc83f"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_hasCategory"><param name="Local" value="classxal_1_1_audio_manager.html#a0216c23f2f4f8933603c9abb152fa26e"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_hasSound"><param name="Local" value="classxal_1_1_audio_manager.html#a1c7cdff7cdaf7c290bab8af0ea949314"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_isAnyFading"><param name="Local" value="classxal_1_1_audio_manager.html#aedd1b5f7233ae31069e73a8e1075ebd3"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_isGlobalGainFading"><param name="Local" value="classxal_1_1_audio_manager.html#a20b312685876f200c8385180a0b156c5"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_play"><param name="Local" value="classxal_1_1_audio_manager.html#a8c8d62533c7edb7abf328436e75e3ca6"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_playAsync"><param name="Local" value="classxal_1_1_audio_manager.html#a2332c21a1b3df5a0aa84b84d2f7263a3"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_play"><param name="Local" value="classxal_1_1_audio_manager.html#a7894225b8513fa7650edcd918f189b00"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_playAsync"><param name="Local" value="classxal_1_1_audio_manager.html#aeb1c43bf441cad7309fa1a2efd723e10"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_reloadLocalizedSounds"><param name="Local" value="classxal_1_1_audio_manager.html#a249117f6dabd5d2ea9a4e446a9fe022a"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_reloadSound"><param name="Local" value="classxal_1_1_audio_manager.html#aae4c22e1eed96002c7b665f456eacac6"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_resumeAudio"><param name="Local" value="classxal_1_1_audio_manager.html#a693abc19c524a2931568b92fa0571a82"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_resumeSystem"><param name="Local" value="classxal_1_1_audio_manager.html#ac95d22979b80f40c882cdd6014670ff9"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_setGlobalGain"><param name="Local" value="classxal_1_1_audio_manager.html#a4d24a89d92b8d2c9da2c1cec94a9df17"><param name="ImageNumber" value="11"></OBJECT>
@@ -61,52 +64,50 @@
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_suspendAudio"><param name="Local" value="classxal_1_1_audio_manager.html#a323158ec22505c437ca93196750040eb"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_suspendSystem"><param name="Local" value="classxal_1_1_audio_manager.html#a39c39d2340b1fd18410bee3811507768"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_update"><param name="Local" value="classxal_1_1_audio_manager.html#aaac6cf31fb6e626e7a3ec1ce9c78d268"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_updateSystem"><param name="Local" value="classxal_1_1_audio_manager.html#a119ab93aae8bb2e4f95472ce761c6d28"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="addAudioExtension"><param name="Local" value="classxal_1_1_audio_manager.html#a2c75fcd2d945d5e3488b50592749b915"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="clear"><param name="Local" value="classxal_1_1_audio_manager.html#a2a11d27105c4a9f2ac4b344a21602227"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="clearMemory"><param name="Local" value="classxal_1_1_audio_manager.html#a9d878fe2eaf65782793df28f1f87ac55"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="createCategory"><param name="Local" value="classxal_1_1_audio_manager.html#a0af6c045590f675276925dc7aedd0684"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="createPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#a8de124eee60863e63177cbc9da201c9e"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="createSound"><param name="Local" value="classxal_1_1_audio_manager.html#adbcd09ac11cdae32718f74047289bffa"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="createSound"><param name="Local" value="classxal_1_1_audio_manager.html#a92ba05c4c11fd7eae7f167f81249d6b8"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#a9f8b713491a7153b54628a79a106a9b5"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#a26167535c03df02a47c5d7cd61bd0e3d"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="createCategory"><param name="Local" value="classxal_1_1_audio_manager.html#ac459e6aa46e2cffdcf06cf0d3c996fb3"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="createPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#abab194e01153ded52918e2f99ea2f451"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="createSound"><param name="Local" value="classxal_1_1_audio_manager.html#acf23254c794e7b2a18b4e8a90cd030a1"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="createSound"><param name="Local" value="classxal_1_1_audio_manager.html#a6cd8decc8624a8c27cbac88ad79ec8aa"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#a82a917c0d4ba87a7b4d855dd630f4c35"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#aca7ac087817b64af0dc5344c6c3e9f3c"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="destroyPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#aaada20f365cecb6b838f78f3209f7387"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="destroySound"><param name="Local" value="classxal_1_1_audio_manager.html#aafbd67821a5bfe4ad39b7624e8e45470"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="destroySoundsWithPrefix"><param name="Local" value="classxal_1_1_audio_manager.html#a11f73198662c34963e57ce1be8485c51"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="fadeGlobalGain"><param name="Local" value="classxal_1_1_audio_manager.html#a2238b57578bc66fe05df72876429bc62"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="findAudioFile"><param name="Local" value="classxal_1_1_audio_manager.html#a9d3da59032a5314ca39cb90f20b02791"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getBackendId"><param name="Local" value="classxal_1_1_audio_manager.html#a4c070c568aa84b7cd2eaf9b31e5f0adb"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getCategory"><param name="Local" value="classxal_1_1_audio_manager.html#a6cb87744d8de1c60fcb27e94192835cc"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getBackendId"><param name="Local" value="classxal_1_1_audio_manager.html#afd0f86bcdd39ab5c4cca890ece5b6768"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getCategory"><param name="Local" value="classxal_1_1_audio_manager.html#abd28e0612f84f29f7104ad52fe3f448b"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="getFadingCount"><param name="Local" value="classxal_1_1_audio_manager.html#ac43ba84a9d9d73d21f33a5756b60cc41"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="getFadingInCount"><param name="Local" value="classxal_1_1_audio_manager.html#a6b9170bf772b1ed9dc2e4346512b6d6f"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="getFadingOutCount"><param name="Local" value="classxal_1_1_audio_manager.html#a52d8f2a3dfe6ef7c4ec9749cf2448bfd"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="getGlobalGain"><param name="Local" value="classxal_1_1_audio_manager.html#acab2455ca01288d5274c4ff9f70b7300"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="getGlobalGainFadeTarget"><param name="Local" value="classxal_1_1_audio_manager.html#a2fa6c926c1fdaff9b471de303abfb36d"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getPlayers"><param name="Local" value="classxal_1_1_audio_manager.html#acfa0e14c0417398212d6e6050282ee5c"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getPlayers"><param name="Local" value="classxal_1_1_audio_manager.html#ab631981f6db35d36f485bc3252ee7335"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="getPlayingCount"><param name="Local" value="classxal_1_1_audio_manager.html#aa38d1cbb23f7d1168f34301dee11c9de"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getSound"><param name="Local" value="classxal_1_1_audio_manager.html#ac9b31f7379903478bed19761ee557d3f"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getSounds"><param name="Local" value="classxal_1_1_audio_manager.html#a6ca1dc837f610b6ae9007849a705d384"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getSound"><param name="Local" value="classxal_1_1_audio_manager.html#a39b2cbaf90655ea6a22ca48eed878ee0"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getSounds"><param name="Local" value="classxal_1_1_audio_manager.html#a4836f74bebf7f2c524c5e0ccda67bee6"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="hasCategory"><param name="Local" value="classxal_1_1_audio_manager.html#a8fb69e91fdc1e6485f1c02e0fdc40cac"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="hasSound"><param name="Local" value="classxal_1_1_audio_manager.html#a07c8ed4ea67962598e8b517f13f325a5"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#a799627a4b165844ef99ce59fb9078b52"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#ad921295e581040fbfbc97228d5d60314"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#a9bfdceab271b65785e2f49637e9b54e8"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#a84fc9eb2e1cedf5e225e032decdfbab3"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#ae26cf0ea47237cde6d71b78436387c50"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#a2ba72bdf28f8b6151a586b3537cbb1fa"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#ae26cf0ea47237cde6d71b78436387c50"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#a799627a4b165844ef99ce59fb9078b52"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#a84fc9eb2e1cedf5e225e032decdfbab3"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#a9bfdceab271b65785e2f49637e9b54e8"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#ad921295e581040fbfbc97228d5d60314"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GETSET"><param name="Local" value="classxal_1_1_audio_manager.html#aca0f12415ff83d9af7dd43e3b1aa76e3"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GETSET"><param name="Local" value="classxal_1_1_audio_manager.html#adfc5976f6968f516413424330206b4c0"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_IS"><param name="Local" value="classxal_1_1_audio_manager.html#a95c6d2d21f3e2a2541391b76d44b26fc"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_IS"><param name="Local" value="classxal_1_1_audio_manager.html#a244f66b91c59c5a2374da22dc89827d2"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="init"><param name="Local" value="classxal_1_1_audio_manager.html#a18a1c835989e3185432b1871c27b5931"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="isAnyFading"><param name="Local" value="classxal_1_1_audio_manager.html#a59710599c96695ce46447921cae668fd"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="isAnyFadingIn"><param name="Local" value="classxal_1_1_audio_manager.html#aa308d0491fe1414f285e9cfa3e6a286d"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="isAnyFadingOut"><param name="Local" value="classxal_1_1_audio_manager.html#aa462ba5b4aeb06a3738adf5a0b441eff"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="isAnyPlaying"><param name="Local" value="classxal_1_1_audio_manager.html#a030b794d00d02a31632980de8a269015"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="isGlobalGainFading"><param name="Local" value="classxal_1_1_audio_manager.html#a67fb1449ec81331e6f03dd130448721b"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="isThreaded"><param name="Local" value="classxal_1_1_audio_manager.html#ad2255317e862990f5c72ea9c35bd244c"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="play"><param name="Local" value="classxal_1_1_audio_manager.html#a8a1fd765aeea7a47069500ae1c46a80d"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="playAsync"><param name="Local" value="classxal_1_1_audio_manager.html#a22adafd69e30bed7e13c69b8edab182a"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="play"><param name="Local" value="classxal_1_1_audio_manager.html#ac75a6740b6afb214d20192b0c8022fe9"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="playAsync"><param name="Local" value="classxal_1_1_audio_manager.html#a5faf49dea68c3dd0b56e1e3958a8ef03"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="reloadLocalizedSounds"><param name="Local" value="classxal_1_1_audio_manager.html#af345893bf8839902a4b416cea732bfed"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="resumeAudio"><param name="Local" value="classxal_1_1_audio_manager.html#aaff31ca0587d92a7002b6c519eb1fe4f"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="setGlobalGain"><param name="Local" value="classxal_1_1_audio_manager.html#a3eb1d6bf3aa914728bf72d3b042f678b"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="stop"><param name="Local" value="classxal_1_1_audio_manager.html#a79cd2f933081d26d39629449fc2b3e71"><param name="ImageNumber" value="11"></OBJECT>
@@ -115,10 +116,6 @@
         <LI><OBJECT type="text/sitemap"><param name="Name" value="stopFirst"><param name="Local" value="classxal_1_1_audio_manager.html#a061131d17603c4a0f33501f70a48277d"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="suspendAudio"><param name="Local" value="classxal_1_1_audio_manager.html#a38f45d1ec12022b5605a6c60093ed7af"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="update"><param name="Local" value="classxal_1_1_audio_manager.html#aae4b76b4231664e6d0356462418ecffc"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="Buffer"><param name="Local" value="classxal_1_1_audio_manager.html#a5ba04a2bf0ca34a0f845cd759950664d"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="Category"><param name="Local" value="classxal_1_1_audio_manager.html#a093ac9fc7a4e58af8ee55c35c8bc1c97"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="Player"><param name="Local" value="classxal_1_1_audio_manager.html#a7f4241aa9ecc051c75f779af132a52ed"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="Sound"><param name="Local" value="classxal_1_1_audio_manager.html#a50914f77c7cf4fb97616c898c5291f4b"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="backendId"><param name="Local" value="classxal_1_1_audio_manager.html#a82a1512581988f7296b9d959c5143452"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="bitsPerSample"><param name="Local" value="classxal_1_1_audio_manager.html#ae58dfc7ef7b32eb66c80205620b604f7"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="buffers"><param name="Local" value="classxal_1_1_audio_manager.html#ac4cbad7c6d440adec70fefab17626d54"><param name="ImageNumber" value="11"></OBJECT>
@@ -132,8 +129,9 @@
         <LI><OBJECT type="text/sitemap"><param name="Name" value="globalGainFadeTarget"><param name="Local" value="classxal_1_1_audio_manager.html#abcae54670caad04f134974a5f40aaf5a"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="globalGainFadeTime"><param name="Local" value="classxal_1_1_audio_manager.html#aabba485402877846842ed6fe08db498a"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="idlePlayerUnloadTime"><param name="Local" value="classxal_1_1_audio_manager.html#a1dedf9dee167e4dff13853823962f4b8"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="localizedFilenames"><param name="Local" value="classxal_1_1_audio_manager.html#ab10d8992b1fb01e34e4fd70e3b0a911a"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="managedPlayers"><param name="Local" value="classxal_1_1_audio_manager.html#a231f79efd2ba5f055fb393b30201d8b4"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="mutex"><param name="Local" value="classxal_1_1_audio_manager.html#ab4dbae63b6664fbf4680ddd21e656ff2"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="mutex"><param name="Local" value="classxal_1_1_audio_manager.html#a227f6d5fdcf3ba17faaa5e8dac01a702"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="name"><param name="Local" value="classxal_1_1_audio_manager.html#a66020746b9b0d9a287d76747cc933ebd"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="players"><param name="Local" value="classxal_1_1_audio_manager.html#a5049816682a9f91dc114b5bd4e3cd5b4"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="samplingRate"><param name="Local" value="classxal_1_1_audio_manager.html#a55010c6e8889606713c8f31620842a62"><param name="ImageNumber" value="11"></OBJECT>
@@ -142,61 +140,31 @@
         <LI><OBJECT type="text/sitemap"><param name="Name" value="suspendedPlayers"><param name="Local" value="classxal_1_1_audio_manager.html#a989f7705df5b49a5283f09689dd02e3d"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="suspendResumeFadeTime"><param name="Local" value="classxal_1_1_audio_manager.html#a43341860ba09a3e3e16ca44a9d823d8e"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="thread"><param name="Local" value="classxal_1_1_audio_manager.html#ab5295ced51c0071bca33c774024f47b2"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="threaded"><param name="Local" value="classxal_1_1_audio_manager.html#a23e9ab23491ab71b744925805a3e2518"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="threadRunning"><param name="Local" value="classxal_1_1_audio_manager.html#a1e9ef8fcaa277084c4d85d84821e87ec"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="updateTime"><param name="Local" value="classxal_1_1_audio_manager.html#abcd3c6ff7ab9b7cf1d78d426bf3ac8ac"><param name="ImageNumber" value="11"></OBJECT>
         </UL>
       <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioSystemType"><param name="Local" value="classxal_1_1_audio_system_type.html"><param name="ImageNumber" value="1"></OBJECT>
         <UL>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioSystemType"><param name="Local" value="classxal_1_1_audio_system_type.html#ad05e451f180762e54fe6ab46726d22ca"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioSystemType"><param name="Local" value="classxal_1_1_audio_system_type.html#ae4ec85c9269990c9be9adbc14284df59"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioSystemType"><param name="Local" value="classxal_1_1_audio_system_type.html#a3874351bbf35cb7ecef112b637162a5e"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioSystemType"><param name="Local" value="classxal_1_1_audio_system_type.html#a34b72e332c033ad60b683d4db13c4716"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_getInstances"><param name="Local" value="classxal_1_1_audio_system_type.html#a8d5c2223250233a996b19e0f82dd2c13"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="next"><param name="Local" value="classxal_1_1_audio_system_type.html#af3b5f6f3073677cfa68170cf2f7db941"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator!="><param name="Local" value="classxal_1_1_audio_system_type.html#a205fb235c11202070409894641903b66"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;"><param name="Local" value="classxal_1_1_audio_system_type.html#a3f45e22e39ab76f2a5c80e2a649650cc"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;="><param name="Local" value="classxal_1_1_audio_system_type.html#accbb8504012f123156d2437e99d549b3"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator=="><param name="Local" value="classxal_1_1_audio_system_type.html#a4a77493f2bab0c95e9f99a3e26afd8de"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;"><param name="Local" value="classxal_1_1_audio_system_type.html#a3c86f5c6cf2463f4b57f6f0549908a2d"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;="><param name="Local" value="classxal_1_1_audio_system_type.html#a28e73c346e5e1d60f01a531ddebd4bd0"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="previous"><param name="Local" value="classxal_1_1_audio_system_type.html#a1ec30c49d9e94f0f48289a6060bf1279"><param name="ImageNumber" value="11"></OBJECT>
         </UL>
       <LI><OBJECT type="text/sitemap"><param name="Name" value="BufferMode"><param name="Local" value="classxal_1_1_buffer_mode.html"><param name="ImageNumber" value="1"></OBJECT>
         <UL>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="BufferMode"><param name="Local" value="classxal_1_1_buffer_mode.html#a4ae3a065af5d380b81be93257914c46b"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="BufferMode"><param name="Local" value="classxal_1_1_buffer_mode.html#a0eeae59ab2e6c0c707f19b337aa87e49"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="BufferMode"><param name="Local" value="classxal_1_1_buffer_mode.html#add474891b1337ea0cc591866703dd203"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="BufferMode"><param name="Local" value="classxal_1_1_buffer_mode.html#aad831b14524f566c64a4bfffd9886aea"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_getInstances"><param name="Local" value="classxal_1_1_buffer_mode.html#abe50238019fc9d1df1c4ce4a41379fae"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="next"><param name="Local" value="classxal_1_1_buffer_mode.html#a3435fa505be39fe46ba2f56ec3862862"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator!="><param name="Local" value="classxal_1_1_buffer_mode.html#a00671b6ca2af116fee5bc741b68b8dba"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;"><param name="Local" value="classxal_1_1_buffer_mode.html#ae48740204bb7a42da774a183a9198485"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;="><param name="Local" value="classxal_1_1_buffer_mode.html#af2dd11609045c00c83a73fb2d3125421"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator=="><param name="Local" value="classxal_1_1_buffer_mode.html#a1c02a164196ebd6edd99728b2e4e9b1c"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;"><param name="Local" value="classxal_1_1_buffer_mode.html#a7430e36e1ea3a40703f0e60f7d016f3a"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;="><param name="Local" value="classxal_1_1_buffer_mode.html#a805eccc20bcece197038ce486353e4be"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="previous"><param name="Local" value="classxal_1_1_buffer_mode.html#ad218816073c7fd59c5b81e8d100ba1c0"><param name="ImageNumber" value="11"></OBJECT>
         </UL>
       <LI><OBJECT type="text/sitemap"><param name="Name" value="Category"><param name="Local" value="classxal_1_1_category.html"><param name="ImageNumber" value="1"></OBJECT>
         <UL>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="Category"><param name="Local" value="classxal_1_1_category.html#adb3843fc6b813cb2559ba562b71b7844"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="~Category"><param name="Local" value="classxal_1_1_category.html#afc2acd5b60487957c9b5efdb9f12f109"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="Category"><param name="Local" value="classxal_1_1_category.html#af53668da44a072fa261dd5ab7461ad36"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_getGain"><param name="Local" value="classxal_1_1_category.html#a56bd69c5a8a448fae444cee52284963d"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_isGainFading"><param name="Local" value="classxal_1_1_category.html#a6c623ff10deffc29aad5fd2cc6a00051"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_setGain"><param name="Local" value="classxal_1_1_category.html#aea9822f357a8267318a45865794171a9"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_update"><param name="Local" value="classxal_1_1_category.html#a851ecd5f456e6b8de6fafd323400d176"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="fadeGain"><param name="Local" value="classxal_1_1_category.html#a61317c26955dd763a1ff77b1ed1184e4"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="getGain"><param name="Local" value="classxal_1_1_category.html#a1e4467543ecd8e35f9b7ae0583af91bc"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_category.html#a7e3a601fbb380025330eba6c70fd1b8a"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_category.html#a1f252eb79b43ae6ee771e110ea867826"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_category.html#a7e3a601fbb380025330eba6c70fd1b8a"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_category.html#a71f4269aade37ed08ac72548f1c96102"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="isGainFading"><param name="Local" value="classxal_1_1_category.html#a3dbcdd2c190e26df7a403a8b0eea4415"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="isMemoryManaged"><param name="Local" value="classxal_1_1_category.html#a92422f93a6fff51de137660e514b899d"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="isStreamed"><param name="Local" value="classxal_1_1_category.html#adf60b608c9e51c492ec0f1c7659c9407"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="setGain"><param name="Local" value="classxal_1_1_category.html#a6bd11649569508277a1b12f62f4c8fac"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioManager"><param name="Local" value="classxal_1_1_category.html#a85edaa7e5c3ae68dabadd5373890591e"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="Player"><param name="Local" value="classxal_1_1_category.html#a7f4241aa9ecc051c75f779af132a52ed"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="bufferMode"><param name="Local" value="classxal_1_1_category.html#ad83537b981f0efab5a78a637a3c6bfa0"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="gain"><param name="Local" value="classxal_1_1_category.html#a5f1a21a0b813ca6982101c590fdda555"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="gainFadeSpeed"><param name="Local" value="classxal_1_1_category.html#a37fc01091478d69a6b5ed5475d39b210"><param name="ImageNumber" value="11"></OBJECT>
@@ -207,25 +175,13 @@
         </UL>
       <LI><OBJECT type="text/sitemap"><param name="Name" value="Format"><param name="Local" value="classxal_1_1_format.html"><param name="ImageNumber" value="1"></OBJECT>
         <UL>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="Format"><param name="Local" value="classxal_1_1_format.html#aa95a134d145b8bb28f6c5184ea90fbf9"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="Format"><param name="Local" value="classxal_1_1_format.html#a14964840452fa6257b393e0a551fd338"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="Format"><param name="Local" value="classxal_1_1_format.html#a8ffad6e7b64151c89207d57b742da389"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="Format"><param name="Local" value="classxal_1_1_format.html#a96c40e71d0eacf64403bf10ccc6b3216"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_getInstances"><param name="Local" value="classxal_1_1_format.html#a2c760ea0e8007bc7767179b4ab0d6e7a"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="next"><param name="Local" value="classxal_1_1_format.html#ab452eb7101089dbb921b56480d6c787a"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator!="><param name="Local" value="classxal_1_1_format.html#a7cda1152a66743e4eadaf87c5bd723fc"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;"><param name="Local" value="classxal_1_1_format.html#ae46122c1a906fe54068f931313abf778"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;="><param name="Local" value="classxal_1_1_format.html#aefb26e867d1f0c2680b3617c0a5d5e93"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator=="><param name="Local" value="classxal_1_1_format.html#a3fafcfce3af74182a9203c1475b4db60"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;"><param name="Local" value="classxal_1_1_format.html#a394943adac5fbf9c0f9ddf9106c12eac"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;="><param name="Local" value="classxal_1_1_format.html#aeb760a455233055e7bf30157d9402b4a"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="previous"><param name="Local" value="classxal_1_1_format.html#a31d60edef94d1ae66c4ae382bd0665e3"><param name="ImageNumber" value="11"></OBJECT>
         </UL>
       <LI><OBJECT type="text/sitemap"><param name="Name" value="Player"><param name="Local" value="classxal_1_1_player.html"><param name="ImageNumber" value="1"></OBJECT>
         <UL>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="Player"><param name="Local" value="classxal_1_1_player.html#a4c0a1eddcb74ee961f2e7466dd7d9700"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="~Player"><param name="Local" value="classxal_1_1_player.html#a42fb799d070600ad31a33fe5f6f17c06"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_calcGain"><param name="Local" value="classxal_1_1_player.html#a4821ac8c30156fa0b69c9e98942db649"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_calcStartOffset"><param name="Local" value="classxal_1_1_player.html#a011acf56d0f7229c4daf528898aa7f65"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_getGain"><param name="Local" value="classxal_1_1_player.html#af3c41e233d1d33e051f3e51c9ef5e691"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_getPitch"><param name="Local" value="classxal_1_1_player.html#a6d0e24a33be1306370a895f915786324"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_isAsyncPlayQueued"><param name="Local" value="classxal_1_1_player.html#a4844acdfb6b39770749b345f2a842515"><param name="ImageNumber" value="11"></OBJECT>
@@ -235,8 +191,8 @@
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_isPaused"><param name="Local" value="classxal_1_1_player.html#a0650a8e94e74d7895f918bf23b39b07c"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_isPlaying"><param name="Local" value="classxal_1_1_player.html#a69dd4d9825f0208fd0642eb70b24ba3f"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_pause"><param name="Local" value="classxal_1_1_player.html#a65a6eb26ab0c4259f7a9df151b79f2f0"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_play"><param name="Local" value="classxal_1_1_player.html#a29a9c8006709148dc8844d8c55886b48"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_playAsync"><param name="Local" value="classxal_1_1_player.html#a4d4cf36838f1406a620e63712edbef5f"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_play"><param name="Local" value="classxal_1_1_player.html#a79a5ba4472a297c698f9ef4825dee551"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_playAsync"><param name="Local" value="classxal_1_1_player.html#a7c04eb14df1d279349b4e326a2fc028c"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_setGain"><param name="Local" value="classxal_1_1_player.html#ae3d968fa4577360ad46706317a568953"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_setPitch"><param name="Local" value="classxal_1_1_player.html#ad52b24fe8fdefe72caa9eef1ab270b54"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_stop"><param name="Local" value="classxal_1_1_player.html#a3fa6cdcafcb790df19b17a11ff10f40e"><param name="ImageNumber" value="11"></OBJECT>
@@ -247,6 +203,7 @@
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemPlay"><param name="Local" value="classxal_1_1_player.html#ab23f268c3198f5e19081db8fc35df2db"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemPrepareBuffer"><param name="Local" value="classxal_1_1_player.html#abfb3e98ad1c57dc05086fb2829cf8cd8"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemPreparePlay"><param name="Local" value="classxal_1_1_player.html#a721406aaa7ac425aaa99150c798521d1"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemReleaseData"><param name="Local" value="classxal_1_1_player.html#ad77ea7eee35e3c6fb652335ed0fc2dd4"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemSetOffset"><param name="Local" value="classxal_1_1_player.html#a366fd06f231f66ddf92e8d77fb6a0b59"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemStop"><param name="Local" value="classxal_1_1_player.html#a149ff063149323d067b22cbf4f908e8d"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemUpdateGain"><param name="Local" value="classxal_1_1_player.html#a7a8f43f32206709430d7fb714971b549"><param name="ImageNumber" value="11"></OBJECT>
@@ -254,17 +211,17 @@
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemUpdatePitch"><param name="Local" value="classxal_1_1_player.html#a809fd9a3b68c60f7c05001e15eff64db"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemUpdateStream"><param name="Local" value="classxal_1_1_player.html#a7549371db8e21fa9f7023aa7a660e9d9"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="_update"><param name="Local" value="classxal_1_1_player.html#a4998ee2f84839ce10c30f91b5b2f7003"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getBufferIdleTime"><param name="Local" value="classxal_1_1_player.html#a43c145039273adeadbd14179c96a4ac6"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getBufferSize"><param name="Local" value="classxal_1_1_player.html#add857566b7fe5079d2c89e24de133e58"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getCategory"><param name="Local" value="classxal_1_1_player.html#addb362d8e39abf55b91b9493bdc68645"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getDuration"><param name="Local" value="classxal_1_1_player.html#a3989eb76cb390b33343d2e43a85a6fb6"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getBufferIdleTime"><param name="Local" value="classxal_1_1_player.html#a2b0983e3ba361d82ef05d732aecaa6d7"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getBufferSize"><param name="Local" value="classxal_1_1_player.html#a389e3207d5f3591c665d5c23df503ceb"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getCategory"><param name="Local" value="classxal_1_1_player.html#a6112b4f8680eb559fa84ff158bc1796e"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getDuration"><param name="Local" value="classxal_1_1_player.html#added82726c473bf912167f412b20afeb"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="getFilename"><param name="Local" value="classxal_1_1_player.html#a451ffec2516e92afe7104cfabc21f61c"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="getGain"><param name="Local" value="classxal_1_1_player.html#aa4400358c9c037917b687adb7cafd451"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="getName"><param name="Local" value="classxal_1_1_player.html#a27a093052527c27186c7cdd89519817b"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="getPitch"><param name="Local" value="classxal_1_1_player.html#a6aed43ff5677c5de1358ff9c53a58541"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="getSamplePosition"><param name="Local" value="classxal_1_1_player.html#a75dbb00e25c46d9b2be6bb0d2df37d36"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getSize"><param name="Local" value="classxal_1_1_player.html#ab831ca48c52f9025ad17e579eb42918d"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getSourceSize"><param name="Local" value="classxal_1_1_player.html#a24586c50b1992991ce1b2d99d566b28a"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getSize"><param name="Local" value="classxal_1_1_player.html#a32fad33b7571a8f2e725a6cd3e5e9a11"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getSourceSize"><param name="Local" value="classxal_1_1_player.html#a5883fa30dbaa3bda336525363de415b5"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="getTimePosition"><param name="Local" value="classxal_1_1_player.html#aafe3d2795b8d070ac36fd47ab40411a0"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_player.html#a67ab6356182a024bb6a911e4ec6189ea"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_IS"><param name="Local" value="classxal_1_1_player.html#a6fa002716ae1260b02dcff7a30049853"><param name="ImageNumber" value="11"></OBJECT>
@@ -275,14 +232,12 @@
         <LI><OBJECT type="text/sitemap"><param name="Name" value="isPaused"><param name="Local" value="classxal_1_1_player.html#a8c7013b807982aba25abd32673c92e70"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="isPlaying"><param name="Local" value="classxal_1_1_player.html#ac5055c91b4c2f41fca5cd6ecf0cf272c"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="pause"><param name="Local" value="classxal_1_1_player.html#a643fc3384144438e65a1a11391b8a323"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="play"><param name="Local" value="classxal_1_1_player.html#a262fe7dd9443e4a9c1bcc60fa842065e"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="playAsync"><param name="Local" value="classxal_1_1_player.html#a4ee3585c0babda1d4e3fc8aac45d7490"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="play"><param name="Local" value="classxal_1_1_player.html#a01a2907a067aa7a1292213845ca12393"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="playAsync"><param name="Local" value="classxal_1_1_player.html#a8a77c5925094bb68c6ccd80a1fd74435"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="setGain"><param name="Local" value="classxal_1_1_player.html#a1b0fc42b0d40cad52b9fe61740303e95"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="setPitch"><param name="Local" value="classxal_1_1_player.html#ab99265f3c74d8158637f0daa9b9dfd14"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="stop"><param name="Local" value="classxal_1_1_player.html#a01553982b99c6599b8ba0197eadcd18c"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioManager"><param name="Local" value="classxal_1_1_player.html#a85edaa7e5c3ae68dabadd5373890591e"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="Category"><param name="Local" value="classxal_1_1_player.html#a093ac9fc7a4e58af8ee55c35c8bc1c97"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="asyncPlayMutex"><param name="Local" value="classxal_1_1_player.html#abc4c8c4621a2f5c69bb8fd784043e0aa"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="asyncPlayMutex"><param name="Local" value="classxal_1_1_player.html#a3965e1e8a362cbf1ca7863c67eeeb128"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="asyncPlayQueued"><param name="Local" value="classxal_1_1_player.html#a58f34ea1f035e6159630467bca4fe9af"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="buffer"><param name="Local" value="classxal_1_1_player.html#abdd2ccc75cd9d602946f67e2f1e90262"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="bufferIndex"><param name="Local" value="classxal_1_1_player.html#a661c90fbbeafa63f9e3d3cd981095700"><param name="ImageNumber" value="11"></OBJECT>
@@ -294,29 +249,33 @@
         <LI><OBJECT type="text/sitemap"><param name="Name" value="offset"><param name="Local" value="classxal_1_1_player.html#a043c9735461974b5b5bb9c3496eed6fa"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="paused"><param name="Local" value="classxal_1_1_player.html#a072c249561b512f88eb9ddef44eb5038"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="pitch"><param name="Local" value="classxal_1_1_player.html#a19de7a8ebdee57cbaa8bf338185e1119"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="playDelay"><param name="Local" value="classxal_1_1_player.html#a51c6d53862f077a4c5eae587330d2987"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="playFadeTime"><param name="Local" value="classxal_1_1_player.html#af9736e814a2b924521bab790f20815ad"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="playOffset"><param name="Local" value="classxal_1_1_player.html#ae4d2fb07c4664b5ee3a61bfcc071cdfa"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="playPending"><param name="Local" value="classxal_1_1_player.html#a37986d748cc0908b09fb4004f756827a"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="processedByteCount"><param name="Local" value="classxal_1_1_player.html#a30951704129b16889eca9749529fb68a"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="sound"><param name="Local" value="classxal_1_1_player.html#abfcf8e8e577aa71e0c8e54845390ebff"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="startOffset"><param name="Local" value="classxal_1_1_player.html#a326885e4acf5f8a33023d85401ab0c27"><param name="ImageNumber" value="11"></OBJECT>
         </UL>
       <LI><OBJECT type="text/sitemap"><param name="Name" value="Sound"><param name="Local" value="classxal_1_1_sound.html"><param name="ImageNumber" value="1"></OBJECT>
         <UL>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="Sound"><param name="Local" value="classxal_1_1_sound.html#aa9406cface2089a15a37facec7a889d3"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="Sound"><param name="Local" value="classxal_1_1_sound.html#a51d8c75cb956dc7771f26e40d5497adb"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="~Sound"><param name="Local" value="classxal_1_1_sound.html#a13f88df0755b7db841b13d35563263a3"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getBitsPerSample"><param name="Local" value="classxal_1_1_sound.html#a1ec3d10605ee86389e0301832f011b0a"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getBufferIdleTime"><param name="Local" value="classxal_1_1_sound.html#a8502599b4a6e677bcb85043e1cf2a639"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getChannels"><param name="Local" value="classxal_1_1_sound.html#ad25b2753230d56d782986985efc9b3c9"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getDuration"><param name="Local" value="classxal_1_1_sound.html#af75559e10540d00fae88cc5ece430c3b"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getBitsPerSample"><param name="Local" value="classxal_1_1_sound.html#ac0e531447ed61e482c7e9e64c5a3a80c"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getBufferIdleTime"><param name="Local" value="classxal_1_1_sound.html#a9226bb32936122b0b6dcb43f329e13e0"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getChannels"><param name="Local" value="classxal_1_1_sound.html#aa84edd8edf9f5133f754ae971553a320"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getDuration"><param name="Local" value="classxal_1_1_sound.html#a0f70f72fe8815f372da30bbe391c0184"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="getFormat"><param name="Local" value="classxal_1_1_sound.html#a9632d02152b7808b8beed067e35ed5ae"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getSamplingRate"><param name="Local" value="classxal_1_1_sound.html#a899ed137055cf66e084a3e715b36ced4"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getSize"><param name="Local" value="classxal_1_1_sound.html#a1c111a9e61c7071ba46a7be4b0526f6e"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="getSourceSize"><param name="Local" value="classxal_1_1_sound.html#a049b18a7b1f92f9dbcc1b29f275d030d"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_sound.html#aed0a1979579dbdab696c609eed8bac91"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_sound.html#a6bdbe4b0e2dbd61e4808ef9e35766bd5"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getSamplingRate"><param name="Local" value="classxal_1_1_sound.html#ab53a6384843ef2f1c2fcbee7e736306f"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getSize"><param name="Local" value="classxal_1_1_sound.html#a392f45720fc339be44e4ede553c62cbb"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="getSourceSize"><param name="Local" value="classxal_1_1_sound.html#a7e55d508e8273b3d59c7c221ebeec5a5"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_sound.html#aed7a8fb512260671e1486c5f2a215ed6"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="isLoaded"><param name="Local" value="classxal_1_1_sound.html#ae92efe44d1de8aa36b6b854badb95986"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_sound.html#a6bdbe4b0e2dbd61e4808ef9e35766bd5"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_sound.html#aed0a1979579dbdab696c609eed8bac91"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="isLoaded"><param name="Local" value="classxal_1_1_sound.html#a1856e3bbc51cd74cc9ecc399c8df816d"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="isStreamed"><param name="Local" value="classxal_1_1_sound.html#aa4f2f4240b3ef615c3b95ecce09f2031"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="readPcmData"><param name="Local" value="classxal_1_1_sound.html#a977ba5bb7f399aba42a419751a4666ed"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="Player"><param name="Local" value="classxal_1_1_sound.html#a7f4241aa9ecc051c75f779af132a52ed"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="buffer"><param name="Local" value="classxal_1_1_sound.html#ac58e5a9f88b5db136d907943f41b2a7d"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="category"><param name="Local" value="classxal_1_1_sound.html#a9f25c6a78d30036d7b49c8e832e7cbfe"><param name="ImageNumber" value="11"></OBJECT>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="filename"><param name="Local" value="classxal_1_1_sound.html#a5dbe88cd033308de56028faa33796cdb"><param name="ImageNumber" value="11"></OBJECT>
@@ -324,40 +283,27 @@
         </UL>
       <LI><OBJECT type="text/sitemap"><param name="Name" value="SourceMode"><param name="Local" value="classxal_1_1_source_mode.html"><param name="ImageNumber" value="1"></OBJECT>
         <UL>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="SourceMode"><param name="Local" value="classxal_1_1_source_mode.html#a037dbd3f532264e7d03cefdbdea94ddc"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="SourceMode"><param name="Local" value="classxal_1_1_source_mode.html#ade8369f885ee96ee7351e6da86b09a05"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="SourceMode"><param name="Local" value="classxal_1_1_source_mode.html#a9ffe8a2edc01bd4a8689df1568fe091d"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="SourceMode"><param name="Local" value="classxal_1_1_source_mode.html#aaf1686972e077d4e384363f572457a27"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="_getInstances"><param name="Local" value="classxal_1_1_source_mode.html#a4dd275e1c1b97511b1dcda685d1ecfc4"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="next"><param name="Local" value="classxal_1_1_source_mode.html#aff4d6a01f0ed92bc7bfde1211dc05edb"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator!="><param name="Local" value="classxal_1_1_source_mode.html#a07ae737f692d4ab5b49093edf4264493"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;"><param name="Local" value="classxal_1_1_source_mode.html#a3a4feac28e9835996029e8571c8b47ec"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;="><param name="Local" value="classxal_1_1_source_mode.html#a247d19bb5ee79a50b041328b1c395581"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator=="><param name="Local" value="classxal_1_1_source_mode.html#a6b5d8361ffee2d98b2ed6637a439c20b"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;"><param name="Local" value="classxal_1_1_source_mode.html#a351cd23fe8b2e1e72a7a18efe137e26e"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;="><param name="Local" value="classxal_1_1_source_mode.html#a44f8e65b1a4fbe92dbd3cea1e3479e7c"><param name="ImageNumber" value="11"></OBJECT>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="previous"><param name="Local" value="classxal_1_1_source_mode.html#a7cc3c7a524384b3a45b07d9d4d49e297"><param name="ImageNumber" value="11"></OBJECT>
         </UL>
       </UL>
     </UL>
   <LI><OBJECT type="text/sitemap"><param name="Name" value="Class Index"><param name="Local" value="classes.html"><param name="ImageNumber" value="11"></OBJECT>
   <LI><OBJECT type="text/sitemap"><param name="Name" value="Class Hierarchy"><param name="Local" value="hierarchy.html"><param name="ImageNumber" value="1"></OBJECT>
     <UL>
-    <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::AudioManager"><param name="Local" value="classxal_1_1_audio_manager.html"><param name="ImageNumber" value="11"></OBJECT>
-    <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::Category"><param name="Local" value="classxal_1_1_category.html"><param name="ImageNumber" value="11"></OBJECT>
-    <LI><OBJECT type="text/sitemap"><param name="Name" value="henum"><param name="ImageNumber" value="1"></OBJECT>
+    <LI><OBJECT type="text/sitemap"><param name="Name" value="hltypes::_TemplateEnumeration"><param name="ImageNumber" value="1"></OBJECT>
       <UL>
       <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::AudioSystemType"><param name="Local" value="classxal_1_1_audio_system_type.html"><param name="ImageNumber" value="11"></OBJECT>
       <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::BufferMode"><param name="Local" value="classxal_1_1_buffer_mode.html"><param name="ImageNumber" value="11"></OBJECT>
       <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::Format"><param name="Local" value="classxal_1_1_format.html"><param name="ImageNumber" value="11"></OBJECT>
       <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::SourceMode"><param name="Local" value="classxal_1_1_source_mode.html"><param name="ImageNumber" value="11"></OBJECT>
       </UL>
+    <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::AudioManager"><param name="Local" value="classxal_1_1_audio_manager.html"><param name="ImageNumber" value="11"></OBJECT>
+    <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::Category"><param name="Local" value="classxal_1_1_category.html"><param name="ImageNumber" value="11"></OBJECT>
     <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::Player"><param name="Local" value="classxal_1_1_player.html"><param name="ImageNumber" value="11"></OBJECT>
     <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::Sound"><param name="Local" value="classxal_1_1_sound.html"><param name="ImageNumber" value="11"></OBJECT>
     </UL>
   <LI><OBJECT type="text/sitemap"><param name="Name" value="Class Members"><param name="Local" value="functions.html"><param name="ImageNumber" value="1"></OBJECT>
     <UL>
-    <LI><OBJECT type="text/sitemap"><param name="Name" value="All"><param name="Local" value="functions.html"><param name="ImageNumber" value="1"></OBJECT>
+    <LI><OBJECT type="text/sitemap"><param name="Name" value="All"><param name="Local" value="functions.html#top"><param name="ImageNumber" value="1"></OBJECT>
       <UL>
       <LI><OBJECT type="text/sitemap"><param name="Name" value="_"><param name="Local" value="functions.html"><param name="ImageNumber" value="11"></OBJECT>
       <LI><OBJECT type="text/sitemap"><param name="Name" value="a"><param name="Local" value="functions_a.html"><param name="ImageNumber" value="11"></OBJECT>
@@ -379,16 +325,15 @@
       <LI><OBJECT type="text/sitemap"><param name="Name" value="t"><param name="Local" value="functions_t.html"><param name="ImageNumber" value="11"></OBJECT>
       <LI><OBJECT type="text/sitemap"><param name="Name" value="u"><param name="Local" value="functions_u.html"><param name="ImageNumber" value="11"></OBJECT>
       <LI><OBJECT type="text/sitemap"><param name="Name" value="w"><param name="Local" value="functions_w.html"><param name="ImageNumber" value="11"></OBJECT>
-      <LI><OBJECT type="text/sitemap"><param name="Name" value="x"><param name="Local" value="functions_x.html"><param name="ImageNumber" value="11"></OBJECT>
-      <LI><OBJECT type="text/sitemap"><param name="Name" value="~"><param name="Local" value="functions_0x7e.html"><param name="ImageNumber" value="11"></OBJECT>
+      <LI><OBJECT type="text/sitemap"><param name="Name" value="~"><param name="Local" value="functions_~.html"><param name="ImageNumber" value="11"></OBJECT>
       </UL>
     <LI><OBJECT type="text/sitemap"><param name="Name" value="Functions"><param name="Local" value="functions_func.html"><param name="ImageNumber" value="11"></OBJECT>
     <LI><OBJECT type="text/sitemap"><param name="Name" value="Variables"><param name="Local" value="functions_vars.html"><param name="ImageNumber" value="11"></OBJECT>
     </UL>
   </UL>
-<LI><OBJECT type="text/sitemap"><param name="Name" value="Files"><param name="ImageNumber" value="1"></OBJECT>
+<LI><OBJECT type="text/sitemap"><param name="Name" value="Files"><param name="Local" value="files.html"><param name="ImageNumber" value="1"></OBJECT>
   <UL>
-  <LI><OBJECT type="text/sitemap"><param name="Name" value="File List"><param name="Local" value="files.html"><param name="ImageNumber" value="1"></OBJECT>
+  <LI><OBJECT type="text/sitemap"><param name="Name" value="File List"><param name="Local" value="files.html#top"><param name="ImageNumber" value="1"></OBJECT>
     <UL>
     <LI><OBJECT type="text/sitemap"><param name="Name" value="include"><param name="Local" value="dir_d44c64559bbebec7f509842c48db8b23.html"><param name="ImageNumber" value="1"></OBJECT>
       <UL>
@@ -396,94 +341,58 @@
         <UL>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioManager.h"><param name="Local" value="_audio_manager_8h.html"><param name="ImageNumber" value="1"></OBJECT>
           <UL>
-          <LI><OBJECT type="text/sitemap"><param name="Name" value="Format"><param name="Local" value="classxal_1_1_format.html"><param name="ImageNumber" value="1"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::Format"><param name="Local" value="classxal_1_1_format.html"><param name="ImageNumber" value="1"></OBJECT>
             <UL>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="Format"><param name="Local" value="classxal_1_1_format.html#aa95a134d145b8bb28f6c5184ea90fbf9"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="Format"><param name="Local" value="classxal_1_1_format.html#a14964840452fa6257b393e0a551fd338"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="Format"><param name="Local" value="classxal_1_1_format.html#a8ffad6e7b64151c89207d57b742da389"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="Format"><param name="Local" value="classxal_1_1_format.html#a96c40e71d0eacf64403bf10ccc6b3216"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_getInstances"><param name="Local" value="classxal_1_1_format.html#a2c760ea0e8007bc7767179b4ab0d6e7a"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="next"><param name="Local" value="classxal_1_1_format.html#ab452eb7101089dbb921b56480d6c787a"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator!="><param name="Local" value="classxal_1_1_format.html#a7cda1152a66743e4eadaf87c5bd723fc"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;"><param name="Local" value="classxal_1_1_format.html#ae46122c1a906fe54068f931313abf778"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;="><param name="Local" value="classxal_1_1_format.html#aefb26e867d1f0c2680b3617c0a5d5e93"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator=="><param name="Local" value="classxal_1_1_format.html#a3fafcfce3af74182a9203c1475b4db60"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;"><param name="Local" value="classxal_1_1_format.html#a394943adac5fbf9c0f9ddf9106c12eac"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;="><param name="Local" value="classxal_1_1_format.html#aeb760a455233055e7bf30157d9402b4a"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="previous"><param name="Local" value="classxal_1_1_format.html#a31d60edef94d1ae66c4ae382bd0665e3"><param name="ImageNumber" value="11"></OBJECT>
             </UL>
-          <LI><OBJECT type="text/sitemap"><param name="Name" value="BufferMode"><param name="Local" value="classxal_1_1_buffer_mode.html"><param name="ImageNumber" value="1"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::BufferMode"><param name="Local" value="classxal_1_1_buffer_mode.html"><param name="ImageNumber" value="1"></OBJECT>
             <UL>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="BufferMode"><param name="Local" value="classxal_1_1_buffer_mode.html#a4ae3a065af5d380b81be93257914c46b"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="BufferMode"><param name="Local" value="classxal_1_1_buffer_mode.html#a0eeae59ab2e6c0c707f19b337aa87e49"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="BufferMode"><param name="Local" value="classxal_1_1_buffer_mode.html#add474891b1337ea0cc591866703dd203"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="BufferMode"><param name="Local" value="classxal_1_1_buffer_mode.html#aad831b14524f566c64a4bfffd9886aea"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_getInstances"><param name="Local" value="classxal_1_1_buffer_mode.html#abe50238019fc9d1df1c4ce4a41379fae"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="next"><param name="Local" value="classxal_1_1_buffer_mode.html#a3435fa505be39fe46ba2f56ec3862862"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator!="><param name="Local" value="classxal_1_1_buffer_mode.html#a00671b6ca2af116fee5bc741b68b8dba"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;"><param name="Local" value="classxal_1_1_buffer_mode.html#ae48740204bb7a42da774a183a9198485"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;="><param name="Local" value="classxal_1_1_buffer_mode.html#af2dd11609045c00c83a73fb2d3125421"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator=="><param name="Local" value="classxal_1_1_buffer_mode.html#a1c02a164196ebd6edd99728b2e4e9b1c"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;"><param name="Local" value="classxal_1_1_buffer_mode.html#a7430e36e1ea3a40703f0e60f7d016f3a"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;="><param name="Local" value="classxal_1_1_buffer_mode.html#a805eccc20bcece197038ce486353e4be"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="previous"><param name="Local" value="classxal_1_1_buffer_mode.html#ad218816073c7fd59c5b81e8d100ba1c0"><param name="ImageNumber" value="11"></OBJECT>
             </UL>
-          <LI><OBJECT type="text/sitemap"><param name="Name" value="SourceMode"><param name="Local" value="classxal_1_1_source_mode.html"><param name="ImageNumber" value="1"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::SourceMode"><param name="Local" value="classxal_1_1_source_mode.html"><param name="ImageNumber" value="1"></OBJECT>
             <UL>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="SourceMode"><param name="Local" value="classxal_1_1_source_mode.html#a037dbd3f532264e7d03cefdbdea94ddc"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="SourceMode"><param name="Local" value="classxal_1_1_source_mode.html#ade8369f885ee96ee7351e6da86b09a05"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="SourceMode"><param name="Local" value="classxal_1_1_source_mode.html#a9ffe8a2edc01bd4a8689df1568fe091d"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="SourceMode"><param name="Local" value="classxal_1_1_source_mode.html#aaf1686972e077d4e384363f572457a27"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_getInstances"><param name="Local" value="classxal_1_1_source_mode.html#a4dd275e1c1b97511b1dcda685d1ecfc4"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="next"><param name="Local" value="classxal_1_1_source_mode.html#aff4d6a01f0ed92bc7bfde1211dc05edb"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator!="><param name="Local" value="classxal_1_1_source_mode.html#a07ae737f692d4ab5b49093edf4264493"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;"><param name="Local" value="classxal_1_1_source_mode.html#a3a4feac28e9835996029e8571c8b47ec"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;="><param name="Local" value="classxal_1_1_source_mode.html#a247d19bb5ee79a50b041328b1c395581"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator=="><param name="Local" value="classxal_1_1_source_mode.html#a6b5d8361ffee2d98b2ed6637a439c20b"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;"><param name="Local" value="classxal_1_1_source_mode.html#a351cd23fe8b2e1e72a7a18efe137e26e"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;="><param name="Local" value="classxal_1_1_source_mode.html#a44f8e65b1a4fbe92dbd3cea1e3479e7c"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="previous"><param name="Local" value="classxal_1_1_source_mode.html#a7cc3c7a524384b3a45b07d9d4d49e297"><param name="ImageNumber" value="11"></OBJECT>
             </UL>
-          <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioManager"><param name="Local" value="classxal_1_1_audio_manager.html"><param name="ImageNumber" value="1"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::AudioManager"><param name="Local" value="classxal_1_1_audio_manager.html"><param name="ImageNumber" value="1"></OBJECT>
             <UL>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="~AudioManager"><param name="Local" value="classxal_1_1_audio_manager.html#ac49c69ea8fafba7b8d84949bdcb0b952"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioManager"><param name="Local" value="classxal_1_1_audio_manager.html#aa706312170819ccf90de0ed293925757"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_clearMemory"><param name="Local" value="classxal_1_1_audio_manager.html#a1c949837387c95e6a43178336c878b51"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_convertStream"><param name="Local" value="classxal_1_1_audio_manager.html#a2e307583b0da881aa30060a0e72504c1"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_convertStream"><param name="Local" value="classxal_1_1_audio_manager.html#ae92abd6803ab3ab7d182a6b3ba1ea34f"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createBuffer"><param name="Local" value="classxal_1_1_audio_manager.html#a0bb09b00165859707c772d75b6fbc61b"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createBuffer"><param name="Local" value="classxal_1_1_audio_manager.html#a020c51a5e20c83f5af4846a5c65c4c0f"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createCategory"><param name="Local" value="classxal_1_1_audio_manager.html#af7bffc4c87966268297761d17b0ce6e8"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createManagedPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#af8ee8646d9b0762a994a0ad63fc231b5"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#afff46230ed8db5228126eea9e3bbebb6"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSound"><param name="Local" value="classxal_1_1_audio_manager.html#a3cdf7d47b5996ee4d325f6aa220689b6"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSound"><param name="Local" value="classxal_1_1_audio_manager.html#ac24566cf1b3e7c1f2737dfe8bf2bb600"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#a1a2bfdcb446ba78319862a80f4dd244c"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#af101fa425450acfd9c97cafed6489d95"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSource"><param name="Local" value="classxal_1_1_audio_manager.html#a1af2f0c9725162cc4b46e6b9237a6558"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSystemPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#aad998d47978bf8a0dc9808781f403316"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_convertStream"><param name="Local" value="classxal_1_1_audio_manager.html#a2e307583b0da881aa30060a0e72504c1"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createBuffer"><param name="Local" value="classxal_1_1_audio_manager.html#ac9c80cbb51529f6366ef15faae927262"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createBuffer"><param name="Local" value="classxal_1_1_audio_manager.html#a68c8c84248a09f3aae4125d318a274a0"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createCategory"><param name="Local" value="classxal_1_1_audio_manager.html#a25997d956355cfe39e48213fea6abe05"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createManagedPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#a55f6378cda7b8ba8f377dbb56a52172c"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#ac83803ecb64bd253160c854a7680503b"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSound"><param name="Local" value="classxal_1_1_audio_manager.html#af902ef8df8e59fc46dbc9d299459210f"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSound"><param name="Local" value="classxal_1_1_audio_manager.html#a66936643f61aeacedeb405d2c7ae8be9"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#acc91ebf427fa42d1ce7a613a82ae3eaa"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#ab7d290d1d0e6c145420c581637f3b656"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSource"><param name="Local" value="classxal_1_1_audio_manager.html#ac186517aa5c371f1f75fa8115ec7f7ac"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_createSystemPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#a207391255420e9e69e1e189bcf55862a"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_destroyBuffer"><param name="Local" value="classxal_1_1_audio_manager.html#a2610939acf2b5bbcf07ec02dbb646f61"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_destroyManagedPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#aa5be99ea745799c2aa8e641b53795ff1"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_destroyPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#a5300a0e03441e6da32cac7af00e5557d"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_destroySound"><param name="Local" value="classxal_1_1_audio_manager.html#ae3683ba0a09de7c3fa81e0d1cb712723"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_destroySoundsWithPrefix"><param name="Local" value="classxal_1_1_audio_manager.html#acf6cc9008669e8f4073d8df759804a69"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_fadeGlobalGain"><param name="Local" value="classxal_1_1_audio_manager.html#a8dc5119b61db9ceb984e02aaa91f5bb8"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_getCategory"><param name="Local" value="classxal_1_1_audio_manager.html#a3aff2347297198f3c5fe92c241d18838"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_findLocalizedFilename"><param name="Local" value="classxal_1_1_audio_manager.html#a827ced7a0ae7161024fe17e0a9775f64"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_getCategory"><param name="Local" value="classxal_1_1_audio_manager.html#ae1f300ed028c6963c767e996c5466983"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_getFadingCount"><param name="Local" value="classxal_1_1_audio_manager.html#abdb02d2c60943ab6a09e7be77021f5a2"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_getFadingInCount"><param name="Local" value="classxal_1_1_audio_manager.html#a41e53b4e02617468a1557f099cda0cbc"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_getFadingOutCount"><param name="Local" value="classxal_1_1_audio_manager.html#ada0b5aea7a6556a8374d9f9c4b4b2d41"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_getGlobalGain"><param name="Local" value="classxal_1_1_audio_manager.html#a9c6c2cf6183b52aea495fdf09244ca36"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_getGlobalGainFadeTarget"><param name="Local" value="classxal_1_1_audio_manager.html#a979948095c1edcc042d9115e28f3c04e"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_getPlayers"><param name="Local" value="classxal_1_1_audio_manager.html#a5b9c779ced698a1032e450160c0af5d5"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_getPlayers"><param name="Local" value="classxal_1_1_audio_manager.html#a65c3e61416de1ee5a61862437cb903a7"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_getPlayingCount"><param name="Local" value="classxal_1_1_audio_manager.html#acf15371fe07b02674a1f87031f81a994"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_getSound"><param name="Local" value="classxal_1_1_audio_manager.html#afe9a13952ad476c6d26802fc21c162ee"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_getSounds"><param name="Local" value="classxal_1_1_audio_manager.html#aa4a703f16771d699ac7d01973f4ad725"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_getSound"><param name="Local" value="classxal_1_1_audio_manager.html#a6c9732d7ca64fee33aca67e317dae54a"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_getSounds"><param name="Local" value="classxal_1_1_audio_manager.html#a1882c87e1e1155187c89b4f5f10dc83f"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_hasCategory"><param name="Local" value="classxal_1_1_audio_manager.html#a0216c23f2f4f8933603c9abb152fa26e"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_hasSound"><param name="Local" value="classxal_1_1_audio_manager.html#a1c7cdff7cdaf7c290bab8af0ea949314"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_isAnyFading"><param name="Local" value="classxal_1_1_audio_manager.html#aedd1b5f7233ae31069e73a8e1075ebd3"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_isGlobalGainFading"><param name="Local" value="classxal_1_1_audio_manager.html#a20b312685876f200c8385180a0b156c5"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_play"><param name="Local" value="classxal_1_1_audio_manager.html#a8c8d62533c7edb7abf328436e75e3ca6"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_playAsync"><param name="Local" value="classxal_1_1_audio_manager.html#a2332c21a1b3df5a0aa84b84d2f7263a3"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_play"><param name="Local" value="classxal_1_1_audio_manager.html#a7894225b8513fa7650edcd918f189b00"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_playAsync"><param name="Local" value="classxal_1_1_audio_manager.html#aeb1c43bf441cad7309fa1a2efd723e10"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_reloadLocalizedSounds"><param name="Local" value="classxal_1_1_audio_manager.html#a249117f6dabd5d2ea9a4e446a9fe022a"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_reloadSound"><param name="Local" value="classxal_1_1_audio_manager.html#aae4c22e1eed96002c7b665f456eacac6"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_resumeAudio"><param name="Local" value="classxal_1_1_audio_manager.html#a693abc19c524a2931568b92fa0571a82"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_resumeSystem"><param name="Local" value="classxal_1_1_audio_manager.html#ac95d22979b80f40c882cdd6014670ff9"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_setGlobalGain"><param name="Local" value="classxal_1_1_audio_manager.html#a4d24a89d92b8d2c9da2c1cec94a9df17"><param name="ImageNumber" value="11"></OBJECT>
@@ -495,52 +404,50 @@
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_suspendAudio"><param name="Local" value="classxal_1_1_audio_manager.html#a323158ec22505c437ca93196750040eb"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_suspendSystem"><param name="Local" value="classxal_1_1_audio_manager.html#a39c39d2340b1fd18410bee3811507768"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_update"><param name="Local" value="classxal_1_1_audio_manager.html#aaac6cf31fb6e626e7a3ec1ce9c78d268"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_updateSystem"><param name="Local" value="classxal_1_1_audio_manager.html#a119ab93aae8bb2e4f95472ce761c6d28"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="addAudioExtension"><param name="Local" value="classxal_1_1_audio_manager.html#a2c75fcd2d945d5e3488b50592749b915"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="clear"><param name="Local" value="classxal_1_1_audio_manager.html#a2a11d27105c4a9f2ac4b344a21602227"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="clearMemory"><param name="Local" value="classxal_1_1_audio_manager.html#a9d878fe2eaf65782793df28f1f87ac55"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="createCategory"><param name="Local" value="classxal_1_1_audio_manager.html#a0af6c045590f675276925dc7aedd0684"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="createPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#a8de124eee60863e63177cbc9da201c9e"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="createSound"><param name="Local" value="classxal_1_1_audio_manager.html#adbcd09ac11cdae32718f74047289bffa"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="createSound"><param name="Local" value="classxal_1_1_audio_manager.html#a92ba05c4c11fd7eae7f167f81249d6b8"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#a9f8b713491a7153b54628a79a106a9b5"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#a26167535c03df02a47c5d7cd61bd0e3d"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="createCategory"><param name="Local" value="classxal_1_1_audio_manager.html#ac459e6aa46e2cffdcf06cf0d3c996fb3"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="createPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#abab194e01153ded52918e2f99ea2f451"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="createSound"><param name="Local" value="classxal_1_1_audio_manager.html#acf23254c794e7b2a18b4e8a90cd030a1"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="createSound"><param name="Local" value="classxal_1_1_audio_manager.html#a6cd8decc8624a8c27cbac88ad79ec8aa"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#a82a917c0d4ba87a7b4d855dd630f4c35"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="createSoundsFromPath"><param name="Local" value="classxal_1_1_audio_manager.html#aca7ac087817b64af0dc5344c6c3e9f3c"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="destroyPlayer"><param name="Local" value="classxal_1_1_audio_manager.html#aaada20f365cecb6b838f78f3209f7387"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="destroySound"><param name="Local" value="classxal_1_1_audio_manager.html#aafbd67821a5bfe4ad39b7624e8e45470"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="destroySoundsWithPrefix"><param name="Local" value="classxal_1_1_audio_manager.html#a11f73198662c34963e57ce1be8485c51"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="fadeGlobalGain"><param name="Local" value="classxal_1_1_audio_manager.html#a2238b57578bc66fe05df72876429bc62"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="findAudioFile"><param name="Local" value="classxal_1_1_audio_manager.html#a9d3da59032a5314ca39cb90f20b02791"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getBackendId"><param name="Local" value="classxal_1_1_audio_manager.html#a4c070c568aa84b7cd2eaf9b31e5f0adb"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getCategory"><param name="Local" value="classxal_1_1_audio_manager.html#a6cb87744d8de1c60fcb27e94192835cc"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getBackendId"><param name="Local" value="classxal_1_1_audio_manager.html#afd0f86bcdd39ab5c4cca890ece5b6768"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getCategory"><param name="Local" value="classxal_1_1_audio_manager.html#abd28e0612f84f29f7104ad52fe3f448b"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="getFadingCount"><param name="Local" value="classxal_1_1_audio_manager.html#ac43ba84a9d9d73d21f33a5756b60cc41"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="getFadingInCount"><param name="Local" value="classxal_1_1_audio_manager.html#a6b9170bf772b1ed9dc2e4346512b6d6f"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="getFadingOutCount"><param name="Local" value="classxal_1_1_audio_manager.html#a52d8f2a3dfe6ef7c4ec9749cf2448bfd"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="getGlobalGain"><param name="Local" value="classxal_1_1_audio_manager.html#acab2455ca01288d5274c4ff9f70b7300"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="getGlobalGainFadeTarget"><param name="Local" value="classxal_1_1_audio_manager.html#a2fa6c926c1fdaff9b471de303abfb36d"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getPlayers"><param name="Local" value="classxal_1_1_audio_manager.html#acfa0e14c0417398212d6e6050282ee5c"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getPlayers"><param name="Local" value="classxal_1_1_audio_manager.html#ab631981f6db35d36f485bc3252ee7335"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="getPlayingCount"><param name="Local" value="classxal_1_1_audio_manager.html#aa38d1cbb23f7d1168f34301dee11c9de"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getSound"><param name="Local" value="classxal_1_1_audio_manager.html#ac9b31f7379903478bed19761ee557d3f"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getSounds"><param name="Local" value="classxal_1_1_audio_manager.html#a6ca1dc837f610b6ae9007849a705d384"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getSound"><param name="Local" value="classxal_1_1_audio_manager.html#a39b2cbaf90655ea6a22ca48eed878ee0"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getSounds"><param name="Local" value="classxal_1_1_audio_manager.html#a4836f74bebf7f2c524c5e0ccda67bee6"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="hasCategory"><param name="Local" value="classxal_1_1_audio_manager.html#a8fb69e91fdc1e6485f1c02e0fdc40cac"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="hasSound"><param name="Local" value="classxal_1_1_audio_manager.html#a07c8ed4ea67962598e8b517f13f325a5"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#a799627a4b165844ef99ce59fb9078b52"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#ad921295e581040fbfbc97228d5d60314"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#a9bfdceab271b65785e2f49637e9b54e8"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#a84fc9eb2e1cedf5e225e032decdfbab3"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#ae26cf0ea47237cde6d71b78436387c50"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#a2ba72bdf28f8b6151a586b3537cbb1fa"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#ae26cf0ea47237cde6d71b78436387c50"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#a799627a4b165844ef99ce59fb9078b52"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#a84fc9eb2e1cedf5e225e032decdfbab3"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#a9bfdceab271b65785e2f49637e9b54e8"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_audio_manager.html#ad921295e581040fbfbc97228d5d60314"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GETSET"><param name="Local" value="classxal_1_1_audio_manager.html#aca0f12415ff83d9af7dd43e3b1aa76e3"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GETSET"><param name="Local" value="classxal_1_1_audio_manager.html#adfc5976f6968f516413424330206b4c0"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_IS"><param name="Local" value="classxal_1_1_audio_manager.html#a95c6d2d21f3e2a2541391b76d44b26fc"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_IS"><param name="Local" value="classxal_1_1_audio_manager.html#a244f66b91c59c5a2374da22dc89827d2"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="init"><param name="Local" value="classxal_1_1_audio_manager.html#a18a1c835989e3185432b1871c27b5931"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="isAnyFading"><param name="Local" value="classxal_1_1_audio_manager.html#a59710599c96695ce46447921cae668fd"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="isAnyFadingIn"><param name="Local" value="classxal_1_1_audio_manager.html#aa308d0491fe1414f285e9cfa3e6a286d"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="isAnyFadingOut"><param name="Local" value="classxal_1_1_audio_manager.html#aa462ba5b4aeb06a3738adf5a0b441eff"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="isAnyPlaying"><param name="Local" value="classxal_1_1_audio_manager.html#a030b794d00d02a31632980de8a269015"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="isGlobalGainFading"><param name="Local" value="classxal_1_1_audio_manager.html#a67fb1449ec81331e6f03dd130448721b"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="isThreaded"><param name="Local" value="classxal_1_1_audio_manager.html#ad2255317e862990f5c72ea9c35bd244c"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="play"><param name="Local" value="classxal_1_1_audio_manager.html#a8a1fd765aeea7a47069500ae1c46a80d"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="playAsync"><param name="Local" value="classxal_1_1_audio_manager.html#a22adafd69e30bed7e13c69b8edab182a"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="play"><param name="Local" value="classxal_1_1_audio_manager.html#ac75a6740b6afb214d20192b0c8022fe9"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="playAsync"><param name="Local" value="classxal_1_1_audio_manager.html#a5faf49dea68c3dd0b56e1e3958a8ef03"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="reloadLocalizedSounds"><param name="Local" value="classxal_1_1_audio_manager.html#af345893bf8839902a4b416cea732bfed"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="resumeAudio"><param name="Local" value="classxal_1_1_audio_manager.html#aaff31ca0587d92a7002b6c519eb1fe4f"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="setGlobalGain"><param name="Local" value="classxal_1_1_audio_manager.html#a3eb1d6bf3aa914728bf72d3b042f678b"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="stop"><param name="Local" value="classxal_1_1_audio_manager.html#a79cd2f933081d26d39629449fc2b3e71"><param name="ImageNumber" value="11"></OBJECT>
@@ -549,10 +456,6 @@
             <LI><OBJECT type="text/sitemap"><param name="Name" value="stopFirst"><param name="Local" value="classxal_1_1_audio_manager.html#a061131d17603c4a0f33501f70a48277d"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="suspendAudio"><param name="Local" value="classxal_1_1_audio_manager.html#a38f45d1ec12022b5605a6c60093ed7af"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="update"><param name="Local" value="classxal_1_1_audio_manager.html#aae4b76b4231664e6d0356462418ecffc"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="Buffer"><param name="Local" value="classxal_1_1_audio_manager.html#a5ba04a2bf0ca34a0f845cd759950664d"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="Category"><param name="Local" value="classxal_1_1_audio_manager.html#a093ac9fc7a4e58af8ee55c35c8bc1c97"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="Player"><param name="Local" value="classxal_1_1_audio_manager.html#a7f4241aa9ecc051c75f779af132a52ed"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="Sound"><param name="Local" value="classxal_1_1_audio_manager.html#a50914f77c7cf4fb97616c898c5291f4b"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="backendId"><param name="Local" value="classxal_1_1_audio_manager.html#a82a1512581988f7296b9d959c5143452"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="bitsPerSample"><param name="Local" value="classxal_1_1_audio_manager.html#ae58dfc7ef7b32eb66c80205620b604f7"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="buffers"><param name="Local" value="classxal_1_1_audio_manager.html#ac4cbad7c6d440adec70fefab17626d54"><param name="ImageNumber" value="11"></OBJECT>
@@ -566,8 +469,9 @@
             <LI><OBJECT type="text/sitemap"><param name="Name" value="globalGainFadeTarget"><param name="Local" value="classxal_1_1_audio_manager.html#abcae54670caad04f134974a5f40aaf5a"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="globalGainFadeTime"><param name="Local" value="classxal_1_1_audio_manager.html#aabba485402877846842ed6fe08db498a"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="idlePlayerUnloadTime"><param name="Local" value="classxal_1_1_audio_manager.html#a1dedf9dee167e4dff13853823962f4b8"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="localizedFilenames"><param name="Local" value="classxal_1_1_audio_manager.html#ab10d8992b1fb01e34e4fd70e3b0a911a"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="managedPlayers"><param name="Local" value="classxal_1_1_audio_manager.html#a231f79efd2ba5f055fb393b30201d8b4"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="mutex"><param name="Local" value="classxal_1_1_audio_manager.html#ab4dbae63b6664fbf4680ddd21e656ff2"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="mutex"><param name="Local" value="classxal_1_1_audio_manager.html#a227f6d5fdcf3ba17faaa5e8dac01a702"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="name"><param name="Local" value="classxal_1_1_audio_manager.html#a66020746b9b0d9a287d76747cc933ebd"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="players"><param name="Local" value="classxal_1_1_audio_manager.html#a5049816682a9f91dc114b5bd4e3cd5b4"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="samplingRate"><param name="Local" value="classxal_1_1_audio_manager.html#a55010c6e8889606713c8f31620842a62"><param name="ImageNumber" value="11"></OBJECT>
@@ -576,33 +480,29 @@
             <LI><OBJECT type="text/sitemap"><param name="Name" value="suspendedPlayers"><param name="Local" value="classxal_1_1_audio_manager.html#a989f7705df5b49a5283f09689dd02e3d"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="suspendResumeFadeTime"><param name="Local" value="classxal_1_1_audio_manager.html#a43341860ba09a3e3e16ca44a9d823d8e"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="thread"><param name="Local" value="classxal_1_1_audio_manager.html#ab5295ced51c0071bca33c774024f47b2"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="threaded"><param name="Local" value="classxal_1_1_audio_manager.html#a23e9ab23491ab71b744925805a3e2518"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="threadRunning"><param name="Local" value="classxal_1_1_audio_manager.html#a1e9ef8fcaa277084c4d85d84821e87ec"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="updateTime"><param name="Local" value="classxal_1_1_audio_manager.html#abcd3c6ff7ab9b7cf1d78d426bf3ac8ac"><param name="ImageNumber" value="11"></OBJECT>
             </UL>
-          <LI><OBJECT type="text/sitemap"><param name="Name" value="manager"><param name="Local" value="_audio_manager_8h.html#ab232638db70c21cdc72579ac111f9cef"><param name="ImageNumber" value="11"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::manager"><param name="Local" value="_audio_manager_8h.html#ab232638db70c21cdc72579ac111f9cef"><param name="ImageNumber" value="11"></OBJECT>
           </UL>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="Category.h"><param name="Local" value="_category_8h.html"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="Category.h"><param name="Local" value="_category_8h.html"><param name="ImageNumber" value="1"></OBJECT>
           <UL>
-          <LI><OBJECT type="text/sitemap"><param name="Name" value="Category"><param name="Local" value="classxal_1_1_category.html"><param name="ImageNumber" value="1"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::Category"><param name="Local" value="classxal_1_1_category.html"><param name="ImageNumber" value="1"></OBJECT>
             <UL>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="Category"><param name="Local" value="classxal_1_1_category.html#adb3843fc6b813cb2559ba562b71b7844"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="~Category"><param name="Local" value="classxal_1_1_category.html#afc2acd5b60487957c9b5efdb9f12f109"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="Category"><param name="Local" value="classxal_1_1_category.html#af53668da44a072fa261dd5ab7461ad36"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_getGain"><param name="Local" value="classxal_1_1_category.html#a56bd69c5a8a448fae444cee52284963d"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_isGainFading"><param name="Local" value="classxal_1_1_category.html#a6c623ff10deffc29aad5fd2cc6a00051"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_setGain"><param name="Local" value="classxal_1_1_category.html#aea9822f357a8267318a45865794171a9"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_update"><param name="Local" value="classxal_1_1_category.html#a851ecd5f456e6b8de6fafd323400d176"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="fadeGain"><param name="Local" value="classxal_1_1_category.html#a61317c26955dd763a1ff77b1ed1184e4"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="getGain"><param name="Local" value="classxal_1_1_category.html#a1e4467543ecd8e35f9b7ae0583af91bc"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_category.html#a7e3a601fbb380025330eba6c70fd1b8a"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_category.html#a1f252eb79b43ae6ee771e110ea867826"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_category.html#a7e3a601fbb380025330eba6c70fd1b8a"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_category.html#a71f4269aade37ed08ac72548f1c96102"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="isGainFading"><param name="Local" value="classxal_1_1_category.html#a3dbcdd2c190e26df7a403a8b0eea4415"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="isMemoryManaged"><param name="Local" value="classxal_1_1_category.html#a92422f93a6fff51de137660e514b899d"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="isStreamed"><param name="Local" value="classxal_1_1_category.html#adf60b608c9e51c492ec0f1c7659c9407"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="setGain"><param name="Local" value="classxal_1_1_category.html#a6bd11649569508277a1b12f62f4c8fac"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioManager"><param name="Local" value="classxal_1_1_category.html#a85edaa7e5c3ae68dabadd5373890591e"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="Player"><param name="Local" value="classxal_1_1_category.html#a7f4241aa9ecc051c75f779af132a52ed"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="bufferMode"><param name="Local" value="classxal_1_1_category.html#ad83537b981f0efab5a78a637a3c6bfa0"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="gain"><param name="Local" value="classxal_1_1_category.html#a5f1a21a0b813ca6982101c590fdda555"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="gainFadeSpeed"><param name="Local" value="classxal_1_1_category.html#a37fc01091478d69a6b5ed5475d39b210"><param name="ImageNumber" value="11"></OBJECT>
@@ -612,13 +512,14 @@
             <LI><OBJECT type="text/sitemap"><param name="Name" value="sourceMode"><param name="Local" value="classxal_1_1_category.html#aefac1d3a8f210d998e0d24d8cee57dc5"><param name="ImageNumber" value="11"></OBJECT>
             </UL>
           </UL>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="Player.h"><param name="Local" value="_player_8h.html"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="Player.h"><param name="Local" value="_player_8h.html"><param name="ImageNumber" value="1"></OBJECT>
           <UL>
-          <LI><OBJECT type="text/sitemap"><param name="Name" value="Player"><param name="Local" value="classxal_1_1_player.html"><param name="ImageNumber" value="1"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::Player"><param name="Local" value="classxal_1_1_player.html"><param name="ImageNumber" value="1"></OBJECT>
             <UL>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="Player"><param name="Local" value="classxal_1_1_player.html#a4c0a1eddcb74ee961f2e7466dd7d9700"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="~Player"><param name="Local" value="classxal_1_1_player.html#a42fb799d070600ad31a33fe5f6f17c06"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_calcGain"><param name="Local" value="classxal_1_1_player.html#a4821ac8c30156fa0b69c9e98942db649"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_calcStartOffset"><param name="Local" value="classxal_1_1_player.html#a011acf56d0f7229c4daf528898aa7f65"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_getGain"><param name="Local" value="classxal_1_1_player.html#af3c41e233d1d33e051f3e51c9ef5e691"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_getPitch"><param name="Local" value="classxal_1_1_player.html#a6d0e24a33be1306370a895f915786324"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_isAsyncPlayQueued"><param name="Local" value="classxal_1_1_player.html#a4844acdfb6b39770749b345f2a842515"><param name="ImageNumber" value="11"></OBJECT>
@@ -628,8 +529,8 @@
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_isPaused"><param name="Local" value="classxal_1_1_player.html#a0650a8e94e74d7895f918bf23b39b07c"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_isPlaying"><param name="Local" value="classxal_1_1_player.html#a69dd4d9825f0208fd0642eb70b24ba3f"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_pause"><param name="Local" value="classxal_1_1_player.html#a65a6eb26ab0c4259f7a9df151b79f2f0"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_play"><param name="Local" value="classxal_1_1_player.html#a29a9c8006709148dc8844d8c55886b48"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_playAsync"><param name="Local" value="classxal_1_1_player.html#a4d4cf36838f1406a620e63712edbef5f"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_play"><param name="Local" value="classxal_1_1_player.html#a79a5ba4472a297c698f9ef4825dee551"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_playAsync"><param name="Local" value="classxal_1_1_player.html#a7c04eb14df1d279349b4e326a2fc028c"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_setGain"><param name="Local" value="classxal_1_1_player.html#ae3d968fa4577360ad46706317a568953"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_setPitch"><param name="Local" value="classxal_1_1_player.html#ad52b24fe8fdefe72caa9eef1ab270b54"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_stop"><param name="Local" value="classxal_1_1_player.html#a3fa6cdcafcb790df19b17a11ff10f40e"><param name="ImageNumber" value="11"></OBJECT>
@@ -640,6 +541,7 @@
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemPlay"><param name="Local" value="classxal_1_1_player.html#ab23f268c3198f5e19081db8fc35df2db"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemPrepareBuffer"><param name="Local" value="classxal_1_1_player.html#abfb3e98ad1c57dc05086fb2829cf8cd8"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemPreparePlay"><param name="Local" value="classxal_1_1_player.html#a721406aaa7ac425aaa99150c798521d1"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemReleaseData"><param name="Local" value="classxal_1_1_player.html#ad77ea7eee35e3c6fb652335ed0fc2dd4"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemSetOffset"><param name="Local" value="classxal_1_1_player.html#a366fd06f231f66ddf92e8d77fb6a0b59"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemStop"><param name="Local" value="classxal_1_1_player.html#a149ff063149323d067b22cbf4f908e8d"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemUpdateGain"><param name="Local" value="classxal_1_1_player.html#a7a8f43f32206709430d7fb714971b549"><param name="ImageNumber" value="11"></OBJECT>
@@ -647,17 +549,17 @@
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemUpdatePitch"><param name="Local" value="classxal_1_1_player.html#a809fd9a3b68c60f7c05001e15eff64db"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_systemUpdateStream"><param name="Local" value="classxal_1_1_player.html#a7549371db8e21fa9f7023aa7a660e9d9"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="_update"><param name="Local" value="classxal_1_1_player.html#a4998ee2f84839ce10c30f91b5b2f7003"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getBufferIdleTime"><param name="Local" value="classxal_1_1_player.html#a43c145039273adeadbd14179c96a4ac6"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getBufferSize"><param name="Local" value="classxal_1_1_player.html#add857566b7fe5079d2c89e24de133e58"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getCategory"><param name="Local" value="classxal_1_1_player.html#addb362d8e39abf55b91b9493bdc68645"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getDuration"><param name="Local" value="classxal_1_1_player.html#a3989eb76cb390b33343d2e43a85a6fb6"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getBufferIdleTime"><param name="Local" value="classxal_1_1_player.html#a2b0983e3ba361d82ef05d732aecaa6d7"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getBufferSize"><param name="Local" value="classxal_1_1_player.html#a389e3207d5f3591c665d5c23df503ceb"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getCategory"><param name="Local" value="classxal_1_1_player.html#a6112b4f8680eb559fa84ff158bc1796e"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getDuration"><param name="Local" value="classxal_1_1_player.html#added82726c473bf912167f412b20afeb"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="getFilename"><param name="Local" value="classxal_1_1_player.html#a451ffec2516e92afe7104cfabc21f61c"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="getGain"><param name="Local" value="classxal_1_1_player.html#aa4400358c9c037917b687adb7cafd451"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="getName"><param name="Local" value="classxal_1_1_player.html#a27a093052527c27186c7cdd89519817b"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="getPitch"><param name="Local" value="classxal_1_1_player.html#a6aed43ff5677c5de1358ff9c53a58541"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="getSamplePosition"><param name="Local" value="classxal_1_1_player.html#a75dbb00e25c46d9b2be6bb0d2df37d36"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getSize"><param name="Local" value="classxal_1_1_player.html#ab831ca48c52f9025ad17e579eb42918d"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getSourceSize"><param name="Local" value="classxal_1_1_player.html#a24586c50b1992991ce1b2d99d566b28a"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getSize"><param name="Local" value="classxal_1_1_player.html#a32fad33b7571a8f2e725a6cd3e5e9a11"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getSourceSize"><param name="Local" value="classxal_1_1_player.html#a5883fa30dbaa3bda336525363de415b5"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="getTimePosition"><param name="Local" value="classxal_1_1_player.html#aafe3d2795b8d070ac36fd47ab40411a0"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_player.html#a67ab6356182a024bb6a911e4ec6189ea"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_IS"><param name="Local" value="classxal_1_1_player.html#a6fa002716ae1260b02dcff7a30049853"><param name="ImageNumber" value="11"></OBJECT>
@@ -668,14 +570,12 @@
             <LI><OBJECT type="text/sitemap"><param name="Name" value="isPaused"><param name="Local" value="classxal_1_1_player.html#a8c7013b807982aba25abd32673c92e70"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="isPlaying"><param name="Local" value="classxal_1_1_player.html#ac5055c91b4c2f41fca5cd6ecf0cf272c"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="pause"><param name="Local" value="classxal_1_1_player.html#a643fc3384144438e65a1a11391b8a323"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="play"><param name="Local" value="classxal_1_1_player.html#a262fe7dd9443e4a9c1bcc60fa842065e"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="playAsync"><param name="Local" value="classxal_1_1_player.html#a4ee3585c0babda1d4e3fc8aac45d7490"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="play"><param name="Local" value="classxal_1_1_player.html#a01a2907a067aa7a1292213845ca12393"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="playAsync"><param name="Local" value="classxal_1_1_player.html#a8a77c5925094bb68c6ccd80a1fd74435"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="setGain"><param name="Local" value="classxal_1_1_player.html#a1b0fc42b0d40cad52b9fe61740303e95"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="setPitch"><param name="Local" value="classxal_1_1_player.html#ab99265f3c74d8158637f0daa9b9dfd14"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="stop"><param name="Local" value="classxal_1_1_player.html#a01553982b99c6599b8ba0197eadcd18c"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioManager"><param name="Local" value="classxal_1_1_player.html#a85edaa7e5c3ae68dabadd5373890591e"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="Category"><param name="Local" value="classxal_1_1_player.html#a093ac9fc7a4e58af8ee55c35c8bc1c97"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="asyncPlayMutex"><param name="Local" value="classxal_1_1_player.html#abc4c8c4621a2f5c69bb8fd784043e0aa"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="asyncPlayMutex"><param name="Local" value="classxal_1_1_player.html#a3965e1e8a362cbf1ca7863c67eeeb128"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="asyncPlayQueued"><param name="Local" value="classxal_1_1_player.html#a58f34ea1f035e6159630467bca4fe9af"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="buffer"><param name="Local" value="classxal_1_1_player.html#abdd2ccc75cd9d602946f67e2f1e90262"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="bufferIndex"><param name="Local" value="classxal_1_1_player.html#a661c90fbbeafa63f9e3d3cd981095700"><param name="ImageNumber" value="11"></OBJECT>
@@ -687,32 +587,36 @@
             <LI><OBJECT type="text/sitemap"><param name="Name" value="offset"><param name="Local" value="classxal_1_1_player.html#a043c9735461974b5b5bb9c3496eed6fa"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="paused"><param name="Local" value="classxal_1_1_player.html#a072c249561b512f88eb9ddef44eb5038"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="pitch"><param name="Local" value="classxal_1_1_player.html#a19de7a8ebdee57cbaa8bf338185e1119"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="playDelay"><param name="Local" value="classxal_1_1_player.html#a51c6d53862f077a4c5eae587330d2987"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="playFadeTime"><param name="Local" value="classxal_1_1_player.html#af9736e814a2b924521bab790f20815ad"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="playOffset"><param name="Local" value="classxal_1_1_player.html#ae4d2fb07c4664b5ee3a61bfcc071cdfa"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="playPending"><param name="Local" value="classxal_1_1_player.html#a37986d748cc0908b09fb4004f756827a"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="processedByteCount"><param name="Local" value="classxal_1_1_player.html#a30951704129b16889eca9749529fb68a"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="sound"><param name="Local" value="classxal_1_1_player.html#abfcf8e8e577aa71e0c8e54845390ebff"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="startOffset"><param name="Local" value="classxal_1_1_player.html#a326885e4acf5f8a33023d85401ab0c27"><param name="ImageNumber" value="11"></OBJECT>
             </UL>
           </UL>
-        <LI><OBJECT type="text/sitemap"><param name="Name" value="Sound.h"><param name="Local" value="_sound_8h.html"><param name="ImageNumber" value="11"></OBJECT>
+        <LI><OBJECT type="text/sitemap"><param name="Name" value="Sound.h"><param name="Local" value="_sound_8h.html"><param name="ImageNumber" value="1"></OBJECT>
           <UL>
-          <LI><OBJECT type="text/sitemap"><param name="Name" value="Sound"><param name="Local" value="classxal_1_1_sound.html"><param name="ImageNumber" value="1"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::Sound"><param name="Local" value="classxal_1_1_sound.html"><param name="ImageNumber" value="1"></OBJECT>
             <UL>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="Sound"><param name="Local" value="classxal_1_1_sound.html#aa9406cface2089a15a37facec7a889d3"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="Sound"><param name="Local" value="classxal_1_1_sound.html#a51d8c75cb956dc7771f26e40d5497adb"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="~Sound"><param name="Local" value="classxal_1_1_sound.html#a13f88df0755b7db841b13d35563263a3"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getBitsPerSample"><param name="Local" value="classxal_1_1_sound.html#a1ec3d10605ee86389e0301832f011b0a"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getBufferIdleTime"><param name="Local" value="classxal_1_1_sound.html#a8502599b4a6e677bcb85043e1cf2a639"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getChannels"><param name="Local" value="classxal_1_1_sound.html#ad25b2753230d56d782986985efc9b3c9"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getDuration"><param name="Local" value="classxal_1_1_sound.html#af75559e10540d00fae88cc5ece430c3b"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getBitsPerSample"><param name="Local" value="classxal_1_1_sound.html#ac0e531447ed61e482c7e9e64c5a3a80c"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getBufferIdleTime"><param name="Local" value="classxal_1_1_sound.html#a9226bb32936122b0b6dcb43f329e13e0"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getChannels"><param name="Local" value="classxal_1_1_sound.html#aa84edd8edf9f5133f754ae971553a320"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getDuration"><param name="Local" value="classxal_1_1_sound.html#a0f70f72fe8815f372da30bbe391c0184"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="getFormat"><param name="Local" value="classxal_1_1_sound.html#a9632d02152b7808b8beed067e35ed5ae"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getSamplingRate"><param name="Local" value="classxal_1_1_sound.html#a899ed137055cf66e084a3e715b36ced4"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getSize"><param name="Local" value="classxal_1_1_sound.html#a1c111a9e61c7071ba46a7be4b0526f6e"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="getSourceSize"><param name="Local" value="classxal_1_1_sound.html#a049b18a7b1f92f9dbcc1b29f275d030d"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_sound.html#aed0a1979579dbdab696c609eed8bac91"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_sound.html#a6bdbe4b0e2dbd61e4808ef9e35766bd5"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getSamplingRate"><param name="Local" value="classxal_1_1_sound.html#ab53a6384843ef2f1c2fcbee7e736306f"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getSize"><param name="Local" value="classxal_1_1_sound.html#a392f45720fc339be44e4ede553c62cbb"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="getSourceSize"><param name="Local" value="classxal_1_1_sound.html#a7e55d508e8273b3d59c7c221ebeec5a5"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_sound.html#aed7a8fb512260671e1486c5f2a215ed6"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="isLoaded"><param name="Local" value="classxal_1_1_sound.html#ae92efe44d1de8aa36b6b854badb95986"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_sound.html#a6bdbe4b0e2dbd61e4808ef9e35766bd5"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="HL_DEFINE_GET"><param name="Local" value="classxal_1_1_sound.html#aed0a1979579dbdab696c609eed8bac91"><param name="ImageNumber" value="11"></OBJECT>
+            <LI><OBJECT type="text/sitemap"><param name="Name" value="isLoaded"><param name="Local" value="classxal_1_1_sound.html#a1856e3bbc51cd74cc9ecc399c8df816d"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="isStreamed"><param name="Local" value="classxal_1_1_sound.html#aa4f2f4240b3ef615c3b95ecce09f2031"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="readPcmData"><param name="Local" value="classxal_1_1_sound.html#a977ba5bb7f399aba42a419751a4666ed"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="Player"><param name="Local" value="classxal_1_1_sound.html#a7f4241aa9ecc051c75f779af132a52ed"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="buffer"><param name="Local" value="classxal_1_1_sound.html#ac58e5a9f88b5db136d907943f41b2a7d"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="category"><param name="Local" value="classxal_1_1_sound.html#a9f25c6a78d30036d7b49c8e832e7cbfe"><param name="ImageNumber" value="11"></OBJECT>
             <LI><OBJECT type="text/sitemap"><param name="Name" value="filename"><param name="Local" value="classxal_1_1_sound.html#a5dbe88cd033308de56028faa33796cdb"><param name="ImageNumber" value="11"></OBJECT>
@@ -721,26 +625,22 @@
           </UL>
         <LI><OBJECT type="text/sitemap"><param name="Name" value="xal.h"><param name="Local" value="xal_8h.html"><param name="ImageNumber" value="1"></OBJECT>
           <UL>
-          <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioSystemType"><param name="Local" value="classxal_1_1_audio_system_type.html"><param name="ImageNumber" value="1"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::AudioSystemType"><param name="Local" value="classxal_1_1_audio_system_type.html"><param name="ImageNumber" value="1"></OBJECT>
             <UL>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioSystemType"><param name="Local" value="classxal_1_1_audio_system_type.html#ad05e451f180762e54fe6ab46726d22ca"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioSystemType"><param name="Local" value="classxal_1_1_audio_system_type.html#ae4ec85c9269990c9be9adbc14284df59"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioSystemType"><param name="Local" value="classxal_1_1_audio_system_type.html#a3874351bbf35cb7ecef112b637162a5e"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="AudioSystemType"><param name="Local" value="classxal_1_1_audio_system_type.html#a34b72e332c033ad60b683d4db13c4716"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="_getInstances"><param name="Local" value="classxal_1_1_audio_system_type.html#a8d5c2223250233a996b19e0f82dd2c13"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="next"><param name="Local" value="classxal_1_1_audio_system_type.html#af3b5f6f3073677cfa68170cf2f7db941"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator!="><param name="Local" value="classxal_1_1_audio_system_type.html#a205fb235c11202070409894641903b66"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;"><param name="Local" value="classxal_1_1_audio_system_type.html#a3f45e22e39ab76f2a5c80e2a649650cc"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&lt;="><param name="Local" value="classxal_1_1_audio_system_type.html#accbb8504012f123156d2437e99d549b3"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator=="><param name="Local" value="classxal_1_1_audio_system_type.html#a4a77493f2bab0c95e9f99a3e26afd8de"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;"><param name="Local" value="classxal_1_1_audio_system_type.html#a3c86f5c6cf2463f4b57f6f0549908a2d"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="operator&gt;="><param name="Local" value="classxal_1_1_audio_system_type.html#a28e73c346e5e1d60f01a531ddebd4bd0"><param name="ImageNumber" value="11"></OBJECT>
-            <LI><OBJECT type="text/sitemap"><param name="Name" value="previous"><param name="Local" value="classxal_1_1_audio_system_type.html#a1ec30c49d9e94f0f48289a6060bf1279"><param name="ImageNumber" value="11"></OBJECT>
             </UL>
-          <LI><OBJECT type="text/sitemap"><param name="Name" value="destroy"><param name="Local" value="xal_8h.html#ac9e8ce038e21d375e54a9ae11dc565b5"><param name="ImageNumber" value="11"></OBJECT>
-          <LI><OBJECT type="text/sitemap"><param name="Name" value="hasAudioSystem"><param name="Local" value="xal_8h.html#a5b854902c56cc9f2deb63a568d304c55"><param name="ImageNumber" value="11"></OBJECT>
-          <LI><OBJECT type="text/sitemap"><param name="Name" value="init"><param name="Local" value="xal_8h.html#ac0433893a83f9826726d8ada67e4e304"><param name="ImageNumber" value="11"></OBJECT>
-          <LI><OBJECT type="text/sitemap"><param name="Name" value="logTag"><param name="Local" value="xal_8h.html#a9824af317e9a873103780e341eae3b29"><param name="ImageNumber" value="11"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::destroy"><param name="Local" value="xal_8h.html#ac9e8ce038e21d375e54a9ae11dc565b5"><param name="ImageNumber" value="11"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::getDefaultLocalization"><param name="Local" value="xal_8h.html#a5b7769f72378c265cde84512f45e2c5a"><param name="ImageNumber" value="11"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::getLocalization"><param name="Local" value="xal_8h.html#a0347449af3997611d45cf11b7b3e8655"><param name="ImageNumber" value="11"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::getSupportedLocalizations"><param name="Local" value="xal_8h.html#af1fd4bdc45a1c8e9c641e03dc41e3ec9"><param name="ImageNumber" value="11"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::hasAudioSystem"><param name="Local" value="xal_8h.html#a5b854902c56cc9f2deb63a568d304c55"><param name="ImageNumber" value="11"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::init"><param name="Local" value="xal_8h.html#ac0433893a83f9826726d8ada67e4e304"><param name="ImageNumber" value="11"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::isLowLatency"><param name="Local" value="xal_8h.html#a7bd106f167711bb76541cf1afdd33879"><param name="ImageNumber" value="11"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::setDefaultLocalization"><param name="Local" value="xal_8h.html#a148097a7fbb8ccea2815f4d66702c9f4"><param name="ImageNumber" value="11"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::setLocalization"><param name="Local" value="xal_8h.html#a8f54f1fd9ad44b7aeb8a7ac29e13f067"><param name="ImageNumber" value="11"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::setLowLatency"><param name="Local" value="xal_8h.html#a85d62559fc2fb3387073d8bc1d51843b"><param name="ImageNumber" value="11"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::setSupportedLocalizations"><param name="Local" value="xal_8h.html#a3138fc315736551c6caa0d773eab5259"><param name="ImageNumber" value="11"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::logTag"><param name="Local" value="xal_8h.html#a60b1748aaa472f32529f4c72a5f41931"><param name="ImageNumber" value="11"></OBJECT>
+          <LI><OBJECT type="text/sitemap"><param name="Name" value="xal::version"><param name="Local" value="xal_8h.html#a011894a460fa1fff25f4a08aa74a8fdc"><param name="ImageNumber" value="11"></OBJECT>
           </UL>
         </UL>
       </UL>

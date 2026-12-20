@@ -1,21 +1,13 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
-/// 
-/// @section DESCRIPTION
-/// 
-/// Represents an implementation of the Player for DirectSound.
 
 #ifdef _DIRECTSOUND
 #ifndef XAL_DIRECTSOUND_PLAYER_H
 #define XAL_DIRECTSOUND_PLAYER_H
 
-#include "Player.h"
-#include "xalExport.h"
+#include "xal/Player.h"
 
 struct IDirectSoundBuffer;
 
@@ -24,30 +16,34 @@ namespace xal
 	class Buffer;
 	class Sound;
 
-	class xalExport DirectSound_Player : public Player
+	class DirectSound_Player : public Player
 	{
 	public:
 		DirectSound_Player(Sound* sound);
 		~DirectSound_Player();
 
 	protected:
-		IDirectSoundBuffer* dsBuffer;
-		int bufferCount;
-		int bufferQueued;
+		IDirectSoundBuffer* dsBuffer = nullptr;
+		bool playing = false;
+		int bufferCount = 0;
+		int bufferQueued = 0;
 
-		bool _systemIsPlaying() const;
-		unsigned int _systemGetBufferPosition() const;
-		float _systemGetOffset() const;
-		void _systemSetOffset(float value);
-		bool _systemPreparePlay();
-		void _systemPrepareBuffer();
-		void _systemUpdateGain();
-		void _systemUpdatePitch();
-		void _systemPlay();
-		int _systemStop();
-		int _systemUpdateStream();
+		void _update(float timeDelta) override;
 
-		int _getProcessedBuffersCount();
+		bool _systemIsPlaying() const override;
+		unsigned int _systemGetBufferPosition() const override;
+		float _systemGetOffset() const override;
+		void _systemSetOffset(float value) override;
+		bool _systemPreparePlay() override;
+		void _systemPrepareBuffer() override;
+		void _systemReleaseData() override;
+		void _systemUpdateGain() override;
+		void _systemUpdatePitch() override;
+		void _systemPlay() override;
+		int _systemStop() override;
+		int _systemUpdateStream() override;
+
+		int _getProcessedBuffersCount() const;
 		int _fillBuffers(int index, int count);
 		void _copyBuffer(hstream& stream, int size, int count = 1);
 		void _copySilence(int size, int count = 1);

@@ -1,14 +1,7 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
-/// 
-/// @section DESCRIPTION
-/// 
-/// Defines macros for DLL exports/imports.
 
 #ifndef XALUTIL_EXPORT_H
 #define XALUTIL_EXPORT_H
@@ -17,7 +10,7 @@
 	/// @brief Macro for DLL exports/imports.
 	/// @def xalUtilFnExport
 	/// @brief Macro for function DLL exports/imports.
-	#ifdef _LIB
+	#ifndef __HL_DLL__
 		#define xalUtilExport
 		#define xalUtilFnExport
 	#else

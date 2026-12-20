@@ -1,9 +1,6 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #ifdef _FORMAT_SPX
@@ -12,8 +9,10 @@
 #include <hltypes/hltypesUtil.h>
 #include <hltypes/hstring.h>
 
-#include "SPX_Source.h"
-#include "xal.h"
+#include "xal/AudioManager.h"
+#include "xal/xal.h"
+
+#include "audiosources/SPX_Source.h"
 
 #define FRAME_SIZE 640
 

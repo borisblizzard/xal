@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Configuration" Condition="$(Configuration.StartsWith('Debug'))">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="$(Configuration.StartsWith('Release'))">
+    <ConfigurationType>Application</ConfigurationType>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\hltypes\msvc\libhltypes.vcxproj">
+      <Project>{e4d373bf-e227-48b9-99e6-84987e8674ec}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\xalutil\msvc\libxalutil.vcxproj">
+      <Project>{b3e8df67-fee1-4660-902c-3d31d1f0735f}</Project>
+    </ProjectReference>
+    <ProjectReference Include="libxal.vcxproj">
+      <Project>{6b6c070b-7dd7-41b9-8dd7-12afbf0f6c08}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\lib\ogg\msvc\libogg.vcxproj">
+      <Project>{15cbfeff-7965-41f5-b4e2-21e8795c9159}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\lib\tremor\msvc\libtremor.vcxproj">
+      <Project>{7a8e774e-dd94-43b8-8758-6f9f656cc8d2}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\lib\vorbis\msvc\libvorbis.vcxproj">
+      <Project>{3a214e06-b95e-4d61-a291-1f8df2ec10fd}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\lib\vorbis\msvc\libvorbisfile.vcxproj">
+      <Project>{cebde98b-a6aa-46e6-bc79-faaf823db9ec}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

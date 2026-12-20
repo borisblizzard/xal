@@ -1,54 +1,41 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
+#define __HL_INCLUDE_PLATFORM_HEADERS
+#include <hltypes/hplatform.h>
 #if defined(__ANDROID__) || defined(__APPLE__)
 #include <unistd.h>
 #endif
 
-#define __HL_INCLUDE_PLATFORM_HEADERS
 #include <hltypes/harray.h>
 #include <hltypes/hmap.h>
-#include <hltypes/hmutex.h>
-#include <hltypes/hplatform.h>
 #include <hltypes/hstream.h>
 #include <hltypes/hstring.h>
 
-#include "xal.h"
+#include "xal/xal.h"
+
 #include "Buffer.h"
 #include "BufferAsync.h"
 
 namespace xal
 {
 	harray<Buffer*> BufferAsync::buffers;
+	harray<Buffer*> BufferAsync::activeBuffers; // the buffers that the threads are working with right now
 	int BufferAsync::loaded = 0;
-	hmutex BufferAsync::queueMutex;
+	std::mutex BufferAsync::queueMutex;
+	std::condition_variable BufferAsync::queueVariable;
+	std::condition_variable BufferAsync::activeVariable;
+	std::condition_variable BufferAsync::runningVariable;
 
 	hthread BufferAsync::readerThread(&BufferAsync::_read, "XAL async loader");
 	bool BufferAsync::readerRunning = false;
 
 	harray<hthread*> BufferAsync::decoderThreads;
+	harray<hthread*> BufferAsync::finishedDecoderThreads;
 
 	static int cpus = 0; // needed, because certain calls are made when fetching SystemInfo that are not allowed to be made in secondary threads on some platforms
-
-	void BufferAsync::update()
-	{
-		hmutex::ScopeLock lock(&BufferAsync::queueMutex);
-		if (BufferAsync::readerRunning && !BufferAsync::readerThread.isRunning())
-		{
-			BufferAsync::readerThread.join();
-			BufferAsync::readerRunning = false;
-		}
-		if (!BufferAsync::readerRunning && BufferAsync::buffers.size() > 0) // new textures got queued in the meantime
-		{
-			BufferAsync::readerRunning = true;
-			BufferAsync::readerThread.start();
-		}
-	}
 
 	bool BufferAsync::queueLoad(Buffer* buffer)
 	{
@@ -64,7 +51,7 @@ namespace xal
 			cpus = (int)sysconf(_SC_NPROCESSORS_CONF);
 #endif
 		}
-		hmutex::ScopeLock lock(&BufferAsync::queueMutex);
+		std::scoped_lock lock(BufferAsync::queueMutex);
 		if (BufferAsync::buffers.has(buffer))
 		{
 			return false;
@@ -73,14 +60,21 @@ namespace xal
 		if (!BufferAsync::readerRunning)
 		{
 			BufferAsync::readerRunning = true;
+			// a reader thread that has just cleared the flag is not waited for anywhere else
+			BufferAsync::readerThread.join();
 			BufferAsync::readerThread.start();
+		}
+		else
+		{
+			// the reader thread might be waiting for the decoder threads
+			BufferAsync::queueVariable.notify_one();
 		}
 		return true;
 	}
 
 	bool BufferAsync::prioritizeLoad(Buffer* buffer)
 	{
-		hmutex::ScopeLock lock(&BufferAsync::queueMutex);
+		std::scoped_lock lock(BufferAsync::queueMutex);
 		if (!BufferAsync::buffers.has(buffer))
 		{
 			return false;
@@ -102,96 +96,147 @@ namespace xal
 		return true;
 	}
 
+	void BufferAsync::cancelLoad(Buffer* buffer)
+	{
+		std::unique_lock lock(BufferAsync::queueMutex);
+		int index = BufferAsync::buffers.indexOf(buffer);
+		if (index >= 0)
+		{
+			BufferAsync::buffers.removeAt(index);
+			if (index < BufferAsync::loaded) // if data was already loaded in RAM, but not decoded
+			{
+				BufferAsync::loaded--;
+			}
+		}
+		// a thread that is working with the buffer right now can't be interrupted so it has to finish first
+		BufferAsync::activeVariable.wait(lock, [buffer] { return !BufferAsync::activeBuffers.has(buffer); });
+	}
+
 	bool BufferAsync::isRunning()
 	{
-		hmutex::ScopeLock lock(&BufferAsync::queueMutex);
+		std::scoped_lock lock(BufferAsync::queueMutex);
 		return BufferAsync::readerRunning;
+	}
+
+	void BufferAsync::waitForThreads()
+	{
+		std::unique_lock lock(BufferAsync::queueMutex);
+		// the reader thread only ends after all decoder threads have ended
+		BufferAsync::runningVariable.wait(lock, [] { return !BufferAsync::readerRunning; });
+		BufferAsync::readerThread.join();
 	}
 
 	void BufferAsync::_read(hthread* thread)
 	{
-		Buffer* buffer = NULL;
-		bool streamLoaded = true;
-		hthread* decoderThread = NULL;
-		int index = 0;
-		int size = 0;
 		bool running = true;
-		hmutex::ScopeLock lock;
+		std::unique_lock lock(BufferAsync::queueMutex, std::defer_lock);
 		while (running)
 		{
 			running = false;
 			// check for new queued textures
-			lock.acquire(&BufferAsync::queueMutex);
+			lock.lock();
 			if (BufferAsync::buffers.size() > BufferAsync::loaded)
 			{
 				running = true;
-				buffer = BufferAsync::buffers[BufferAsync::loaded];
-				lock.release();
-				streamLoaded = buffer->_prepareAsyncStream();
-				lock.acquire(&BufferAsync::queueMutex);
-				index = BufferAsync::buffers.indexOf(buffer); // it's possible that the queue was rearranged in the meantime
-				if (streamLoaded)
+				Buffer* buffer = BufferAsync::buffers[BufferAsync::loaded];
+				BufferAsync::activeBuffers += buffer; // the buffer must not be destroyed while it's used without the lock
+				lock.unlock();
+				bool streamLoaded = buffer->_prepareAsyncStream();
+				lock.lock();
+				BufferAsync::activeBuffers -= buffer;
+				BufferAsync::activeVariable.notify_all();
+				int index = BufferAsync::buffers.indexOf(buffer); // it's possible that the queue was rearranged in the meantime
+				if (index >= 0) // otherwise the load was canceled in the meantime and the buffer isn't queued anymore
 				{
-					if (index >= BufferAsync::loaded)
+					if (streamLoaded)
 					{
-						if (index > BufferAsync::loaded) // if texture was moved towards the back of the queue
+						if (index >= BufferAsync::loaded)
 						{
-							// put it back to the current decoder position
-							BufferAsync::buffers.removeAt(index);
-							BufferAsync::buffers.insertAt(BufferAsync::loaded, buffer);
+							if (index > BufferAsync::loaded) // if texture was moved towards the back of the queue
+							{
+								// put it back to the current decoder position
+								BufferAsync::buffers.removeAt(index);
+								BufferAsync::buffers.insertAt(BufferAsync::loaded, buffer);
+							}
 						}
+						BufferAsync::loaded++;
 					}
-					++BufferAsync::loaded;
-				}
-				else // it was canceled
-				{
-					BufferAsync::buffers.removeAt(index);
+					else // it was canceled
+					{
+						BufferAsync::buffers.removeAt(index);
+					}
 				}
 			}
-			size = BufferAsync::loaded;
-			lock.release();
+			else if (BufferAsync::loaded > 0 || BufferAsync::decoderThreads.size() > 0)
+			{
+				// nothing to read, but the decoder threads are still running, a newly queued buffer or a decoder thread that has finished
+				// wakes this up
+				BufferAsync::queueVariable.wait(lock, []
+				{
+					return (BufferAsync::buffers.size() > BufferAsync::loaded || BufferAsync::finishedDecoderThreads.size() > 0);
+				});
+			}
+			int size = BufferAsync::loaded;
+			harray<hthread*> finishedThreads = BufferAsync::finishedDecoderThreads;
+			BufferAsync::finishedDecoderThreads.clear();
+			lock.unlock();
+			// the threads that have finished are joined first so that they don't prevent creating new ones
+			if (BufferAsync::decoderThreads.size() > 0)
+			{
+				running = true;
+				for (hthread* decoderThread : finishedThreads)
+				{
+					BufferAsync::decoderThreads /= decoderThread;
+					decoderThread->join();
+					delete decoderThread;
+				}
+			}
 			// create new worker threads if needed
 			if (size > 0)
 			{
 				running = true;
-				size = hmin(size, cpus) - BufferAsync::decoderThreads.size();
+				size = hlimitUpper(size, cpus) - BufferAsync::decoderThreads.size();
 				for_iter (i, 0, size)
 				{
-					decoderThread = new hthread(&BufferAsync::_decode, "XAL async decoder");
+					hthread* decoderThread = new hthread(&BufferAsync::_decode, "XAL async decoder");
 					BufferAsync::decoderThreads += decoderThread;
 					decoderThread->start();
 				}
 			}
-			// check current worker threads' status
-			if (BufferAsync::decoderThreads.size() > 0)
+			if (!running)
 			{
-				running = true;
-				for_iter (i, 0, BufferAsync::decoderThreads.size())
+				// decided within the lock, so that a buffer that is queued from here on starts the thread again
+				lock.lock();
+				if (BufferAsync::buffers.size() > 0)
 				{
-					if (!BufferAsync::decoderThreads[i]->isRunning())
-					{
-						decoderThread = BufferAsync::decoderThreads.removeAt(i);
-						decoderThread->join();
-						delete decoderThread;
-						--i;
-					}
+					running = true;
 				}
+				else
+				{
+					BufferAsync::readerRunning = false;
+					BufferAsync::runningVariable.notify_all();
+				}
+				lock.unlock();
 			}
 		}
 	}
 
 	void BufferAsync::_decode(hthread* thread)
 	{
-		Buffer* buffer = NULL;
-		hmutex::ScopeLock lock(&BufferAsync::queueMutex);
+		std::unique_lock lock(BufferAsync::queueMutex);
 		while (BufferAsync::loaded > 0)
 		{
-			buffer = BufferAsync::buffers.removeFirst();
-			--BufferAsync::loaded;
-			lock.release();
+			Buffer* buffer = BufferAsync::buffers.removeFirst();
+			BufferAsync::loaded--;
+			BufferAsync::activeBuffers += buffer; // the buffer must not be destroyed while it's used without the lock
+			lock.unlock();
 			buffer->_decodeFromAsyncStream();
-			lock.acquire(&BufferAsync::queueMutex);
+			lock.lock();
+			BufferAsync::activeBuffers -= buffer;
+			BufferAsync::activeVariable.notify_all();
 		}
+		BufferAsync::finishedDecoderThreads += thread;
+		BufferAsync::queueVariable.notify_one();
 	}
 
 }

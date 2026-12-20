@@ -1,39 +1,30 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #include <hltypes/hlog.h>
+#include <hltypes/hresource.h>
 #include <hltypes/hstream.h>
 #include <hltypes/hstring.h>
-#include <hltypes/hresource.h>
 
-#include "AudioManager.h"
+#include "xal/AudioManager.h"
+#include "xal/xal.h"
+
 #include "Source.h"
-#include "xal.h"
 
 namespace xal
 {
-	Source::Source(chstr filename, SourceMode sourceMode, BufferMode bufferMode) :
-		streamOpen(false),
-		size(0),
-		channels(2),
-		samplingRate(44100),
-		bitsPerSample(16),
-		duration(0.0f),
-		stream(NULL)
+	Source::Source(chstr filename, const SourceMode& sourceMode, const BufferMode& bufferMode) :
+		filename(filename),
+		sourceMode(sourceMode),
+		bufferMode(bufferMode)
 	{
-		this->filename = filename;
-		this->sourceMode = sourceMode;
-		this->bufferMode = bufferMode;
 	}
 
 	Source::~Source()
 	{
-		if (this->stream != NULL)
+		if (this->stream != nullptr)
 		{
 			delete this->stream;
 		}
@@ -41,7 +32,7 @@ namespace xal
 
 	int Source::getRamSize() const
 	{
-		if (this->sourceMode == SourceMode::Ram && this->stream != NULL)
+		if (this->sourceMode == SourceMode::Ram && this->stream != nullptr)
 		{
 			return (int)this->stream->size();
 		}
@@ -56,7 +47,7 @@ namespace xal
 			this->close();
 			return this->streamOpen;
 		}
-		if (this->stream == NULL)
+		if (this->stream == nullptr)
 		{
 			hresource* resource = new hresource;
 			resource->open(this->filename);
@@ -87,7 +78,7 @@ namespace xal
 			if (this->sourceMode == SourceMode::Disk)
 			{
 				delete this->stream;
-				this->stream = NULL;
+				this->stream = nullptr;
 			}
 			this->streamOpen = false;
 		}

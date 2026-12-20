@@ -1,16 +1,13 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #include <hltypes/harray.h>
 #include <hltypes/hexception.h>
 
-#include "MultiPlaylist.h"
-#include "Playlist.h"
+#include "xalutil/MultiPlaylist.h"
+#include "xalutil/Playlist.h"
 
 namespace xal
 {
@@ -30,10 +27,7 @@ namespace xal
 
 	void MultiPlaylist::setGain(float value)
 	{
-		foreach (Playlist*, it, this->playlists)
-		{
-			(*it)->setGain(value);
-		}
+		this->playlists.each([value](Playlist* playlist) { playlist->setGain(value); });
 	}
 
 	float MultiPlaylist::getPitch() const
@@ -43,10 +37,7 @@ namespace xal
 
 	void MultiPlaylist::setPitch(float value)
 	{
-		foreach (Playlist*, it, this->playlists)
-		{
-			(*it)->setPitch(value);
-		}
+		this->playlists.each([value](Playlist* playlist) { playlist->setPitch(value); });
 	}
 
 	bool MultiPlaylist::isEnabled() const
@@ -56,10 +47,7 @@ namespace xal
 
 	void MultiPlaylist::setEnabled(bool value)
 	{
-		foreach (Playlist*, it, this->playlists)
-		{
-			(*it)->setEnabled(value);
-		}
+		this->playlists.each([value](Playlist* playlist) { playlist->setEnabled(value); });
 	}
 
 	bool MultiPlaylist::isPlaying() const
@@ -93,59 +81,37 @@ namespace xal
 	void MultiPlaylist::clear()
 	{
 		this->stop();
-		foreach (Playlist*, it, this->playlists)
-		{
-			delete (*it);
-		}
-		this->playlists.clear();
+		this->playlists.deleteEach();
 	}
 
 	void MultiPlaylist::update()
 	{
-		foreach (Playlist*, it, this->playlists)
-		{
-			(*it)->update();
-		}
+		this->playlists.each([](Playlist* playlist) { playlist->update(); });
 	}
 
 	void MultiPlaylist::play(float fadeTime)
 	{
-		foreach (Playlist*, it, this->playlists)
-		{
-			(*it)->play(fadeTime);
-		}
+		this->playlists.each([fadeTime](Playlist* playlist) { playlist->play(fadeTime); });
 	}
 
 	void MultiPlaylist::stop(float fadeTime)
 	{
-		foreach (Playlist*, it, this->playlists)
-		{
-			(*it)->stop(fadeTime);
-		}
+		this->playlists.each([fadeTime](Playlist* playlist) { playlist->stop(fadeTime); });
 	}
 
 	void MultiPlaylist::pause(float fadeTime)
 	{
-		foreach (Playlist*, it, this->playlists)
-		{
-			(*it)->pause(fadeTime);
-		}
+		this->playlists.each([fadeTime](Playlist* playlist) { playlist->pause(fadeTime); });
 	}
 
 	void MultiPlaylist::shuffle()
 	{
-		foreach (Playlist*, it, this->playlists)
-		{
-			(*it)->shuffle();
-		}
+		this->playlists.each([](Playlist* playlist) { playlist->shuffle(); });
 	}
 
 	void MultiPlaylist::reset()
 	{
-		foreach (Playlist*, it, this->playlists)
-		{
-			(*it)->reset();
-		}
+		this->playlists.each([](Playlist* playlist) { playlist->reset(); });
 	}
 
 }

@@ -1,14 +1,7 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
-/// 
-/// @section DESCRIPTION
-/// 
-/// Provides an interface for audio sources.
 
 #ifndef XAL_SOURCE_H
 #define XAL_SOURCE_H
@@ -17,9 +10,10 @@
 #include <hltypes/hstream.h>
 #include <hltypes/hstring.h>
 
-#include "AudioManager.h"
+#include "xal/AudioManager.h"
+#include "xal/xalExport.h"
+
 #include "Utility.h"
-#include "xalExport.h"
 
 namespace xal
 {
@@ -28,7 +22,7 @@ namespace xal
 	class xalExport Source
 	{
 	public:
-		Source(chstr filename, SourceMode sourceMode, BufferMode bufferMode);
+		Source(chstr filename, const SourceMode& sourceMode, const BufferMode& bufferMode);
 		virtual ~Source();
 
 		HL_DEFINE_GET(hstr, filename, Filename);
@@ -50,15 +44,15 @@ namespace xal
 		
 	protected:
 		hstr filename;
-		SourceMode sourceMode;
-		BufferMode bufferMode;
-		bool streamOpen;
-		int size;
-		int channels;
-		int samplingRate;
-		int bitsPerSample;
-		float duration;
-		hsbase* stream;
+		SourceMode sourceMode = SourceMode::Disk;
+		BufferMode bufferMode = BufferMode::Managed;
+		bool streamOpen = false;
+		int size = 0;
+		int channels = 2;
+		int samplingRate = 44100;
+		int bitsPerSample = 16;
+		float duration = 0.0f;
+		hsbase* stream = nullptr;
 
 	};
 

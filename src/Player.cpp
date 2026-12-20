@@ -1,40 +1,27 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #include <hltypes/hlog.h>
 #include <hltypes/hltypesUtil.h>
 
-#include "AudioManager.h"
-#include "Source.h"
+#include "xal/AudioManager.h"
+#include "xal/Category.h"
+#include "xal/Player.h"
+#include "xal/Sound.h"
+#include "xal/xal.h"
+
 #include "Buffer.h"
-#include "Category.h"
-#include "Player.h"
-#include "Sound.h"
+#include "Source.h"
 #include "Utility.h"
-#include "xal.h"
 
 namespace xal
 {
 	Player::Player(Sound* sound) :
-		gain(1.0f),
-		pitch(1.0f),
-		paused(false),
-		looping(false),
-		fadeSpeed(0.0f),
-		fadeTime(0.0f),
-		offset(0.0f),
-		bufferIndex(0),
-		processedByteCount(0),
-		idleTime(0.0f),
-		asyncPlayQueued(false)
+		sound(sound),
+		buffer(sound->buffer)
 	{
-		this->sound = sound;
-		this->buffer = sound->buffer;
 		if (this->buffer->isStreamed()) // streamed buffers cannot be shared
 		{
 			this->buffer = xal::manager->_createBuffer(this->sound);
@@ -43,7 +30,7 @@ namespace xal
 
 	Player::~Player()
 	{
-		hmutex::ScopeLock lock(&this->asyncPlayMutex);
+		std::scoped_lock lock(this->asyncPlayMutex);
 		this->asyncPlayQueued = false;
 		if (this->buffer->isStreamed()) // this buffer was created internally
 		{
@@ -53,7 +40,7 @@ namespace xal
 
 	float Player::getGain()
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
 		return this->_getGain();
 	}
 
@@ -64,19 +51,19 @@ namespace xal
 
 	void Player::setGain(float value)
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
 		this->_setGain(value);
 	}
 
 	void Player::_setGain(float value)
 	{
-		this->gain = hclamp(value, 0.0f, 1.0f);
+		this->gain = std::clamp(value, 0.0f, 1.0f);
 		this->_systemUpdateGain();
 	}
 
 	float Player::getPitch()
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
 		return this->_getPitch();
 	}
 
@@ -87,13 +74,13 @@ namespace xal
 
 	void Player::setPitch(float value)
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
 		this->_setPitch(value);
 	}
 
 	void Player::_setPitch(float value)
 	{
-		this->pitch = hclamp(value, 0.01f, 100.0f);
+		this->pitch = std::clamp(value, 0.01f, 100.0f);
 		this->_systemUpdatePitch();
 	}
 
@@ -104,7 +91,7 @@ namespace xal
 
 	unsigned int Player::getSamplePosition()
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
 		unsigned int position = this->_systemGetBufferPosition();
 		if (this->sound->isStreamed() && this->_systemNeedsStreamedBufferPositionCorrection())
 		{
@@ -113,7 +100,7 @@ namespace xal
 			// adds streamed processed byte count
 			position += this->processedByteCount;
 		}
-		position = hmin(position, (unsigned int)this->sound->getSize());
+		position = hlimitUpper(position, (unsigned int)this->sound->getSize());
 		return (unsigned int)(position / (this->buffer->getChannels() * this->buffer->getBitsPerSample() * 0.125f));
 	}
 
@@ -127,17 +114,17 @@ namespace xal
 		return this->sound->getFilename();
 	}
 
-	float Player::getDuration()
+	float Player::getDuration() const
 	{
 		return this->buffer->getDuration();
 	}
 	
-	int Player::getSize()
+	int Player::getSize() const
 	{
 		return this->buffer->getSize();
 	}
 
-	int Player::getBufferSize()
+	int Player::getBufferSize() const
 	{
 		if (this->buffer->isStreamed())
 		{
@@ -146,19 +133,24 @@ namespace xal
 		return this->buffer->getSize();
 	}
 
-	float Player::getBufferIdleTime()
+	float Player::getBufferIdleTime() const
 	{
 		return this->buffer->getIdleTime();
 	}
 	
-	int Player::getSourceSize()
+	int Player::getSourceSize() const
 	{
-		return this->buffer->getSource()->getRamSize();
+		Source* source = this->buffer->getSource();
+		if (source == nullptr) // a Sound that was created from raw PCM data has no Source
+		{
+			return 0;
+		}
+		return source->getRamSize();
 	}
 
 	bool Player::isPlaying()
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
 		return (!this->_isFadingOut() && this->_isPlaying());
 	}
 
@@ -168,13 +160,13 @@ namespace xal
 		{
 			return true;
 		}
-		hmutex::ScopeLock lock(&this->asyncPlayMutex);
+		std::scoped_lock lock(this->asyncPlayMutex);
 		return this->asyncPlayQueued;
 	}
 
 	bool Player::isPaused()
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
 		return this->_isPaused();
 	}
 
@@ -185,7 +177,7 @@ namespace xal
 	
 	bool Player::isFading()
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
 		return this->_isFading();
 	}
 
@@ -196,7 +188,7 @@ namespace xal
 
 	bool Player::isFadingIn()
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
 		return this->_isFadingIn();
 	}
 
@@ -207,7 +199,7 @@ namespace xal
 
 	bool Player::isFadingOut()
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
 		return this->_isFadingOut();
 	}
 
@@ -223,7 +215,7 @@ namespace xal
 
 	bool Player::isAsyncPlayQueued()
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
 		return this->_isAsyncPlayQueued();
 	}
 
@@ -233,7 +225,7 @@ namespace xal
 		{
 			return false;
 		}
-		hmutex::ScopeLock lock(&this->asyncPlayMutex);
+		std::scoped_lock lock(this->asyncPlayMutex);
 		return this->asyncPlayQueued;
 	}
 
@@ -242,9 +234,16 @@ namespace xal
 		if (this->_isPlaying())
 		{
 			this->buffer->keepLoaded();
+			if (this->playDelay > 0.0f && !xal::manager->isSuspended()) // a delayed playback start is queued (that counts as playing), the delay is held while the audio is suspended
+			{
+				this->playDelay -= timeDelta;
+			}
 			if (!this->sound->isStreamed())
 			{
-				this->_systemUpdateNormal();
+				if (this->_systemIsPlaying()) // a queued async play counts as playing, but the audio-system has nothing to update yet
+				{
+					this->_systemUpdateNormal();
+				}
 			}
 			else if (!this->_isAsyncPlayQueued()) // would cause the sound to stop
 			{
@@ -287,31 +286,46 @@ namespace xal
 		}
 	}
 
-	void Player::play(float fadeTime, bool looping)
+	void Player::play(float fadeTime, bool looping, float offset, float delay)
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
-		this->_play(fadeTime, looping);
+		std::scoped_lock lock(xal::manager->mutex);
+		this->_play(fadeTime, looping, offset, delay);
 	}
 
-	void Player::playAsync(float fadeTime, bool looping)
+	void Player::playAsync(float fadeTime, bool looping, float offset, float delay)
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
-		this->_playAsync(fadeTime, looping);
+		std::scoped_lock lock(xal::manager->mutex);
+		this->_playAsync(fadeTime, looping, offset, delay);
 	}
 
 	void Player::stop(float fadeTime)
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
 		this->_stop(fadeTime);
 	}
 
 	void Player::pause(float fadeTime)
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
+		std::scoped_lock lock(xal::manager->mutex);
+		// this can't be done in _pause(), because the suspension itself uses it to pause the Players that it resumes later
+		if (xal::manager->isSuspended() && xal::manager->suspendedPlayers.has(this))
+		{
+			// the Player would be played again once the audio is resumed, but now it has to stay paused
+			xal::manager->suspendedPlayers -= this;
+			if (!this->paused)
+			{
+				// play() was called during the suspension and nothing is playing yet so there is nothing that could be paused, the playback is started the way it was requested when the Player is unpaused
+				this->paused = true;
+				this->playPending = true;
+				std::scoped_lock asyncLock(this->asyncPlayMutex);
+				this->asyncPlayQueued = false;
+				return;
+			}
+		}
 		this->_pause(fadeTime);
 	}
 	
-	void Player::_play(float fadeTime, bool looping)
+	void Player::_play(float fadeTime, bool looping, float offset, float delay)
 	{
 		if (!xal::manager->isEnabled())
 		{
@@ -325,9 +339,42 @@ namespace xal
 				if (!this->paused)
 				{
 					this->looping = looping;
+					this->playOffset = offset;
+				}
+				if (!this->playPending)
+				{
+					this->playDelay = delay;
 				}
 			}
 			return;
+		}
+		if (this->playPending)
+		{
+			// the Player was paused before the playback that it had queued actually started so there is nothing to resume, the playback is started the way it was requested
+			this->playPending = false;
+			this->paused = false;
+			looping = this->looping;
+			offset = this->playOffset;
+			delay = this->playDelay;
+		}
+		if (delay > 0.0f && !this->_systemIsPlaying())
+		{
+			// the Sound is loaded right away like with every other play and only the start is queued
+			this->buffer->prepare();
+			this->_playAsync(fadeTime, looping, offset, delay);
+			return;
+		}
+		this->playDelay = 0.0f;
+		int startOffset = 0;
+		if (offset > 0.0f && !this->paused && !this->_isFading() && !this->_systemIsPlaying())
+		{
+			startOffset = this->_calcStartOffset(offset, looping);
+			if (startOffset < 0) // the Sound would have already finished playing
+			{
+				std::scoped_lock lock(this->asyncPlayMutex);
+				this->asyncPlayQueued = false;
+				return;
+			}
 		}
 		if (!this->_systemPreparePlay())
 		{
@@ -341,6 +388,16 @@ namespace xal
 		if (!alreadyFading && !this->_systemIsPlaying())
 		{
 			this->buffer->prepare();
+			if (!this->paused)
+			{
+				this->startOffset = startOffset;
+				if (this->startOffset > 0 && this->sound->isStreamed())
+				{
+					// streamed data is skipped in the Source so audio-systems only have to apply the offset to non-streamed Sounds
+					this->startOffset = this->buffer->skip(this->startOffset);
+					this->processedByteCount = this->startOffset;
+				}
+			}
 			this->_systemPrepareBuffer();
 			if (this->paused)
 			{
@@ -364,34 +421,39 @@ namespace xal
 			this->_systemPlay();
 		}
 		this->paused = false;
-		hmutex::ScopeLock lock(&this->asyncPlayMutex);
+		std::scoped_lock lock(this->asyncPlayMutex);
 		this->asyncPlayQueued = false;
 	}
 
-	void Player::_playAsync(float fadeTime, bool looping)
+	void Player::_playAsync(float fadeTime, bool looping, float offset, float delay)
 	{
 		if (!xal::manager->isEnabled())
 		{
 			return;
 		}
+		if (this->_systemIsPlaying())
+		{
+			// the Sound is already loaded and playing (e.g. it's fading out) so nothing has to be queued and this is the same as a normal play
+			this->_play(fadeTime, looping, offset, delay);
+			return;
+		}
 		if (!this->paused)
 		{
 			this->looping = looping;
+			this->playOffset = offset;
 		}
-		if (fadeTime > 0.0f)
+		if (!this->playPending) // a playback start that was paused keeps the rest of its delay
 		{
-			this->fadeSpeed = 1.0f / fadeTime;
+			this->playDelay = delay;
 		}
-		else
-		{
-			this->fadeTime = 1.0f;
-			this->fadeSpeed = 0.0f;
-		}
+		// the fade-in is started by _play() once the Sound actually starts playing, a fade that runs before that would prevent the Sound from being started
+		this->playFadeTime = fadeTime;
+		this->fadeSpeed = 0.0f;
 		if (!this->buffer->isStreamed())
 		{
 			this->buffer->prepareAsync();
 		}
-		hmutex::ScopeLock lock(&this->asyncPlayMutex);
+		std::scoped_lock lock(this->asyncPlayMutex);
 		this->asyncPlayQueued = true;
 	}
 
@@ -402,6 +464,7 @@ namespace xal
 			xal::manager->suspendedPlayers -= this;
 		}
 		this->paused = false;
+		this->playPending = false;
 		this->_stopSound(fadeTime);
 		this->offset = 0.0f;
 		this->processedByteCount = 0;
@@ -412,6 +475,15 @@ namespace xal
 		if (!this->_isPlaying() && !this->paused)
 		{
 			hlog::warn(logTag, "Player cannot be paused, it's not playing: " + this->getName());
+			return;
+		}
+		if (!this->paused && !this->_systemIsPlaying())
+		{
+			// only an async or delayed play is queued and the audio-system isn't playing yet so there is nothing that could be paused there, the playback is started when the Player is unpaused
+			this->paused = true;
+			this->playPending = true;
+			std::scoped_lock lock(this->asyncPlayMutex);
+			this->asyncPlayQueued = false;
 			return;
 		}
 		this->paused = true;
@@ -425,21 +497,46 @@ namespace xal
 		{
 			result *= this->fadeTime;
 		}
-		return hclamp(result, 0.0f, 1.0f);
+		return std::clamp(result, 0.0f, 1.0f);
+	}
+
+	int Player::_calcStartOffset(float offset, bool looping)
+	{
+		int size = this->buffer->getSize();
+		int frameSize = this->buffer->getChannels() * this->buffer->getBitsPerSample() / 8;
+		int64_t result = (int64_t)(offset * this->buffer->getSamplingRate()) * frameSize;
+		if (result >= size)
+		{
+			if (!looping || size <= 0)
+			{
+				return -1;
+			}
+			result %= size;
+		}
+		return (int)result;
 	}
 
 	void Player::_stopSound(float fadeTime)
 	{
-		hmutex::ScopeLock lock(&this->asyncPlayMutex);
-		this->asyncPlayQueued = false;
-		lock.release();
-		if (fadeTime > 0.0f)
+		{
+			std::scoped_lock lock(this->asyncPlayMutex);
+			this->asyncPlayQueued = false;
+		}
+		if (!this->playPending) // a playback start that was paused keeps the rest of its delay
+		{
+			this->playDelay = 0.0f;
+		}
+		if (fadeTime > 0.0f && this->_systemIsPlaying()) // if the audio-system isn't playing (e.g. the Player is paused), there is nothing to fade out and the stop must not be delayed
 		{
 			this->fadeSpeed = -1.0f / fadeTime;
 			return;
 		}
 		this->offset = this->_systemGetOffset();
 		this->processedByteCount += this->_systemStop();
+		if (!this->paused)
+		{
+			this->startOffset = 0;
+		}
 		int soundSize = this->sound->getSize();
 		if (soundSize > 0 && this->sound->isStreamed() && this->looping && this->processedByteCount >= soundSize)
 		{

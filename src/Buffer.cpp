@@ -1,9 +1,6 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #include <string.h> // required on Unix because of memset usage
@@ -13,159 +10,101 @@
 #include <hltypes/hresource.h>
 #include <hltypes/hstring.h>
 
-#include "AudioManager.h"
+#include "xal/AudioManager.h"
+#include "xal/Category.h"
+#include "xal/Sound.h"
+#include "xal/xal.h"
+
 #include "Buffer.h"
 #include "BufferAsync.h"
-#include "Category.h"
-#include "Sound.h"
 #include "Source.h"
-#include "xal.h"
 
 namespace xal
 {
-	Buffer::Buffer(Sound* sound)
+	Buffer::Buffer(Sound* sound) :
+		filename(sound->getFilename())
 	{
-		this->filename = sound->getFilename();
-		this->fileSize = (int)hresource::hinfo(this->filename).size;
-		Category* category = sound->getCategory();
-		this->mode = category->getBufferMode();
-		this->loaded = false;
-		this->asyncLoadQueued = false;
-		this->asyncLoadDiscarded = false;
-		this->source = xal::manager->_createSource(this->filename, category->getSourceMode(), this->mode, this->getFormat());
-		this->loadedMetaData = false;
-		this->size = 0;
-		this->channels = 2;
-		this->samplingRate = 44100;
-		this->bitsPerSample = 16;
-		this->duration = 0.0f;
-		this->idleTime = 0.0f;
-		if (xal::manager->isEnabled() && this->getFormat() != Format::Unknown)
-		{
-			if (this->mode == BufferMode::Full)
-			{
-				this->prepare();
-			}
-			else if (this->mode == BufferMode::Async)
-			{
-				this->prepareAsync();
-			}
-		}
+		this->_createSource(sound->getCategory());
 	}
 
-	Buffer::Buffer(Category* category, unsigned char* data, int size, int channels, int samplingRate, int bitsPerSample)
+	Buffer::Buffer(Category* category, unsigned char* data, int size, int channels, int samplingRate, int bitsPerSample) :
+		fileSize(size),
+		loaded(true),
+		loadedMetaData(true),
+		size(size),
+		channels(channels),
+		samplingRate(samplingRate),
+		bitsPerSample(bitsPerSample)
 	{
-		this->stream.writeRaw(data, size);
-		this->fileSize = size;
-		this->mode = BufferMode::Full;
-		this->loaded = true;
-		this->asyncLoadQueued = false;
-		this->asyncLoadDiscarded = false;
-		this->source = NULL;
-		this->loadedMetaData = true;
-		this->size = size;
-		this->channels = channels;
-		this->samplingRate = samplingRate;
-		this->bitsPerSample = bitsPerSample;
-		this->duration = (float)size / (samplingRate * channels * bitsPerSample / 8);
-		this->idleTime = 0.0f;
+		// there is no Source that could provide the data later so it has to be copied
+		if (data != nullptr && size > 0)
+		{
+			this->stream.clear(size);
+			this->stream.writeRaw(data, size);
+			this->stream.rewind();
+		}
+		this->size = (int)this->stream.size();
+		this->duration = (float)this->size / (this->samplingRate * this->channels * this->bitsPerSample / 8);
 	}
 
 	Buffer::~Buffer()
 	{
-		hmutex::ScopeLock lock(&this->asyncLoadMutex);
-		this->asyncLoadQueued = false;
-		this->asyncLoadDiscarded = false;
-		this->loaded = false;
-		if (this->source != NULL)
-		{
-			delete this->source;
-		}
+		this->_destroySource();
 	}
 	
 	int Buffer::getSize()
 	{
-		hmutex::ScopeLock lock(&this->asyncLoadMutex);
+		std::scoped_lock lock(this->asyncLoadMutex);
 		this->_tryLoadMetaData();
 		return this->size;
 	}
 
 	int Buffer::getChannels()
 	{
-		hmutex::ScopeLock lock(&this->asyncLoadMutex);
+		std::scoped_lock lock(this->asyncLoadMutex);
 		this->_tryLoadMetaData();
 		return this->channels;
 	}
 
 	int Buffer::getSamplingRate()
 	{
-		hmutex::ScopeLock lock(&this->asyncLoadMutex);
+		std::scoped_lock lock(this->asyncLoadMutex);
 		this->_tryLoadMetaData();
 		return this->samplingRate;
 	}
 
 	int Buffer::getBitsPerSample()
 	{
-		hmutex::ScopeLock lock(&this->asyncLoadMutex);
+		std::scoped_lock lock(this->asyncLoadMutex);
 		this->_tryLoadMetaData();
 		return this->bitsPerSample;
 	}
 
 	float Buffer::getDuration()
 	{
-		hmutex::ScopeLock lock(&this->asyncLoadMutex);
+		std::scoped_lock lock(this->asyncLoadMutex);
 		this->_tryLoadMetaData();
 		return this->duration;
 	}
 
 	Format Buffer::getFormat() const
 	{
-		if (this->filename == "" && this->source == NULL)
+		if (this->filename == "" && this->source == nullptr)
 		{
 			return Format::Memory;
 		}
-#ifdef _FORMAT_FLAC
-		if (this->filename.endsWith(".flac"))
-		{
-			return Format::FLAC;
-		}
-#endif
-#ifdef _FORMAT_M4A
-		if (this->filename.endsWith(".m4a"))
-		{
-			return Format::M4A;
-		}
-#endif
-#ifdef _FORMAT_OGG
-		if (this->filename.endsWith(".ogg"))
-		{
-			return Format::OGG;
-		}
-#endif
-#ifdef _FORMAT_SPX
-		if (this->filename.endsWith(".spx"))
-		{
-			return Format::SPX;
-		}
-#endif
-#ifdef _FORMAT_WAV
-		if (this->filename.endsWith(".wav"))
-		{
-			return Format::WAV;
-		}
-#endif
-		return Format::Unknown;
+		return AudioManager::_findFormat(this->filename);
 	}
 
 	bool Buffer::isLoaded()
 	{
-		hmutex::ScopeLock lock(&this->asyncLoadMutex);
+		std::scoped_lock lock(this->asyncLoadMutex);
 		return this->loaded;
 	}
 
 	bool Buffer::isAsyncLoadQueued()
 	{
-		hmutex::ScopeLock lock(&this->asyncLoadMutex);
+		std::scoped_lock lock(this->asyncLoadMutex);
 		return this->asyncLoadQueued;
 	}
 
@@ -181,34 +120,37 @@ namespace xal
 
 	void Buffer::prepare()
 	{
-		hmutex::ScopeLock lock(&this->asyncLoadMutex);
-		this->asyncLoadDiscarded = false; // a possible previous unload call must be canceled
-		if (!xal::manager->isEnabled() || this->loaded || this->source == NULL)
 		{
-			this->asyncLoadQueued = false;
-			this->loaded = true;
-			return;
-		}
-		if (this->asyncLoadQueued)
-		{
-			if (!this->loaded)
+			std::unique_lock lock(this->asyncLoadMutex);
+			this->asyncLoadDiscarded = false; // a possible previous unload call must be canceled
+			if (!xal::manager->isEnabled() || this->loaded || this->source == nullptr)
 			{
-				lock.release();
-				this->_waitForAsyncLoad();
+				this->asyncLoadQueued = false;
+				this->loaded = true;
+				this->asyncLoadVariable.notify_all();
+				return;
 			}
-			return;
+			if (this->asyncLoadQueued)
+			{
+				if (!this->loaded)
+				{
+					lock.unlock();
+					this->_waitForAsyncLoad();
+				}
+				return;
+			}
+			if (!this->isStreamed())
+			{
+				this->loaded = true;
+				this->asyncLoadVariable.notify_all();
+				this->source->open();
+				this->stream.clear(this->source->getSize());
+				this->source->load(this->stream);
+				this->source->close();
+				xal::manager->_convertStream(this->source, this->stream);
+				return;
+			}
 		}
-		if (!this->isStreamed())
-		{
-			this->loaded = true;
-			this->source->open();
-			this->stream.clear(this->source->getSize());
-			this->source->load(this->stream);
-			this->source->close();
-			xal::manager->_convertStream(this->source, this->stream);
-			return;
-		}
-		lock.release();
 		// streamed sounds cannot be loaded asynchronously and hence require no mutex locking
 		if (!this->source->isOpen())
 		{
@@ -219,10 +161,11 @@ namespace xal
 
 	bool Buffer::prepareAsync()
 	{
-		hmutex::ScopeLock lock(&this->asyncLoadMutex);
+		std::scoped_lock lock(this->asyncLoadMutex);
 		if (!xal::manager->isEnabled() || this->loaded)
 		{
 			this->loaded = true;
+			this->asyncLoadVariable.notify_all();
 			return false;
 		}
 		if (this->isStreamed())
@@ -238,6 +181,15 @@ namespace xal
 		return this->asyncLoadQueued;
 	}
 
+	void Buffer::reload(Sound* sound)
+	{
+		this->_destroySource();
+		this->filename = sound->getFilename();
+		this->stream.clear(1);
+		this->loadedMetaData = false;
+		this->_createSource(sound->getCategory());
+	}
+
 	int Buffer::load(bool looping, int size)
 	{
 		this->keepLoaded();
@@ -245,8 +197,8 @@ namespace xal
 		{
 			return 0;
 		}
-		hmutex::ScopeLock lock(&this->asyncLoadMutex);
-		if (this->isStreamed() && this->source != NULL && this->source->isOpen())
+		std::scoped_lock lock(this->asyncLoadMutex);
+		if (this->isStreamed() && this->source != nullptr && this->source->isOpen())
 		{
 			this->stream.clear(STREAM_BUFFER);
 			int read = this->source->loadChunk(this->stream, size);
@@ -268,7 +220,7 @@ namespace xal
 					while (size > 0)
 					{
 						this->source->rewind();
-						read = this->source->loadChunk(this->stream, size);
+						int read = this->source->loadChunk(this->stream, size);
 						if (read == 0) // to prevent an infinite loop
 						{
 							break;
@@ -284,6 +236,32 @@ namespace xal
 		return (int)this->stream.size();
 	}
 
+	int Buffer::skip(int size)
+	{
+		this->keepLoaded();
+		if (!xal::manager->isEnabled())
+		{
+			return 0;
+		}
+		std::scoped_lock lock(this->asyncLoadMutex);
+		int result = 0;
+		if (this->isStreamed() && this->source != nullptr && this->source->isOpen())
+		{
+			// sources can't seek so the data is decoded and discarded, the stream is cleared by the next load anyway
+			while (result < size)
+			{
+				this->stream.clear(STREAM_BUFFER_SIZE);
+				int read = this->source->loadChunk(this->stream, hlimitUpper(size - result, STREAM_BUFFER_SIZE));
+				if (read == 0)
+				{
+					break;
+				}
+				result += read;
+			}
+		}
+		return result;
+	}
+
 	void Buffer::bind(Player* player, bool playerPaused)
 	{
 		this->boundPlayers |= player;
@@ -295,7 +273,7 @@ namespace xal
 		{
 			this->boundPlayers /= player;
 		}
-		hmutex::ScopeLock lock(&this->asyncLoadMutex);
+		std::scoped_lock lock(this->asyncLoadMutex);
 		if ((this->boundPlayers.size() == 0 && this->mode == BufferMode::OnDemand) || this->mode == BufferMode::Streamed)
 		{
 			this->stream.clear(1);
@@ -305,7 +283,7 @@ namespace xal
 		}
 		if (this->boundPlayers.size() == 0 && this->mode == BufferMode::Streamed)
 		{
-			if (this->source != NULL)
+			if (this->source != nullptr)
 			{
 				this->source->close();
 			}
@@ -313,6 +291,7 @@ namespace xal
 			this->asyncLoadDiscarded = true;
 			this->loaded = false;
 		}
+		this->asyncLoadVariable.notify_all();
 	}
 
 	void Buffer::keepLoaded()
@@ -322,7 +301,7 @@ namespace xal
 
 	void Buffer::rewind()
 	{
-		if (this->source != NULL)
+		if (this->source != nullptr)
 		{
 			this->source->rewind();
 		}
@@ -346,6 +325,19 @@ namespace xal
 
 	void Buffer::readPcmData(hstream& output)
 	{
+		if (this->source == nullptr)
+		{
+			// raw PCM data has no Source and it's never unloaded or changed so the stream can be used directly
+			if (this->stream.size() > 0)
+			{
+				int64_t written = output.writeRaw((unsigned char*)this->stream, (int)this->stream.size());
+				if (written > 0)
+				{
+					output.seek(-written);
+				}
+			}
+			return;
+		}
 		// no mutex locking, because a separate source is used
 		if (this->getFormat() != Format::Unknown)
 		{
@@ -361,6 +353,41 @@ namespace xal
 		}
 	}
 
+	void Buffer::_createSource(Category* category)
+	{
+		this->fileSize = (int)hresource::hinfo(this->filename).size;
+		this->mode = category->getBufferMode();
+		this->source = xal::manager->_createSource(this->filename, category->getSourceMode(), this->mode, this->getFormat());
+		if (xal::manager->isEnabled() && this->getFormat() != Format::Unknown)
+		{
+			if (this->mode == BufferMode::Full)
+			{
+				this->prepare();
+			}
+			else if (this->mode == BufferMode::Async)
+			{
+				this->prepareAsync();
+			}
+		}
+	}
+
+	void Buffer::_destroySource()
+	{
+		{
+			std::scoped_lock lock(this->asyncLoadMutex);
+			this->asyncLoadQueued = false; // an async loading thread that has already taken this Buffer from the queue will skip it
+			this->asyncLoadDiscarded = false;
+			this->loaded = false;
+		}
+		// the async loading threads must not access this Buffer anymore, the mutex must not be locked here since they might still need it
+		BufferAsync::cancelLoad(this);
+		if (this->source != nullptr)
+		{
+			delete this->source;
+			this->source = nullptr;
+		}
+	}
+
 	void Buffer::_update(float timeDelta)
 	{
 		this->idleTime += timeDelta;
@@ -372,7 +399,7 @@ namespace xal
 
 	void Buffer::_tryLoadMetaData()
 	{
-		if (!this->loadedMetaData && this->source != NULL)
+		if (!this->loadedMetaData && this->source != nullptr)
 		{
 			bool open = this->source->isOpen();
 			if (!open)
@@ -394,15 +421,16 @@ namespace xal
 
 	bool Buffer::_tryClearMemory()
 	{
-		hmutex::ScopeLock lock(&this->asyncLoadMutex);
-		if (this->isMemoryManaged() && this->boundPlayers.size() == 0 && this->source != NULL && (this->loaded || this->mode == BufferMode::Streamed))
+		std::scoped_lock lock(this->asyncLoadMutex);
+		if (this->isMemoryManaged() && this->boundPlayers.size() == 0 && this->source != nullptr && (this->loaded || this->mode == BufferMode::Streamed))
 		{
 			hlog::debug(logTag, "Clearing memory for: " + this->filename);
-			this->stream.clear(1L);
+			this->stream.clear((int64_t)256);
 			this->source->close();
 			this->asyncLoadQueued = false;
 			this->asyncLoadDiscarded = true;
 			this->loaded = false;
+			this->asyncLoadVariable.notify_all();
 			return true;
 		}
 		return false;
@@ -410,8 +438,8 @@ namespace xal
 
 	bool Buffer::_prepareAsyncStream()
 	{
-		hmutex::ScopeLock lock(&this->asyncLoadMutex);
-		if (!this->asyncLoadQueued || this->asyncLoadDiscarded || this->source == NULL)
+		std::scoped_lock lock(this->asyncLoadMutex);
+		if (!this->asyncLoadQueued || this->asyncLoadDiscarded || this->source == nullptr)
 		{
 			this->asyncLoadQueued = false;
 			this->asyncLoadDiscarded = false;
@@ -429,10 +457,10 @@ namespace xal
 
 	void Buffer::_decodeFromAsyncStream()
 	{
-		hmutex::ScopeLock lock(&this->asyncLoadMutex);
-		if (!this->asyncLoadQueued || this->asyncLoadDiscarded || this->loaded || this->source == NULL)
+		std::scoped_lock lock(this->asyncLoadMutex);
+		if (!this->asyncLoadQueued || this->asyncLoadDiscarded || this->loaded || this->source == nullptr)
 		{
-			if (this->source != NULL)
+			if (this->source != nullptr)
 			{
 				this->source->close();
 			}
@@ -448,31 +476,31 @@ namespace xal
 		this->asyncLoadQueued = false;
 		this->asyncLoadDiscarded = false;
 		this->loaded = true;
+		this->asyncLoadVariable.notify_all();
 	}
 
 	void Buffer::_waitForAsyncLoad(float timeout)
 	{
 		BufferAsync::prioritizeLoad(this);
-		float time = timeout;
-		hmutex::ScopeLock lock;
-		while (time > 0.0f || timeout <= 0.0f)
+		std::unique_lock lock(this->asyncLoadMutex);
+		auto ended = [this] { return (this->loaded || this->asyncLoadDiscarded); };
+		if (timeout > 0.0f)
 		{
-			lock.acquire(&this->asyncLoadMutex);
-			if (this->loaded || this->asyncLoadDiscarded)
+			if (!this->asyncLoadVariable.wait_for(lock, std::chrono::duration<float>(timeout), ended))
 			{
-				if (this->asyncLoadDiscarded)
-				{
-					this->loaded = false;
-				}
-				this->asyncLoadQueued = false;
-				this->asyncLoadDiscarded = false;
-				break;
+				return;
 			}
-			lock.release();
-			hthread::sleep(0.1f);
-			time -= 0.0001f;
-			BufferAsync::update();
 		}
+		else
+		{
+			this->asyncLoadVariable.wait(lock, ended);
+		}
+		if (this->asyncLoadDiscarded)
+		{
+			this->loaded = false;
+		}
+		this->asyncLoadQueued = false;
+		this->asyncLoadDiscarded = false;
 	}
 
 }

@@ -1,10 +1,9 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
+
+#include <functional>
 
 #include <hltypes/harray.h>
 #include <hltypes/hexception.h>
@@ -12,104 +11,105 @@
 #include <hltypes/hlog.h>
 #include <hltypes/hltypesUtil.h>
 #include <hltypes/hmap.h>
-#include <hltypes/hmutex.h>
 #include <hltypes/hrdir.h>
 #include <hltypes/hresource.h>
 #include <hltypes/hstring.h>
 #include <hltypes/hthread.h>
 
-#include "AudioManager.h"
+#include "xal/AudioManager.h"
+#include "xal/Category.h"
+#include "xal/Player.h"
+#include "xal/Sound.h"
+#include "xal/xal.h"
+
+#include "audiosystems/NoAudio/NoAudio_AudioManager.h"
 #include "Buffer.h"
 #include "BufferAsync.h"
-#include "Category.h"
-#include "NoAudio_AudioManager.h"
-#include "Player.h"
-#include "Sound.h"
 #include "Source.h"
-#include "xal.h"
-
 #ifdef _FORMAT_FLAC
-#include "FLAC_Source.h"
+#include "audiosources/FLAC_Source.h"
 #endif
 #ifdef _FORMAT_OGG
-#include "OGG_Source.h"
+#include "audiosources/OGG_Source.h"
 #endif
 #ifdef _FORMAT_SPX
-#include "SPX_Source.h"
+#include "audiosources/SPX_Source.h"
 #endif
 #ifdef _FORMAT_WAV
-#include "WAV_Source.h"
+#include "audiosources/WAV_Source.h"
 #endif
 
 namespace xal
 {
-	HL_ENUM_CLASS_DEFINE(Format,
-	(
-		HL_ENUM_DEFINE(Format, FLAC);
-		HL_ENUM_DEFINE(Format, M4A);
-		HL_ENUM_DEFINE(Format, OGG);
-		HL_ENUM_DEFINE(Format, WAV);
-		HL_ENUM_DEFINE(Format, Memory);
-		HL_ENUM_DEFINE(Format, Unknown);
-	));
-
-	HL_ENUM_CLASS_DEFINE(BufferMode,
-	(
-		HL_ENUM_DEFINE(BufferMode, Full);
-		HL_ENUM_DEFINE(BufferMode, Async);
-		HL_ENUM_DEFINE(BufferMode, Lazy);
-		HL_ENUM_DEFINE(BufferMode, Managed);
-		HL_ENUM_DEFINE(BufferMode, OnDemand);
-		HL_ENUM_DEFINE(BufferMode, Streamed);
-	));
-
-	HL_ENUM_CLASS_DEFINE(SourceMode,
-	(
-		HL_ENUM_DEFINE(SourceMode, Disk);
-		HL_ENUM_DEFINE(SourceMode, Ram);
-	));
-
-	AudioManager* manager = NULL;
-
-	AudioManager::AudioManager(void* backendId, bool threaded, float updateTime, chstr deviceName) :
-		enabled(false),
-		suspended(false),
-		idlePlayerUnloadTime(60.0f),
-		globalGain(1.0f),
-		globalGainFadeTarget(-1.0f),
-		globalGainFadeSpeed(-1.0f),
-		globalGainFadeTime(0.0f),
-		suspendResumeFadeTime(0.5f),
-		thread(NULL),
-		threadRunning(false)
+	/// @brief A format of the build: its value, the extension of its files and the Source that decodes them.
+	class _SupportedFormat
 	{
-		this->samplingRate = 44100;
-		this->channels = 2;
-		this->bitsPerSample = 16;
-		this->backendId = backendId;
-		this->deviceName = deviceName;
-		this->updateTime = updateTime;
+	public:
+		Format format = Format::Unknown;
+		hstr extension;
+		std::function<Source*(chstr, SourceMode, BufferMode)> createSource = nullptr;
+
+	};
+
+	template <typename T>
+	static Source* _makeSource(chstr filename, SourceMode sourceMode, BufferMode bufferMode)
+	{
+		return new T(filename, sourceMode, bufferMode);
+	}
+
+	static hstr _findFileWithExtensions(chstr filename, const harray<hstr>& extensions)
+	{
+		for (chstr extension : extensions)
+		{
+			hstr name = hdbase::systemize(filename + extension);
+			if (hresource::exists(name))
+			{
+				return name;
+			}
+		}
+		return "";
+	}
+
+	AudioManager* manager = nullptr;
+
+	/// @note findAudioFile() tries the extensions in this order.
+	static harray<_SupportedFormat> supportedFormats =
+	{
 #ifdef _FORMAT_FLAC
-		this->extensions += ".flac";
+		{ Format::FLAC, ".flac", &_makeSource<FLAC_Source> },
+#endif
+#ifdef _FORMAT_M4A
+		{ Format::M4A, ".m4a", &_makeSource<Source> },
 #endif
 #ifdef _FORMAT_OGG
-		this->extensions += ".ogg";
+		{ Format::OGG, ".ogg", &_makeSource<OGG_Source> },
 #endif
 #ifdef _FORMAT_SPX
-		this->extensions += ".spx";
+		{ Format::SPX, ".spx", &_makeSource<SPX_Source> },
 #endif
 #ifdef _FORMAT_WAV
-		this->extensions += ".wav";
+		{ Format::WAV, ".wav", &_makeSource<WAV_Source> },
 #endif
+	};
+
+	AudioManager::AudioManager(void* backendId, bool threaded, float updateTime, chstr deviceName) :
+		backendId(backendId),
+		deviceName(deviceName),
+		updateTime(updateTime)
+	{
+		for (_SupportedFormat const& supportedFormat : supportedFormats)
+		{
+			this->extensions += supportedFormat.extension;
+		}
 		if (threaded)
 		{
-			this->thread = new hthread(&AudioManager::_update, "XAL update");
+			this->thread = new hthread([](hthread* thread) { AudioManager::_update(thread); }, "XAL update");
 		}
 	}
 
 	AudioManager::~AudioManager()
 	{
-		if (this->thread != NULL)
+		if (this->thread != nullptr)
 		{
 			delete this->thread;
 		}
@@ -117,8 +117,8 @@ namespace xal
 
 	void AudioManager::init()
 	{
-		hmutex::ScopeLock lock(&this->mutex);
-		if (this->thread != NULL)
+		std::scoped_lock lock(this->mutex);
+		if (this->thread != nullptr)
 		{
 			this->_startThreading();
 		}
@@ -133,43 +133,40 @@ namespace xal
 
 	void AudioManager::clear()
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::unique_lock lock(this->mutex);
 		if (this->threadRunning)
 		{
 			hlog::write(logTag, "Stopping audio update thread.");
 			this->threadRunning = false;
-			lock.release();
+			lock.unlock();
 			this->thread->join();
-			lock.acquire(&this->mutex);
+			lock.lock();
 		}
-		if (this->thread != NULL)
+		if (this->thread != nullptr)
 		{
 			delete this->thread;
-			this->thread = NULL;
+			this->thread = nullptr;
 		}
 		this->_update(0.0f);
-		foreach (Player*, it, this->players)
+		for (Player* player : this->players)
 		{
-			(*it)->_stop();
-			delete (*it);
+			player->_stop();
+			delete player;
 		}
 		this->players.clear();
 		this->managedPlayers.clear();
-		foreach_m (Sound*, it, this->sounds)
-		{
-			delete it->second;
-		}
+		this->sounds.each([](chstr key, Sound* sound) { delete sound; });
 		this->sounds.clear();
-		foreach_m (Category*, it, this->categories)
-		{
-			delete it->second;
-		}
+		this->localizedFilenames.clear();
+		this->categories.each([](chstr key, Category* category) { delete category; });
 		this->categories.clear();
+		// no Buffer is left at this point, the async loading threads only have to finish what they were doing
+		BufferAsync::waitForThreads();
 	}
 
 	float AudioManager::getGlobalGain()
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_getGlobalGain();
 	}
 	
@@ -185,7 +182,7 @@ namespace xal
 
 	float AudioManager::getGlobalGainFadeTarget()
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_getGlobalGainFadeTarget();
 	}
 
@@ -196,7 +193,7 @@ namespace xal
 
 	void AudioManager::setGlobalGain(float value)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		this->_setGlobalGain(value);
 	}
 
@@ -206,15 +203,12 @@ namespace xal
 		this->globalGainFadeTarget = -1.0f;
 		this->globalGainFadeSpeed = -1.0f;
 		this->globalGainFadeTime = 0.0f;
-		foreach (Player*, it, this->players)
-		{
-			(*it)->_systemUpdateGain();
-		}
+		this->players.each([](Player* player) { player->_systemUpdateGain(); });
 	}
 
 	harray<Player*> AudioManager::getPlayers()
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_getPlayers();
 	}
 
@@ -225,7 +219,7 @@ namespace xal
 
 	hmap<hstr, Sound*> AudioManager::getSounds()
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_getSounds();
 	}
 
@@ -236,7 +230,7 @@ namespace xal
 
 	bool AudioManager::isGlobalGainFading()
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_isGlobalGainFading();
 	}
 
@@ -252,23 +246,30 @@ namespace xal
 
 	void AudioManager::_update(hthread* thread)
 	{
-		hmutex::ScopeLock lock(&xal::manager->mutex);
-		while (xal::manager->thread != NULL && xal::manager->threadRunning)
+		std::unique_lock lock(xal::manager->mutex);
+		int64_t lastTime = htickCount();
+		while (xal::manager->thread != nullptr && xal::manager->threadRunning)
 		{
-			xal::manager->_update(xal::manager->updateTime);
-			lock.release();
+			// the time that really passed is used, because sleeping usually takes longer than requested (e.g. on Windows)
+			int64_t time = htickCount();
+			float timeDelta = (float)(time - lastTime) * 0.001f;
+			xal::manager->_update(timeDelta);
+			lastTime = time;
+			lock.unlock();
+			xal::manager->_updateSystem(timeDelta);
 			hthread::sleep(xal::manager->updateTime * 1000.0f);
-			lock.acquire(&xal::manager->mutex);
+			lock.lock();
 		}
-		lock.release();
 	}
 
 	void AudioManager::update(float timeDelta)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::unique_lock lock(this->mutex);
 		if (!this->isThreaded())
 		{
 			this->_update(timeDelta);
+			lock.unlock();
+			this->_updateSystem(timeDelta);
 		}
 	}
 
@@ -276,8 +277,6 @@ namespace xal
 	{
 		if (!this->suspended)
 		{
-			// first the async buffer update
-			BufferAsync::update();
 			// update fading
 			bool gainFading = false;
 			if (timeDelta > 0.0f)
@@ -294,56 +293,56 @@ namespace xal
 						this->globalGainFadeTime = 0.0f;
 					}
 				}
-				foreach_m (Category*, it, this->categories)
+				for (auto const& [key, category] : this->categories)
 				{
-					if (it->second->_isGainFading())
+					if (category->_isGainFading())
 					{
 						gainFading = true;
-						it->second->_update(timeDelta);
+						category->_update(timeDelta);
 					}
 				}
 			}
 			// player update
-			foreach (Player*, it, this->players)
+			for (Player* player : this->players)
 			{
-				if (gainFading && !(*it)->_isFading()) // because if _isFading() is true, _systemUpdateGain() will be called internally by _update()
+				if (gainFading && !player->_isFading()) // because if _isFading() is true, _systemUpdateGain() will be called internally by _update()
 				{
-					(*it)->_systemUpdateGain();
+					player->_systemUpdateGain();
 				}
-				(*it)->_update(timeDelta);
-				if ((*it)->_isAsyncPlayQueued())
+				player->_update(timeDelta);
+				if (player->playDelay <= 0.0f && player->_isAsyncPlayQueued())
 				{
-					(*it)->_play((*it)->fadeTime, (*it)->looping);
+					player->_play(player->playFadeTime, player->looping, player->playOffset);
 				}
 			}
 			// creating a copy, because _destroyManagedPlayer alters managedPlayers
-			harray<Player*> players = this->managedPlayers;
-			foreach (Player*, it, players)
+			harray<Player*> managedPlayers = this->managedPlayers;
+			for (Player* player : managedPlayers)
 			{
-				if (!(*it)->_isAsyncPlayQueued() && !(*it)->_isPlaying() && !(*it)->_isFadingOut())
+				if (!player->_isAsyncPlayQueued() && !player->_isPlaying() && !player->_isFadingOut())
 				{
-					this->_destroyManagedPlayer(*it);
+					this->_destroyManagedPlayer(player);
 				}
 			}
-			foreach (Buffer*, it, this->buffers)
+			for (Buffer* buffer : this->buffers)
 			{
-				(*it)->_update(timeDelta);
+				buffer->_update(timeDelta);
 			}
 		}
-		else if (this->suspendResumeFadeTime > 0.0f && this->thread != NULL)
+		else if (this->suspendResumeFadeTime > 0.0f && this->thread != nullptr)
 		{
 			// fade update when suspending
-			foreach (Player*, it, this->players)
+			for (Player* player : this->players)
 			{
-				(*it)->_systemUpdateGain();
-				(*it)->_update(timeDelta);
+				player->_systemUpdateGain();
+				player->_update(timeDelta);
 			}
 		}
 	}
 
 	Category* AudioManager::createCategory(chstr name, BufferMode bufferMode, SourceMode sourceMode)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_createCategory(name, bufferMode, sourceMode);
 	}
 
@@ -358,22 +357,22 @@ namespace xal
 
 	Category* AudioManager::getCategory(chstr name)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_getCategory(name);
 	}
 
-	Category* AudioManager::_getCategory(chstr name)
+	Category* AudioManager::_getCategory(chstr name) const
 	{
 		if (!this->categories.hasKey(name))
 		{
 			throw Exception("Audio Manager: Category '" + name + "' does not exist!");
 		}
-		return this->categories[name];
+		return this->categories.tryGet(name, nullptr);
 	}
 
 	bool AudioManager::hasCategory(chstr name)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_hasCategory(name);
 	}
 
@@ -384,7 +383,7 @@ namespace xal
 
 	Sound* AudioManager::createSound(chstr filename, chstr categoryName, chstr prefix)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_createSound(filename, categoryName, prefix);
 	}
 
@@ -395,7 +394,7 @@ namespace xal
 		if (sound->getFormat() == Format::Unknown || this->sounds.hasKey(sound->getName()))
 		{
 			delete sound;
-			return NULL;
+			return nullptr;
 		}
 		this->sounds[sound->getName()] = sound;
 		return sound;
@@ -403,7 +402,7 @@ namespace xal
 
 	Sound* AudioManager::createSound(chstr name, chstr categoryName, unsigned char* data, int size, int channels, int samplingRate, int bitsPerSample)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_createSound(name, categoryName, data, size, channels, samplingRate, bitsPerSample);
 	}
 
@@ -414,7 +413,7 @@ namespace xal
 		if (sound->getFormat() == Format::Unknown || this->sounds.hasKey(sound->getName()))
 		{
 			delete sound;
-			return NULL;
+			return nullptr;
 		}
 		this->sounds[sound->getName()] = sound;
 		return sound;
@@ -422,22 +421,22 @@ namespace xal
 
 	Sound* AudioManager::getSound(chstr name)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_getSound(name);
 	}
 
-	Sound* AudioManager::_getSound(chstr name)
+	Sound* AudioManager::_getSound(chstr name) const
 	{
 		if (!this->sounds.hasKey(name))
 		{
 			throw Exception("Audio Manager: Sound '" + name + "' does not exist!");
 		}
-		return this->sounds[name];
+		return this->sounds.tryGet(name, nullptr);
 	}
 
 	bool AudioManager::hasSound(chstr name)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_hasSound(name);
 	}
 
@@ -448,35 +447,36 @@ namespace xal
 
 	void AudioManager::destroySound(Sound* sound)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		this->_destroySound(sound);
 	}
 	
 	void AudioManager::_destroySound(Sound* sound)
 	{
 		harray<Player*> managedPlayers = this->managedPlayers; // making a copy, because this->managedPlayers will change
-		foreach (Player*, it, managedPlayers)
+		for (Player* player : managedPlayers)
 		{
-			if ((*it)->getSound() == sound)
+			if (player->getSound() == sound)
 			{
-				this->_destroyManagedPlayer(*it);
+				this->_destroyManagedPlayer(player);
 			}
 		}
-		foreach (Player*, it, this->players)
+		for (Player* player : this->players)
 		{
-			if ((*it)->getSound() == sound)
+			if (player->getSound() == sound)
 			{
 				throw Exception("Audio Manager: Sounds cannot be destroyed (there are one or more manually created players that haven't been destroyed): " + sound->getName());
 			}
 		}
 		hlog::write(logTag, "Destroying sound: " + sound->getName());
 		this->sounds.removeKey(sound->getName());
+		this->localizedFilenames.removeKey(sound->getName());
 		delete sound;
 	}
 	
 	void AudioManager::destroySoundsWithPrefix(chstr prefix)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		this->_destroySoundsWithPrefix(prefix);
 	}
 
@@ -486,40 +486,39 @@ namespace xal
 		harray<hstr> keys = this->sounds.keys();
 		// creating a copy, because _destroyManagedPlayer alters managedPlayers
 		harray<Sound*> destroySounds;
-		foreach (hstr, it, keys)
+		for (chstr key : keys)
 		{
-			if ((*it).startsWith(prefix))
+			if (key.startsWith(prefix))
 			{
-				destroySounds += this->sounds[*it];
+				destroySounds += this->sounds[key];
 			}
 		}
 		harray<hstr> manualSoundNames;
-		harray<Player*> managedPlayers;
-		bool manual;
-		foreach (Sound*, it, destroySounds)
+		for (Sound* sound : destroySounds)
 		{
-			managedPlayers = this->managedPlayers; // making a copy, because this->managedPlayers will change
-			foreach (Player*, it2, managedPlayers)
+			harray<Player*> managedPlayers = this->managedPlayers; // making a copy, because this->managedPlayers will change
+			for (Player* player : managedPlayers)
 			{
-				if ((*it2)->getSound() == (*it))
+				if (player->getSound() == sound)
 				{
-					this->_destroyManagedPlayer(*it2);
+					this->_destroyManagedPlayer(player);
 				}
 			}
-			manual = false;
-			foreach (Player*, it2, this->players)
+			bool manual = false;
+			for (Player* player : this->players)
 			{
-				if ((*it2)->getSound() == (*it))
+				if (player->getSound() == sound)
 				{
-					manualSoundNames += (*it)->getName();
+					manualSoundNames += sound->getName();
 					manual = true;
 					break;
 				}
 			}
 			if (!manual)
 			{
-				this->sounds.removeValue(*it);
-				delete (*it);
+				this->sounds.removeValue(sound);
+				this->localizedFilenames.removeKey(sound->getName());
+				delete sound;
 			}
 		}
 		if (manualSoundNames.size() > 0)
@@ -530,7 +529,7 @@ namespace xal
 
 	harray<hstr> AudioManager::createSoundsFromPath(chstr path, chstr prefix)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_createSoundsFromPath(path, prefix);
 	}
 
@@ -538,41 +537,144 @@ namespace xal
 	{
 		harray<hstr> result;
 		harray<hstr> dirs = hrdir::directories(path, true);
-		foreach (hstr, it, dirs)
+		for (chstr dir : dirs)
 		{
-			result += this->_createSoundsFromPath((*it), hrdir::baseName(*it), prefix);
+			result += this->_createSoundsFromPath(dir, hrdir::baseName(dir), prefix);
 		}
 		return result;
 	}
 
 	harray<hstr> AudioManager::createSoundsFromPath(chstr path, chstr categoryName, chstr prefix)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_createSoundsFromPath(path, categoryName, prefix);
 	}
 
 	harray<hstr> AudioManager::_createSoundsFromPath(chstr path, chstr categoryName, chstr prefix)
 	{
 		this->_createCategory(categoryName, BufferMode::Full, SourceMode::Disk);
+		// by base-name and localization
+		hmap<hstr, hmap<hstr, hstr>> localizedFiles;
+		harray<hstr> supportedLocalizations = xal::getSupportedLocalizations();
+		harray<hstr> dirs = hrdir::directories(path, true);
+		for (chstr dir : dirs)
+		{
+			hstr localization = hrdir::baseName(dir);
+			if (supportedLocalizations.has(localization))
+			{
+				harray<hstr> files = hrdir::files(dir, true);
+				for (chstr filename : files)
+				{
+					localizedFiles[hrdir::baseName(filename)][localization] = filename;
+				}
+			}
+		}
 		harray<hstr> result;
 		harray<hstr> files = hrdir::files(path, true);
-		Sound* sound;
-		foreach (hstr, it, files)
+		for (chstr filename : files)
 		{
-			sound = this->_createSound((*it), categoryName, prefix);
-			if (sound != NULL)
+			hstr baseName = hrdir::baseName(filename);
+			if (localizedFiles.hasKey(baseName))
 			{
+				localizedFiles[baseName][""] = filename;
+			}
+			else
+			{
+				Sound* sound = this->_createSound(filename, categoryName, prefix);
+				if (sound != nullptr)
+				{
+					result += sound->getName();
+				}
+			}
+		}
+		for (auto const& [baseName, filenames] : localizedFiles)
+		{
+			Sound* sound = this->_createSound(this->_findLocalizedFilename(filenames), categoryName, prefix);
+			if (sound != nullptr)
+			{
+				this->localizedFilenames[sound->getName()] = filenames;
 				result += sound->getName();
 			}
 		}
 		return result;
 	}
 
+	hstr AudioManager::_findLocalizedFilename(const hmap<hstr, hstr>& filenames) const
+	{
+		hstr localization = xal::getLocalization();
+		hstr defaultLocalization = xal::getDefaultLocalization();
+		hstr result = filenames.tryGet(localization, "");
+		if (result == "")
+		{
+			result = filenames.tryGet(defaultLocalization, "");
+		}
+		if (result == "")
+		{
+			result = filenames.tryGet("", "");
+		}
+		if (result == "")
+		{
+			result = filenames.values().first();
+			hlog::warnf(logTag, "No audio file for the localization '%s' or the default localization '%s', using: %s",
+				localization.cStr(), defaultLocalization.cStr(), result.cStr());
+		}
+		return result;
+	}
+
+	void AudioManager::reloadLocalizedSounds()
+	{
+		std::scoped_lock lock(this->mutex);
+		this->_reloadLocalizedSounds();
+	}
+
+	void AudioManager::_reloadLocalizedSounds()
+	{
+		for (auto const& [name, filenames] : this->localizedFilenames)
+		{
+			Sound* sound = this->sounds[name];
+			hstr filename = this->_findLocalizedFilename(filenames);
+			if (sound->getFilename() != filename)
+			{
+				this->_reloadSound(sound, filename);
+			}
+		}
+	}
+
+	void AudioManager::_reloadSound(Sound* sound, chstr filename)
+	{
+		hlog::write(logTag, "Reloading sound '" + sound->getName() + "': " + filename);
+		harray<Player*> managedPlayers = this->managedPlayers; // making a copy, because this->managedPlayers will change
+		for (Player* player : managedPlayers)
+		{
+			if (player->getSound() == sound)
+			{
+				this->_destroyManagedPlayer(player);
+			}
+		}
+		// the data of the previous file can only be released once no Player is bound to it anymore
+		for (Player* player : this->players)
+		{
+			if (player->getSound() == sound)
+			{
+				player->_stop();
+				player->_systemReleaseData();
+			}
+		}
+		sound->filename = filename;
+		sound->buffer->reload(sound);
+		for (Player* player : this->players)
+		{
+			if (player->getSound() == sound && player->buffer != sound->buffer) // a streamed Player has a Buffer of its own
+			{
+				player->buffer->reload(sound);
+			}
+		}
+	}
+
 	Player* AudioManager::createPlayer(chstr soundName)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
-		Player* player = this->_createPlayer(soundName);
-		return player;
+		std::scoped_lock lock(this->mutex);
+		return this->_createPlayer(soundName);
 	}
 
 	Player* AudioManager::_createPlayer(chstr name)
@@ -589,7 +691,7 @@ namespace xal
 
 	void AudioManager::destroyPlayer(Player* player)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		this->_destroyPlayer(player);
 	}
 
@@ -635,40 +737,23 @@ namespace xal
 
 	Source* AudioManager::_createSource(chstr filename, SourceMode sourceMode, BufferMode bufferMode, Format format)
 	{
-#ifdef _FORMAT_FLAC
-		if (format == Format::FLAC)
+		for (_SupportedFormat const& supportedFormat : supportedFormats)
 		{
-			return new FLAC_Source(filename, sourceMode, bufferMode);
+			if (supportedFormat.format == format)
+			{
+				return supportedFormat.createSource(filename, sourceMode, bufferMode);
+			}
 		}
-#endif
-#ifdef _FORMAT_OGG
-		if (format == Format::OGG)
-		{
-			return new OGG_Source(filename, sourceMode, bufferMode);
-		}
-#endif
-#ifdef _FORMAT_SPX
-		if (format == Format::SPX)
-		{
-			return new SPX_Source(filename, sourceMode, bufferMode);
-		}
-#endif
-#ifdef _FORMAT_WAV
-		if (format == Format::WAV)
-		{
-			return new WAV_Source(filename, sourceMode, bufferMode);
-		}
-#endif
 		return new Source(filename, sourceMode, bufferMode);
 	}
 
-	void AudioManager::play(chstr soundName, float fadeTime, bool looping, float gain)
+	void AudioManager::play(chstr soundName, float fadeTime, bool looping, float gain, float offset, float delay)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
-		this->_play(soundName, fadeTime, looping, gain);
+		std::scoped_lock lock(this->mutex);
+		this->_play(soundName, fadeTime, looping, gain, offset, delay);
 	}
 
-	void AudioManager::_play(chstr soundName, float fadeTime, bool looping, float gain)
+	void AudioManager::_play(chstr soundName, float fadeTime, bool looping, float gain, float offset, float delay)
 	{
 		if (this->suspended)
 		{
@@ -676,16 +761,16 @@ namespace xal
 		}
 		Player* player = this->_createManagedPlayer(soundName);
 		player->_setGain(gain);
-		player->_play(fadeTime, looping);
+		player->_play(fadeTime, looping, offset, delay);
 	}
 
-	void AudioManager::playAsync(chstr soundName, float fadeTime, bool looping, float gain)
+	void AudioManager::playAsync(chstr soundName, float fadeTime, bool looping, float gain, float offset, float delay)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
-		this->_playAsync(soundName, fadeTime, looping, gain);
+		std::scoped_lock lock(this->mutex);
+		this->_playAsync(soundName, fadeTime, looping, gain, offset, delay);
 	}
 
-	void AudioManager::_playAsync(chstr soundName, float fadeTime, bool looping, float gain)
+	void AudioManager::_playAsync(chstr soundName, float fadeTime, bool looping, float gain, float offset, float delay)
 	{
 		if (this->suspended)
 		{
@@ -693,12 +778,12 @@ namespace xal
 		}
 		Player* player = this->_createManagedPlayer(soundName);
 		player->_setGain(gain);
-		player->_playAsync(fadeTime, looping);
+		player->_playAsync(fadeTime, looping, offset, delay);
 	}
 
 	void AudioManager::stop(chstr soundName, float fadeTime)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		this->_stop(soundName, fadeTime);
 	}
 
@@ -707,22 +792,22 @@ namespace xal
 		if (fadeTime == 0.0f)
 		{
 			// creating a copy, because _destroyManagedPlayer alters managedPlayers
-			harray<Player*> players = this->managedPlayers;
-			foreach (Player*, it, players)
+			harray<Player*> managedPlayers = this->managedPlayers;
+			for (Player* player : managedPlayers)
 			{
-				if ((*it)->getSound()->getName() == soundName)
+				if (player->getSound()->getName() == soundName)
 				{
-					this->_destroyManagedPlayer(*it);
+					this->_destroyManagedPlayer(player);
 				}
 			}
 		}
 		else
 		{
-			foreach (Player*, it, this->managedPlayers)
+			for (Player* player : this->managedPlayers)
 			{
-				if ((*it)->getSound()->getName() == soundName)
+				if (player->getSound()->getName() == soundName)
 				{
-					(*it)->_stop(fadeTime);
+					player->_stop(fadeTime);
 				}
 			}
 		}
@@ -730,23 +815,23 @@ namespace xal
 
 	void AudioManager::stopFirst(chstr name, float fadeTime)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		this->_stopFirst(name, fadeTime);
 	}
 
 	void AudioManager::_stopFirst(chstr soundName, float fadeTime)
 	{
-		foreach (Player*, it, this->managedPlayers)
+		for (Player* player : this->managedPlayers)
 		{
-			if ((*it)->getSound()->getName() == soundName)
+			if (player->getSound()->getName() == soundName)
 			{
 				if (fadeTime <= 0.0f)
 				{
-					this->_destroyManagedPlayer(*it);
+					this->_destroyManagedPlayer(player);
 				}
 				else
 				{
-					(*it)->_stop(fadeTime);
+					player->_stop(fadeTime);
 				}
 				break;
 			}
@@ -755,7 +840,7 @@ namespace xal
 
 	void AudioManager::stopAll(float fadeTime)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		this->_stopAll(fadeTime);
 	}
 	
@@ -765,129 +850,97 @@ namespace xal
 		if (fadeTime <= 0.0f)
 		{
 			// creating a copy, because _destroyManagedPlayer alters managedPlayers
-			harray<Player*> players = this->managedPlayers;
-			foreach (Player*, it, players)
+			harray<Player*> managedPlayers = this->managedPlayers;
+			for (Player* player : managedPlayers)
 			{
-				this->_destroyManagedPlayer(*it);
+				this->_destroyManagedPlayer(player);
 			}
 		}
 		// includes managed players!
-		foreach (Player*, it, this->players)
+		for (Player* player : this->players)
 		{
-			(*it)->_stop(fadeTime);
+			player->_stop(fadeTime);
 		}
 	}
 	
 	void AudioManager::stopCategory(chstr categoryName, float fadeTime)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		this->_stopCategory(categoryName, fadeTime);
 	}
 	
 	void AudioManager::_stopCategory(chstr categoryName, float fadeTime)
 	{
-		fadeTime = hmax(fadeTime, 0.0f);
+		fadeTime = hlimitLower(fadeTime, 0.0f);
 		Category* category = this->_getCategory(categoryName);
 		if (fadeTime == 0.0f)
 		{
 			// creating a copy, because _destroyManagedPlayer alters managedPlayers
-			harray<Player*> players = this->managedPlayers;
-			foreach (Player*, it, players)
+			harray<Player*> managedPlayers = this->managedPlayers;
+			for (Player* player : managedPlayers)
 			{
-				if ((*it)->getCategory() == category)
+				if (player->getCategory() == category)
 				{
-					this->_destroyManagedPlayer(*it);
+					this->_destroyManagedPlayer(player);
 				}
 			}
 		}
-		foreach (Player*, it, this->players)
+		for (Player* player : this->players)
 		{
-			if ((*it)->getCategory() == category)
+			if (player->getCategory() == category)
 			{
-				(*it)->_stop(fadeTime);
+				player->_stop(fadeTime);
 			}
 		}
 	}
 
 	int AudioManager::getPlayingCount(chstr soundName)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_getPlayingCount(soundName);
 	}
 
 	int AudioManager::_getPlayingCount(chstr soundName) const
 	{
-		int result = 0;
-		foreachc (Player*, it, this->managedPlayers)
-		{
-			if ((*it)->getSound()->getName() == soundName && (*it)->_isPlaying())
-			{
-				++result;
-			}
-		}
-		return result;
+		return this->managedPlayers.count([&soundName](Player* player) { return (player->getSound()->getName() == soundName && player->_isPlaying()); });
 	}
 
 	int AudioManager::getFadingCount(chstr soundName)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_getFadingCount(soundName);
 	}
 
 	int AudioManager::_getFadingCount(chstr soundName) const
 	{
-		int result = 0;
-		foreachc (Player*, it, this->managedPlayers)
-		{
-			if ((*it)->getSound()->getName() == soundName && (*it)->_isFading())
-			{
-				++result;
-			}
-		}
-		return result;
+		return this->managedPlayers.count([&soundName](Player* player) { return (player->getSound()->getName() == soundName && player->_isFading()); });
 	}
 
 	int AudioManager::getFadingInCount(chstr soundName)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_getFadingInCount(soundName);
 	}
 
 	int AudioManager::_getFadingInCount(chstr soundName) const
 	{
-		int result = 0;
-		foreachc (Player*, it, this->managedPlayers)
-		{
-			if ((*it)->getSound()->getName() == soundName && (*it)->_isFadingIn())
-			{
-				++result;
-			}
-		}
-		return result;
+		return this->managedPlayers.count([&soundName](Player* player) { return (player->getSound()->getName() == soundName && player->_isFadingIn()); });
 	}
 
 	int AudioManager::getFadingOutCount(chstr soundName)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		return this->_getFadingOutCount(soundName);
 	}
 
 	int AudioManager::_getFadingOutCount(chstr soundName) const
 	{
-		int result = 0;
-		foreachc (Player*, it, this->managedPlayers)
-		{
-			if ((*it)->getSound()->getName() == soundName && (*it)->_isFadingOut())
-			{
-				++result;
-			}
-		}
-		return result;
+		return this->managedPlayers.count([&soundName](Player* player) { return (player->getSound()->getName() == soundName && player->_isFadingOut()); });
 	}
 
 	void AudioManager::fadeGlobalGain(float globalGainTarget, float fadeTime)
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		this->_fadeGlobalGain(globalGainTarget, fadeTime);
 	}
 
@@ -895,7 +948,7 @@ namespace xal
 	{
 		if (fadeTime > 0.0f)
 		{
-			this->globalGainFadeTarget = hclamp(globalGainTarget, 0.0f, 1.0f);
+			this->globalGainFadeTarget = std::clamp(globalGainTarget, 0.0f, 1.0f);
 			this->globalGainFadeTime = 0.0f;
 			this->globalGainFadeSpeed = 1.0f / fadeTime;
 		}
@@ -903,18 +956,18 @@ namespace xal
 
 	void AudioManager::clearMemory()
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		this->_clearMemory();
 	}
 
 	void AudioManager::_clearMemory()
 	{
 		int count = 0;
-		foreach (Buffer*, it, this->buffers)
+		for (Buffer* buffer : this->buffers)
 		{
-			if ((*it)->_tryClearMemory())
+			if (buffer->_tryClearMemory())
 			{
-				++count;
+				count++;
 			}
 		}
 		hlog::debugf(logTag, "Found %d buffers for memory clearing.", count);
@@ -922,7 +975,7 @@ namespace xal
 
 	void AudioManager::suspendAudio()
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		this->_suspendAudio();
 	}
 	
@@ -932,20 +985,20 @@ namespace xal
 		{
 			hlog::write(logTag, "Suspending XAL.");
 			float fadeTime = 0.0f;
-			if (this->thread != NULL) // only allow when update thread is not on main thread which can actually properly update this value
+			if (this->thread != nullptr) // only allow when update thread is not on main thread which can actually properly update this value
 			{
 				fadeTime = this->suspendResumeFadeTime;
 			}
-			foreach (Player*, it, this->players)
+			for (Player* player : this->players)
 			{
-				if ((*it)->_isFadingOut())
+				if (player->_isFadingOut())
 				{
-					(*it)->paused ? (*it)->_pause(fadeTime) : (*it)->_stop(fadeTime);
+					player->paused ? player->_pause(fadeTime) : player->_stop(fadeTime);
 				}
-				else if ((*it)->_isPlaying())
+				else if (player->_systemIsPlaying()) // a Player that only has an async or delayed play queued isn't paused, the play stays queued and is started after the resume
 				{
-					(*it)->_pause(fadeTime);
-					this->suspendedPlayers += (*it);
+					player->_pause(fadeTime);
+					this->suspendedPlayers += player;
 				}
 			}
 			this->_suspendSystem();
@@ -955,7 +1008,7 @@ namespace xal
 
 	void AudioManager::resumeAudio()
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		this->_resumeAudio();
 	}
 
@@ -967,13 +1020,13 @@ namespace xal
 			this->suspended = false;
 			this->_resumeSystem();
 			float fadeTime = 0.0f;
-			if (this->thread != NULL) // only allow when update thread is not on main thread which can actually properly update this value
+			if (this->thread != nullptr) // only allow when update thread is not on main thread which can actually properly update this value
 			{
 				fadeTime = this->suspendResumeFadeTime;
 			}
-			foreach (Player*, it, this->suspendedPlayers)
+			for (Player* player : this->suspendedPlayers)
 			{
-				(*it)->_play(fadeTime);
+				player->_play(fadeTime, player->looping, player->playOffset, player->playDelay);
 			}
 			this->suspendedPlayers.clear();
 		}
@@ -996,6 +1049,10 @@ namespace xal
 	{
 	}
 
+	void AudioManager::_updateSystem(float timeDelta)
+	{
+	}
+
 	void AudioManager::addAudioExtension(chstr extension)
 	{
 		this->extensions += extension;
@@ -1007,28 +1064,28 @@ namespace xal
 		{
 			return hdbase::systemize(filename);
 		}
-		hstr name;
-		foreachc (hstr, it, this->extensions)
+		hstr result = _findFileWithExtensions(filename, this->extensions);
+		if (result == "")
 		{
-			name = hdbase::systemize(filename + (*it));
-			if (hresource::exists(name))
+			hstr newFilename = hfile::withoutExtension(filename);
+			if (newFilename != filename)
 			{
-				return name;
+				result = _findFileWithExtensions(newFilename, this->extensions);
 			}
 		}
-		hstr newFilename = hfile::withoutExtension(filename);
-		if (newFilename != filename)
+		return result;
+	}
+
+	Format AudioManager::_findFormat(chstr filename)
+	{
+		for (_SupportedFormat const& supportedFormat : supportedFormats)
 		{
-			foreachc (hstr, it, this->extensions)
+			if (filename.endsWith(supportedFormat.extension))
 			{
-				name = hdbase::systemize(newFilename + (*it));
-				if (hresource::exists(name))
-				{
-					return name;
-				}
+				return supportedFormat.format;
 			}
 		}
-		return "";
+		return Format::Unknown;
 	}
 	
 }

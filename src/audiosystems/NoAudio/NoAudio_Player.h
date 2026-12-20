@@ -1,33 +1,25 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
-/// 
-/// @section DESCRIPTION
-/// 
-/// Represents an implementation of the Player that does not play any audio.
 
 #ifndef XAL_NOAUDIO_PLAYER_H
 #define XAL_NOAUDIO_PLAYER_H
 
-#include "Player.h"
-#include "xalExport.h"
+#include "xal/Player.h"
 
 namespace xal
 {
 	class Buffer;
 	class Sound;
 
-	class xalExport NoAudio_Player : public Player
+	class NoAudio_Player : public Player
 	{
 	public:
 		NoAudio_Player(Sound* sound);
 
 	protected:
-		bool playing;
+		bool playing = false;
 
 		bool _systemIsPlaying() const override;
 		void _systemPlay() override;

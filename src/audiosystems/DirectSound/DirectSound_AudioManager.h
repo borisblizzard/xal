@@ -1,14 +1,7 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
-/// 
-/// @section DESCRIPTION
-/// 
-/// Represents an implementation of the AudioManager for DirectSound.
 
 #ifdef _DIRECTSOUND
 #ifndef XAL_DIRECTSOUND_AUDIO_MANAGER_H
@@ -16,8 +9,7 @@
 
 #include <hltypes/hstring.h>
 
-#include "AudioManager.h"
-#include "xalExport.h"
+#include "xal/AudioManager.h"
 
 struct IDirectSound;
 struct _DSCAPS;
@@ -29,17 +21,17 @@ namespace xal
 	class Sound;
 	class Source;
 
-	class xalExport DirectSound_AudioManager : public AudioManager
+	class DirectSound_AudioManager : public AudioManager
 	{
 	public:
-		IDirectSound* dsDevice;
-		_DSCAPS* dsCaps;
+		IDirectSound* dsDevice = nullptr;
+		_DSCAPS* dsCaps = nullptr;
 
 		DirectSound_AudioManager(void* backendId, bool threaded = false, float updateTime = 0.01f, chstr deviceName = "");
 		~DirectSound_AudioManager();
 
 	protected:
-		Player* _createSystemPlayer(Sound* sound);
+		Player* _createSystemPlayer(Sound* sound) override;
 
 	};
 

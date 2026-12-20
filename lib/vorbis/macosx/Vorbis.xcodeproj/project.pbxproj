@@ -98,7 +98,7 @@
 		730F23F0091827B100AB638C /* Info.plist */ = {isa = PBXFileReference; explicitFileType = text.plist; fileEncoding = 4; path = Info.plist; sourceTree = "<group>"; };
 		730F23F1091827B100AB638C /* Vorbis.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Vorbis.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		730F23FA0918281100AB638C /* Ogg.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Ogg.framework; path = /Library/Frameworks/Ogg.framework; sourceTree = "<absolute>"; };
-		D1681B9118D764B20088FC68 /* iOS.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = iOS.xcconfig; path = ../xcconfig/iOS.xcconfig; sourceTree = "<group>"; };
+		D1681B9118D764B20088FC68 /* target-iOS.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = target-iOS.xcconfig; path = ../xcconfig/target-iOS.xcconfig; sourceTree = "<group>"; };
 		D1681B9218D764B20088FC68 /* Mac.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Mac.xcconfig; path = ../xcconfig/Mac.xcconfig; sourceTree = "<group>"; };
 		D1BB6F4B150E9B0E00EF9400 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		D1C34D7518F2CB8E00A072E5 /* Ogg.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Ogg.framework; path = ../../__build__/products/Debug/Ogg.framework; sourceTree = "<group>"; };
@@ -216,7 +216,7 @@
 		D1681B8918D7643B0088FC68 /* config */ = {
 			isa = PBXGroup;
 			children = (
-				D1681B9118D764B20088FC68 /* iOS.xcconfig */,
+				D1681B9118D764B20088FC68 /* target-iOS.xcconfig */,
 				D1681B9218D764B20088FC68 /* Mac.xcconfig */,
 				730F23F0091827B100AB638C /* Info.plist */,
 			);
@@ -543,17 +543,15 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 3;
 				GCC_PREPROCESSOR_DEFINITIONS = __MACOSX__;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = (
-					"${SRCROOT}/../../ogg/include",
+					"$(inherited)",
+					"$(SRCROOT)/../../ogg/include",
 					"$(SRCROOT)/../lib",
 				);
 				OTHER_CFLAGS = (
@@ -594,17 +592,15 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 3;
 				GCC_PREPROCESSOR_DEFINITIONS = __MACOSX__;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = (
-					"${SRCROOT}/../../ogg/include",
+					"$(inherited)",
+					"$(SRCROOT)/../../ogg/include",
 					"$(SRCROOT)/../lib",
 				);
 				OTHER_CFLAGS = (
@@ -645,17 +641,15 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = __MACOSX__;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = (
-					"${SRCROOT}/../../ogg/include",
+					"$(inherited)",
+					"$(SRCROOT)/../../ogg/include",
 					"$(SRCROOT)/../lib",
 				);
 				ONLY_ACTIVE_ARCH = YES;
@@ -684,7 +678,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = D1681B9218D764B20088FC68 /* Mac.xcconfig */;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
 				COPY_PHASE_STRIP = NO;
 				EXECUTABLE_PREFIX = lib;
 				ONLY_ACTIVE_ARCH = YES;
@@ -697,7 +690,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = D1681B9218D764B20088FC68 /* Mac.xcconfig */;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
 				COPY_PHASE_STRIP = YES;
 				EXECUTABLE_PREFIX = lib;
 				PRODUCT_NAME = vorbis;
@@ -709,7 +701,6 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = D1681B9218D764B20088FC68 /* Mac.xcconfig */;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
 				COPY_PHASE_STRIP = YES;
 				EXECUTABLE_PREFIX = lib;
 				PRODUCT_NAME = vorbis;

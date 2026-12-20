@@ -1,22 +1,15 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
-/// 
-/// @section DESCRIPTION
-/// 
-/// Represents an implementation of the Player for OpenAL.
 
 #ifdef _OPENAL
 #ifndef XAL_OPENAL_PLAYER_H
 #define XAL_OPENAL_PLAYER_H
 
-#include "Player.h"
+#include "xal/Player.h"
+
 #include "Utility.h"
-#include "xalExport.h"
 
 namespace xal
 {
@@ -24,7 +17,7 @@ namespace xal
 	class Sound;
 	class OpenAL_AudioManager;
 
-	class xalExport OpenAL_Player : public Player
+	class OpenAL_Player : public Player
 	{
 	public:
 		friend class OpenAL_AudioManager;
@@ -39,22 +32,22 @@ namespace xal
 		void destroyOpenALBuffers();
 
 	protected:
-		unsigned int sourceId;
+		unsigned int sourceId = 0;
 		unsigned int bufferIds[STREAM_BUFFER_COUNT];
 
-		void _update(float timeDelta);
+		void _update(float timeDelta) override;
 
-		bool _systemIsPlaying() const;
-		unsigned int _systemGetBufferPosition() const;
-		float _systemGetOffset() const;
-		void _systemSetOffset(float value);
-		bool _systemPreparePlay();
-		void _systemPrepareBuffer();
-		void _systemUpdateGain();
-		void _systemUpdatePitch();
-		void _systemPlay();
-		int _systemStop();
-		int _systemUpdateStream();
+		bool _systemIsPlaying() const override;
+		unsigned int _systemGetBufferPosition() const override;
+		float _systemGetOffset() const override;
+		void _systemSetOffset(float value) override;
+		bool _systemPreparePlay() override;
+		void _systemPrepareBuffer() override;
+		void _systemUpdateGain() override;
+		void _systemUpdatePitch() override;
+		void _systemPlay() override;
+		int _systemStop() override;
+		int _systemUpdateStream() override;
 
 		int _getQueuedBuffersCount() const;
 		int _getProcessedBuffersCount() const;
@@ -64,9 +57,9 @@ namespace xal
 		void _unqueueBuffers(int index, int count);
 		void _unqueueBuffers();
 #ifdef _MAC
-		float macSampleOffset;
+		float macSampleOffset = -1.0f;
 #endif
-		bool pendingPitchUpdate;
+		bool pendingPitchUpdate = false;
 
 	};
 

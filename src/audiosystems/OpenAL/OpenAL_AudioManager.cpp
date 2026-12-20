@@ -1,14 +1,7 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
-/// 
-/// @section DESCRIPTION
-/// 
-/// Represents an implementation of the AudioManager for OpenAL.
 
 #ifdef _OPENAL
 #include <string.h>
@@ -29,12 +22,13 @@
 #include <hltypes/hmap.h>
 #include <hltypes/hstring.h>
 
+#include "xal/Category.h"
+#include "xal/Sound.h"
+#include "xal/xal.h"
+
+#include "audiosystems/OpenAL/OpenAL_AudioManager.h"
+#include "audiosystems/OpenAL/OpenAL_Player.h"
 #include "Buffer.h"
-#include "Category.h"
-#include "OpenAL_AudioManager.h"
-#include "OpenAL_Player.h"
-#include "Sound.h"
-#include "xal.h"
 
 #ifdef __ANDROID__
 extern "C" int __openal__JNI_OnLoad(void* vm);
@@ -42,6 +36,7 @@ extern "C" int __openal__JNI_OnLoad(void* vm);
 #include <sys/sysctl.h>
 
 void OpenAL_iOS_init();
+void OpenAL_iOS_registerObservers();
 void OpenAL_iOS_destroy();
 bool OpenAL_iOS_isAudioSessionActive();
 bool restoreiOSAudioSession();
@@ -84,16 +79,13 @@ static hstr alcGetErrorString(ALCenum error)
 namespace xal
 {
 	OpenAL_AudioManager::OpenAL_AudioManager(void* backendId, bool threaded, float updateTime, chstr deviceName) :
-		AudioManager(backendId, threaded, updateTime, deviceName),
-		device(NULL),
-		context(NULL)
+		AudioManager(backendId, threaded, updateTime, deviceName)
 	{
 		this->name = AudioSystemType::OpenAL.getName();
 		hlog::write(logTag, "Initializing " + this->name + ".");
 #ifdef __ANDROID__
 		__openal__JNI_OnLoad(backendId);
 #endif
-		this->numActiveSources = 0;
 		this->initOpenAL();
 	}
 
@@ -102,6 +94,14 @@ namespace xal
 		hlog::write(logTag, "Destroying " + this->name + ".");
 		this->destroyOpenAL();
 	}
+	
+#ifdef _IOS
+	void OpenAL_AudioManager::init()
+	{
+		OpenAL_iOS_registerObservers();
+		AudioManager::init();
+	}
+#endif
 	
 	void OpenAL_AudioManager::initOpenAL()
 	{
@@ -119,7 +119,7 @@ namespace xal
 		ALCint params[5] = {ALC_STEREO_SOURCES, 32, ALC_MONO_SOURCES, 32, 0};
 		ALCcontext* currentContext = alcCreateContext(currentDevice, params);
 #else
-		ALCcontext* currentContext = alcCreateContext(currentDevice, NULL);
+		ALCcontext* currentContext = alcCreateContext(currentDevice, nullptr);
 #endif
 		error = alcGetError(currentDevice);
 		if (error != ALC_NO_ERROR)
@@ -148,9 +148,9 @@ namespace xal
 #ifdef _IOS // you can't touch this, there may be dragons
 		OpenAL_iOS_destroy();
 #endif
-		if (this->device != NULL)
+		if (this->device != nullptr)
 		{
-			alcMakeContextCurrent(NULL);
+			alcMakeContextCurrent(nullptr);
 			alcDestroyContext(this->context);
 			alcCloseDevice(this->device);
 		}
@@ -159,15 +159,18 @@ namespace xal
 	void OpenAL_AudioManager::resetOpenAL()
 	{
 		hlog::write(logTag, "Restarting OpenAL.");
-		foreach (Player*, it, this->players)
+		for (Player* player : this->players)
 		{
-			((OpenAL_Player*)*it)->destroyOpenALBuffers();
+			((OpenAL_Player*)player)->destroyOpenALBuffers();
 		}
 		this->destroyOpenAL();
 		this->initOpenAL();
-		foreach (Player*, it, this->players)
+#ifdef _IOS
+		OpenAL_iOS_registerObservers();
+#endif
+		for (Player* player : this->players)
 		{
-			((OpenAL_Player*)*it)->createOpenALBuffers();
+			((OpenAL_Player*)player)->createOpenALBuffers();
 		}
 	}
 	
@@ -189,7 +192,7 @@ namespace xal
 				return 0;
 			}
 		}
-		++this->numActiveSources;
+		this->numActiveSources++;
 		//hlog::debug(logTag, hsprintf("Allocated source: %d, currently active sources: %d", id, this->numActiveSources));
 		return id;
 	}
@@ -198,7 +201,7 @@ namespace xal
 	{
 		if (sourceId != 0)
 		{
-			--this->numActiveSources;
+			this->numActiveSources--;
 			alDeleteSources(1, &sourceId);
 		}
 		//hlog::debug(logTag, hsprintf("Released source: %d, currently active sources: %d", sourceId, this->numActiveSources));
@@ -206,7 +209,7 @@ namespace xal
 	
 	bool OpenAL_AudioManager::resumeOpenALContext() // iOS specific hack
 	{
-		hmutex::ScopeLock lock(&this->mutex); // otherwise don't lock because at this point we're already locked
+		std::scoped_lock lock(this->mutex); // otherwise don't lock because at this point we're already locked
 		return this->_resumeOpenALContext();
 	}
 
@@ -242,14 +245,14 @@ namespace xal
 
 	void OpenAL_AudioManager::suspendOpenALContext() // iOS specific hack
 	{
-		hmutex::ScopeLock lock(&this->mutex);
+		std::scoped_lock lock(this->mutex);
 		hlog::write(logTag, "Suspending OpenAL Context.");
 		// all sounds must released their source IDs immediately to avoid issues with audio system state corruption
 		float suspendResumeFadeTime = this->suspendResumeFadeTime;
 		this->suspendResumeFadeTime = 0.0f;
 		AudioManager::_suspendAudio();
 		this->suspendResumeFadeTime = suspendResumeFadeTime;
-		alcMakeContextCurrent(NULL);
+		alcMakeContextCurrent(nullptr);
 		alcSuspendContext(this->context);
 	}
 	

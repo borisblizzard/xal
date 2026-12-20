@@ -1,29 +1,22 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
-/// 
-/// @section DESCRIPTION
-/// 
-/// Represents an implementation of the Player for SDL.
 
 #ifdef _SDL
 #ifndef XAL_SDL_PLAYER_H
 #define XAL_SDL_PLAYER_H
 
-#include "Player.h"
+#include "xal/Player.h"
+
 #include "Utility.h"
-#include "xalExport.h"
 
 namespace xal
 {
 	class Buffer;
 	class Sound;
 
-	class xalExport SDL_Player : public Player
+	class SDL_Player : public Player
 	{
 	public:
 		SDL_Player(Sound* sound);
@@ -31,25 +24,25 @@ namespace xal
 		bool mixAudio(hstream& stream, int size, bool first);
 
 	protected:
-		bool playing;
-		int position;
-		float currentGain;
+		bool playing = false;
+		int position = 0;
+		float currentGain = 1.0f;
 		unsigned char circleBuffer[STREAM_BUFFER];
-		int readPosition;
-		int writePosition;
+		int readPosition = 0;
+		int writePosition = 0;
 
-		void _update(float timeDelta);
+		void _update(float timeDelta) override;
 
-		inline bool _systemIsPlaying() const { return this->playing; }
-		unsigned int _systemGetBufferPosition() const;
-		float _systemGetOffset() const;
-		void _systemSetOffset(float value);
-		bool _systemPreparePlay();
-		void _systemPrepareBuffer();
-		void _systemUpdateGain();
-		void _systemPlay();
-		int _systemStop();
-		int _systemUpdateStream();
+		inline bool _systemIsPlaying() const override { return this->playing; }
+		unsigned int _systemGetBufferPosition() const override;
+		float _systemGetOffset() const override;
+		void _systemSetOffset(float value) override;
+		bool _systemPreparePlay() override;
+		void _systemPrepareBuffer() override;
+		void _systemUpdateGain() override;
+		void _systemPlay() override;
+		int _systemStop() override;
+		int _systemUpdateStream() override;
 
 		int _fillBuffer(int size);
 		void _getData(int size, unsigned char** data1, int* size1, unsigned char** data2, int* size2);

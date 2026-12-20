@@ -1,14 +1,7 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
-/// 
-/// @section DESCRIPTION
-/// 
-/// Represents a playlist.
 
 #ifndef XAL_PLAYLIST_H
 #define XAL_PLAYLIST_H
@@ -17,7 +10,7 @@
 #include <hltypes/hltypesUtil.h>
 #include <hltypes/hstring.h>
 
-#include "xalUtilExport.h"
+#include "xalutil/xalUtilExport.h"
 
 namespace xal
 {
@@ -35,18 +28,19 @@ namespace xal
 		
 		/// @return Gets gain at which the Playlist is played.
 		HL_DEFINE_GET(float, gain, Gain);
-		/// @return Sets gain at which the Playlist is played.
+		/// @brief Sets gain at which the Playlist is played.
 		void setGain(float value);
 		/// @return Gets pitch multiplier.
 		HL_DEFINE_GET(float, pitch, Pitch);
-		/// @return Sets pitch multiplier.
+		/// @brief Sets pitch multiplier.
 		void setPitch(float value);
 		/// @return Gets whether the Playlist is enabled.
 		HL_DEFINE_IS(enabled, Enabled);
-		/// @return Sets whether the Playlist is enabled.
+		/// @brief Sets whether the Playlist is enabled.
 		void setEnabled(bool value);
 		/// @return True if the Playlist is playing.
 		HL_DEFINE_IS(playing, Playing);
+		/// @brief Whether the Playlist starts over after its last Sound; a Playlist of one Sound loops it.
 		HL_DEFINE_ISSET(repeatAll, RepeatAll);
 		/// @return Gets the players.
 		HL_DEFINE_GET(harray<Player*>, players, Players);
@@ -90,19 +84,19 @@ namespace xal
 	protected:
 		/// @brief The gain at which the Sound is played.
 		/// @note In general "gain" is not the same as "volume".
-		float gain;
+		float gain = 1.0f;
 		/// @brief The pitch multiplier.
-		float pitch;
+		float pitch = 1.0f;
 		/// @brief Whether the Playlist is enabled.
-		bool enabled;
+		bool enabled = true;
 		/// @brief Whether the Playlist is playing.
-		bool playing;
+		bool playing = false;
 		/// @brief Whether the Playlist is looped.
-		bool repeatAll;
+		bool repeatAll = false;
 		/// @brief Whether the Playlist is being looped the first time.
-		bool firstLoop;
+		bool firstLoop = true;
 		/// @brief Index of the currently playing Player.
-		int index;
+		int index = -1;
 		/// @brief Array of Players.
 		harray<Player*> players;
 		/// @brief Array of Players that should play only once.

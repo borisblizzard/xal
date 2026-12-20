@@ -1,22 +1,15 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
-/// 
-/// @section DESCRIPTION
-/// 
-/// Represents a multi-playlist.
 
 #ifndef XAL_MULTI_PLAYLIST_H
 #define XAL_MULTI_PLAYLIST_H
 
-#include <hltypes/hltypesUtil.h>
 #include <hltypes/harray.h>
+#include <hltypes/hltypesUtil.h>
 
-#include "xalUtilExport.h"
+#include "xalutil/xalUtilExport.h"
 
 namespace xal
 {
@@ -35,11 +28,11 @@ namespace xal
 		HL_DEFINE_GET(harray<Playlist*>, playlists, Playlists);
 		/// @return Gets gain at which the MultiPlaylist is played.
 		float getGain() const;
-		/// @return Sets gain at which the MultiPlaylist is played.
+		/// @brief Sets gain at which the MultiPlaylist is played.
 		void setGain(float value);
 		/// @return Gets pitch multiplier.
 		float getPitch() const;
-		/// @return Sets pitch multiplier.
+		/// @brief Sets pitch multiplier.
 		void setPitch(float value);
 		/// @return True if the MultiPlaylist is enabled.
 		bool isEnabled() const;

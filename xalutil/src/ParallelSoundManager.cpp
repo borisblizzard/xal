@@ -1,9 +1,6 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #include <hltypes/harray.h>
@@ -13,13 +10,13 @@
 #include <xal/Player.h>
 #include <xal/xal.h>
 
-#include "ParallelSoundManager.h"
+#include "xalutil/ParallelSoundManager.h"
 
 namespace xal
 {
-	ParallelSoundManager::ParallelSoundManager(float fadeTime)
+	ParallelSoundManager::ParallelSoundManager(float fadeTime) :
+		fadeTime(fadeTime)
 	{
-		this->fadeTime = fadeTime;
 	}
 	
 	ParallelSoundManager::~ParallelSoundManager()
@@ -35,12 +32,12 @@ namespace xal
 	void ParallelSoundManager::stopSoundsWithPrefix(chstr prefix)
 	{
 		harray<Player*> removeList;
-		foreach (Player*, it, this->players)
+		for (Player* player : this->players)
 		{
-			if ((*it)->getName().startsWith(prefix))
+			if (player->getName().startsWith(prefix))
 			{
-				xal::manager->destroyPlayer(*it);
-				removeList += *it;
+				xal::manager->destroyPlayer(player);
+				removeList += player;
 			}
 		}
 		this->players -= removeList;
@@ -55,15 +52,15 @@ namespace xal
 	{
 		bool found = false;
 		harray<hstr> queue;
-		foreach (Player*, it, this->players)
+		for (Player* player : this->players)
 		{
-			if ((*it)->getName() == name)
+			if (player->getName() == name)
 			{
 				found = true;
 			}
-			else if ((*it)->isPlaying())
+			else if (player->isPlaying())
 			{
-				queue += (*it)->getName();
+				queue += player->getName();
 			}
 		}
 		if (found)
@@ -81,31 +78,30 @@ namespace xal
 	void ParallelSoundManager::updateList(harray<hstr> names)
 	{
 		harray<Player*> removeList;
-		foreach (Player*, it, this->players)
+		for (Player* player : this->players)
 		{
-			if (names.has((*it)->getName()))
+			if (names.has(player->getName()))
 			{
-				names -= (*it)->getName();
-				if (!(*it)->isPlaying())
+				names -= player->getName();
+				if (!player->isPlaying())
 				{
-					(*it)->play(this->fadeTime, true);
+					player->play(this->fadeTime, true);
 				}
 			}
-			else if ((*it)->isPlaying())
+			else if (player->isPlaying())
 			{
-				(*it)->pause(this->fadeTime);
+				player->pause(this->fadeTime);
 			}
 			else
 			{
-				xal::manager->destroyPlayer(*it);
-				removeList += *it;
+				xal::manager->destroyPlayer(player);
+				removeList += player;
 			}
 		}
 		this->players -= removeList;
-		Player* player = NULL;
-		foreach (hstr, it, names)
+		for (chstr name : names)
 		{
-			player = xal::manager->createPlayer(*it);
+			Player* player = xal::manager->createPlayer(name);
 			player->play(this->fadeTime, true);
 			this->players += player;
 		}
@@ -113,10 +109,7 @@ namespace xal
 	
 	void ParallelSoundManager::playAll()
 	{
-		foreach (Player*, it, this->players)
-		{
-			(*it)->play(this->fadeTime, true);
-		}
+		this->players.each([this](Player* player) { player->play(this->fadeTime, true); });
 	}
 	
 	void ParallelSoundManager::stopAll()
@@ -126,18 +119,12 @@ namespace xal
 	
 	void ParallelSoundManager::pauseAll()
 	{
-		foreach (Player*, it, this->players)
-		{
-			(*it)->pause(this->fadeTime);
-		}
+		this->players.each([this](Player* player) { player->pause(this->fadeTime); });
 	}
 
 	void ParallelSoundManager::clear()
 	{
-		foreach (Player*, it, this->players)
-		{
-			xal::manager->destroyPlayer(*it);
-		}
+		this->players.each([](Player* player) { xal::manager->destroyPlayer(player); });
 		this->players.clear();
 		this->soundQueue.clear();
 	}

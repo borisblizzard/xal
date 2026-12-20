@@ -1,14 +1,12 @@
 /// @file
-/// @version 4.0
 /// 
-/// @section LICENSE
-/// 
-/// This program is free software; you can redistribute it and/or modify it under
+/// @copyright This program is free software; you can redistribute it and/or modify it under
 /// the terms of the BSD license: http://opensource.org/licenses/BSD-3-Clause
 
 #ifdef _FORMAT_FLAC
-#include "FLAC_Source.h"
-#include "xal.h"
+#include "xal/xal.h"
+
+#include "audiosources/FLAC_Source.h"
 
 namespace xal
 {
